@@ -2205,18 +2205,18 @@
         function renderCards() {
             const grid = document.getElementById('cardsGrid');
             if (!grid) return;
-
+        
             const searchEl = document.getElementById('searchInput');
             const rawSearch = searchEl && !searchEl.value.includes('@') ? searchEl.value : '';
             const searchQ = rawSearch.trim().toLowerCase();
-
+        
             let items = projects.slice();
             if (!isAdmin) items = items.filter(p => p.visible !== false);
             if (currentCategory !== 'all') items = items.filter(p => p.category === currentCategory);
             if (currentSiteType !== 'all') items = items.filter(p => (p.siteType || 'other') === currentSiteType);
             if (currentStatusFilter === 'Працює') items = items.filter(p => (p.status || 'Працює') === 'Працює');
             if (currentStatusFilter === 'issues') items = items.filter(p => (p.status || 'Працює') !== 'Працює');
-
+        
             if (searchQ) {
                 items = items.filter(p =>
                     (p.title || '').toLowerCase().includes(searchQ) ||
@@ -2227,19 +2227,29 @@
                 );
             }
             items.sort((a, b) => (a.order || 0) - (b.order || 0));
-
+        
             const countEl = document.getElementById('cardsCount');
             if (countEl) countEl.innerText = 'Відображено: ' + items.length;
-
+        
             grid.className = (viewMode === 'list' || viewMode === 'compact')
                 ? 'flex flex-col gap-2'
                 : 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4';
-
+        
             if (items.length === 0) {
                 grid.innerHTML = '<div class="col-span-full py-12 text-center ps-text-secondary ps-surface"><i class="fa-solid fa-folder-open text-3xl mb-2 text-[#0057b8]"></i><p class="text-xs">Жодного проєкту не знайдено</p></div>';
                 return;
             }
-
+        
+            const jsEscape = (val) => String(val || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        
+            const makeLogVisitAttr = (p) => escapeHtml(
+                "logVisit('" + jsEscape(p.title) + "', '" + jsEscape(p.url) + "')"
+            );
+        
+            const makeCopyUrlAttr = (p) => escapeHtml(
+                "copyResourceUrl('" + jsEscape(p.url) + "', '" + jsEscape(p.title) + "')"
+            );
+        
             const renderAdminBtns = (p, visible) => isAdmin
                 ? '<div class="flex items-center gap-0.5 text-xs shrink-0">' +
                     '<button type="button" onclick="moveProjectOrder(' + p.id + ', -1)" title="Вгору" class="p-1.5 rounded hover:bg-[#e0e4ea] ps-text-secondary hover:text-black"><i class="fa-solid fa-arrow-up"></i></button>' +
@@ -2249,64 +2259,68 @@
                     '<button type="button" onclick="deleteProject(' + p.id + ')" title="Видалити" class="p-1.5 rounded hover:bg-[#e0e4ea] ps-text-secondary hover:text-black"><i class="fa-solid fa-trash"></i></button>' +
                   '</div>'
                 : '';
-
+        
             if (viewMode === 'list') {
                 grid.innerHTML = items.map(p => {
                     const visible = p.visible !== false;
                     const typeLabel = SITE_TYPE_LABELS[p.siteType] || '';
+                    const logAttr = makeLogVisitAttr(p);
                     return (
                         '<div class="ps-card px-4 py-3 flex flex-wrap sm:flex-nowrap items-center gap-3 ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
                         '<div class="w-8 h-8 rounded bg-white border border-[#e0e4ea] flex items-center justify-center text-[#000000] text-xs shrink-0"><i class="' + escapeHtml(normalizeFaClass(p.icon)) + '"></i></div>' +
                         '<div class="min-w-0 flex-1">' +
                         '<div class="flex flex-wrap items-center gap-2">' +
-                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="text-sm font-medium ps-text-primary hover:text-[#0057b8] transition truncate">' + escapeHtml(p.title) + '</a>' +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="text-sm font-medium ps-text-primary hover:text-[#0057b8] transition truncate">' + escapeHtml(p.title) + '</a>' +
                         (typeLabel ? '<span class="text-xs px-2 py-0.5 rounded bg-white border border-[#e0e4ea] ps-text-secondary">' + escapeHtml(typeLabel) + '</span>' : '') +
                         (!visible ? '<span class="text-xs px-2 py-0.5 rounded bg-white border border-[#e0e4ea] ps-text-secondary font-medium">Приховано</span>' : '') +
                         '</div>' +
                         '<p class="text-xs ps-text-secondary truncate mt-0.5">' + escapeHtml(p.desc || p.url || '') + '</p>' +
                         '</div>' +
                         renderAdminBtns(p, visible) +
-                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="ps-btn-primary px-3 py-1.5 text-xs shrink-0">Відкрити</a>' +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="ps-btn-primary px-3 py-1.5 text-xs shrink-0">Відкрити</a>' +
                         '</div>'
                     );
                 }).join('');
                 return;
             }
-
+        
             if (viewMode === 'compact') {
                 grid.innerHTML = items.map(p => {
                     const visible = p.visible !== false;
+                    const logAttr = makeLogVisitAttr(p);
                     return (
                         '<div class="ps-card px-3 py-2 flex items-center gap-2.5 text-xs ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
                         '<span class="w-2 h-2 rounded-full bg-[#0057b8] shrink-0"></span>' +
-                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="font-medium ps-text-primary hover:text-[#0057b8] truncate flex-1">' + escapeHtml(p.title) + '</a>' +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="font-medium ps-text-primary hover:text-[#0057b8] truncate flex-1">' + escapeHtml(p.title) + '</a>' +
                         '<span class="text-xs ps-text-secondary hidden sm:inline truncate max-w-[40%]">' + escapeHtml(p.desc || '') + '</span>' +
                         (isAdmin ? '<button type="button" onclick="toggleVisibility(' + p.id + ')" class="p-1 text-[#0057b8]"><i class="fa-solid ' + (visible ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>' : '') +
-                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="text-[#0057b8]"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>' +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="text-[#0057b8]"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>' +
                         '</div>'
                     );
                 }).join('');
                 return;
             }
-
+        
             grid.innerHTML = items.map((p, idx) => {
                 const isOkStatus = (p.status || 'Працює') === 'Працює';
                 const statusClass = isOkStatus
                     ? 'text-[#0f6e5c] bg-[#edf8f5] border-[#bfe5db]'
                     : 'text-[#9a5b13] bg-[#fdf5e7] border-[#edd3a8]';
                 const statusDotColor = isOkStatus ? '#0f6e5c' : '#9a5b13';
-
+        
                 const visible = p.visible !== false;
                 const typeLabel = SITE_TYPE_LABELS[p.siteType] || '';
                 const pal = getTilePalette(p, idx);
-
+                const logAttr = makeLogVisitAttr(p);
+                const copyAttr = makeCopyUrlAttr(p);
+        
                 return (
                     '<div style="--card-accent:' + escapeHtml(pal.accent) + ';--card-accent-soft:' + escapeHtml(pal.soft) + ';--card-accent-border:' + escapeHtml(pal.border) + ';--card-tint:' + escapeHtml(pal.tint) + ';--card-tint-hover:' + escapeHtml(pal.tintHover) + ';--card-border-muted:' + escapeHtml(pal.borderMuted || pal.border) + ';" class="ps-card p-4 flex flex-col justify-between ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
                     '<div class="flex items-start gap-3">' +
                     '<div class="ps-card-icon w-9 h-9 rounded flex items-center justify-center text-sm shrink-0"><i class="' + escapeHtml(normalizeFaClass(p.icon)) + '"></i></div>' +
                     '<div class="min-w-0 flex-1">' +
                     '<div class="flex items-start justify-between gap-2">' +
-                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="text-sm font-medium ps-text-primary hover:text-[#0057b8] transition leading-snug line-clamp-1" title="' + escapeHtml(p.title) + '">' + escapeHtml(p.title) + '</a>' +
+                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="text-sm font-medium ps-text-primary hover:text-[#0057b8] transition leading-snug line-clamp-1" title="' + escapeHtml(p.title) + '">' + escapeHtml(p.title) + '</a>' +
                     '<span class="ps-status-chip ' + statusClass + '"><span class="ps-status-dot" style="background:' + statusDotColor + '"></span>' + escapeHtml(p.status || 'Працює') + '</span>' +
                     '</div>' +
                     '<div class="flex items-center gap-2 mt-0.5">' +
@@ -2318,15 +2332,12 @@
                     '</div>' +
                     '<div class="flex items-center justify-between gap-2 mt-3.5 pt-2.5 border-t border-[#e0e4ea] text-xs">' +
                     (isAdmin ? renderAdminBtns(p, visible) : '') +
-                    '<div class="flex items-center justify-between gap-2 mt-3.5 pt-2.5 border-t border-[#e0e4ea] text-xs">' +
-                    (isAdmin ? renderAdminBtns(p, visible) : '') +
                     '<div class="flex items-center gap-3">' +
                     '<button type="button" onclick="openContactModal(' + p.id + ')" class="ps-text-secondary hover:text-[#0057b8] font-medium text-xs flex items-center gap-1 transition"><i class="fa-solid fa-headset"></i> Підтримка</button>' +
-                    '<button type="button" onclick="copyResourceUrl('' + escapeHtml(p.url) + '', '' + escapeHtml(p.title) + '')" title="Скопіювати посилання" class="ps-text-secondary hover:text-[#0057b8] text-xs flex items-center gap-1 transition"><i class="fa-regular fa-copy"></i> URL</button>' +
+                    '<button type="button" onclick="' + copyAttr + '" title="Скопіювати посилання" class="ps-text-secondary hover:text-[#0057b8] text-xs flex items-center gap-1 transition"><i class="fa-regular fa-copy"></i> URL</button>' +
                     '<button type="button" onclick="togglePinProject(' + p.id + ')" title="' + (pinnedProjectIds.includes(p.id) ? 'Відкріпити' : 'Закріпити') + '" class="ps-pin-btn ' + (pinnedProjectIds.includes(p.id) ? 'is-pinned text-[#0057b8]' : 'ps-text-secondary hover:text-[#0057b8]') + ' text-xs flex items-center gap-1"><i class="fa-solid fa-thumbtack"></i></button>' +
                     '</div>' +
-                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit('' + escapeHtml(p.title) + '', '' + escapeHtml(p.url) + '')" class="ps-btn-primary px-3 py-1 text-xs flex items-center gap-1.5">Відкрити <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>' +
-                    '</div>' +
+                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="ps-btn-primary px-3 py-1 text-xs flex items-center gap-1.5">Відкрити <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>' +
                     '</div>' +
                     '</div>'
                 );
