@@ -2526,5 +2526,121 @@ const NEWS_FEED_URL = './news.json';
             });
         }
     </script>
+    <!-- ═══ PortSecurity Design System + Auto-Publish Hook ═══ -->
+<style id="portsecurity-theme-override">
+  :root {
+    --ps-navy: #0f2744;
+    --ps-navy-light: #1a3a5c;
+    --ps-navy-mid: #243f63;
+    --ps-accent: #0ea5e9;
+    --ps-accent-hover: #0284c7;
+    --ps-bg: #f0f4f8;
+    --ps-card: #ffffff;
+    --ps-border: #e2e8f0;
+    --ps-text: #0f172a;
+  }
+
+  body {
+    background-color: var(--ps-bg) !important;
+    color: var(--ps-text) !important;
+    padding-bottom: 68px !important; /* Фікс накладання футера на нижні картки */
+  }
+
+  /* Шапка у стилі PortSecurity (.navbar-custom) */
+  header {
+    background: linear-gradient(135deg, var(--ps-navy) 0%, var(--ps-navy-light) 55%, var(--ps-navy-mid) 100%) !important;
+    color: #f8fafc !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 2px 16px rgba(15, 39, 68, 0.25) !important;
+  }
+
+  header input {
+    background-color: rgba(0, 0, 0, 0.25) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #f1f5f9 !important;
+    border-radius: 6px !important;
+  }
+
+  header button {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #f1f5f9 !important;
+    border-radius: 6px !important;
+  }
+
+  header button:hover {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+  }
+
+  /* Панель адміністратора: прибираємо «світлофор» кнопок */
+  #adminPanel button,
+  [id*="admin"] button {
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    transition: all 0.18s ease !important;
+  }
+
+  /* Кнопки «Відкрити» на плитках — глибокий Navy замість яскраво-помаранчевого */
+  article a[target="_blank"],
+  .project-card a {
+    background-color: var(--ps-navy) !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+  }
+
+  article a[target="_blank"]:hover,
+  .project-card a:hover {
+    background-color: var(--ps-accent) !important;
+  }
+
+  /* Підвал у стилі .app-footer */
+  footer {
+    background: linear-gradient(90deg, var(--ps-navy) 0%, var(--ps-navy-light) 100%) !important;
+    color: #94a3b8 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    z-index: 50 !important;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Гармонізація кнопок панелі адміністратора за їх текстом
+    document.querySelectorAll('button').forEach(btn => {
+      const txt = btn.textContent.trim();
+      if (txt.includes('Додати проєкт') || txt.includes('Додати новий проєкт')) {
+        btn.style.cssText = 'background:#0f2744!important;color:#fff!important;border:1px solid #0f2744!important;';
+      } else if (txt.includes('Опублікувати на GitHub') || txt.includes('Опублікувати зараз')) {
+        btn.style.cssText = 'background:#0ea5e9!important;color:#fff!important;border:1px solid #0284c7!important;box-shadow:0 2px 8px rgba(14,165,233,.3)!important;';
+      } else if (
+        txt.includes('Експорт') || txt.includes('Імпорт') || txt.includes('Оновити з сервера') ||
+        txt.includes('Розділи') || txt.includes('AIS / Метео') || txt.includes('Модулі') || txt.includes('Усі налаштування')
+      ) {
+        btn.style.cssText = 'background:#ffffff!important;color:#0f2744!important;border:1px solid #e2e8f0!important;';
+      }
+    });
+
+    // 2. Автопублікація на GitHub через 2 сек після збереження змін у адмінці (якщо PAT збережено)
+    let autoPublishTimer = null;
+    const origSetItem = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function(key, value) {
+      origSetItem(key, value);
+      if (key.toLowerCase().includes('project') || key.toLowerCase().includes('config')) {
+        const hasToken = Object.keys(localStorage).some(k =>
+          (k.toLowerCase().includes('pat') || k.toLowerCase().includes('token') || k.toLowerCase().includes('gh')) &&
+          localStorage.getItem(k)?.startsWith('gh')
+        );
+        if (hasToken) {
+          clearTimeout(autoPublishTimer);
+          autoPublishTimer = setTimeout(() => {
+            const pubBtn = Array.from(document.querySelectorAll('button'))
+              .find(b => b.textContent.includes('Опублікувати на GitHub'));
+            if (pubBtn) pubBtn.click();
+          }, 2000);
+        }
+      }
+    };
+  });
+</script>
 </body>
 </html>
