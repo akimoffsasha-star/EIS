@@ -4,14 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:,">
-    <title> · ЄІС ДМВВТ · </title>
+    <title>ЄІС ДМВВТ · PortSecurity</title>
 
     <link rel="stylesheet" href="./dist/output.css">
     <script src="./assets/icons.js" defer></script>
-</head>
-
-
-    <link rel="stylesheet" href="./dist/output.css">
 
     <!-- Icons, Charts, Maps, Animations -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -45,7 +41,7 @@
             --gov-radius-sm: 6px;
             --gov-radius-md: 10px;
             --gov-radius-lg: 14px;
-            --gov-container-width: 1280px;
+            --gov-container-width: 1600px;
             --gov-shadow-card: 0 1px 2px rgba(10, 22, 40, 0.04), 0 6px 18px -4px rgba(0, 85, 165, 0.06);
             --gov-shadow-hover: 0 12px 26px -8px rgba(10, 22, 40, 0.12), 0 4px 10px -2px rgba(11, 122, 117, 0.11);
         }
@@ -185,6 +181,32 @@
             color: var(--card-accent, #0b7a75);
             border: 1px solid var(--card-accent-border, #c1daf2);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        }
+
+        /* Гармонійна адаптивна сітка плиток: до 4 в ряд із перебудовою при зміні діагоналі */
+        #cardsGrid.ps-tiles-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            #cardsGrid.ps-tiles-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1180px) {
+            #cardsGrid.ps-tiles-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1440px) {
+            #cardsGrid.ps-tiles-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 1.125rem;
+            }
         }
 
         .ps-text-primary { color: var(--gov-text-primary); }
@@ -484,119 +506,125 @@
         .ps-cmd-backdrop {
             backdrop-filter: blur(4px);
         }
-    
 
-.bg-\[\#0b7a75\] *,
-.bg-\[\#08625e\] *,
-.bg-\[\#08625e\] *,
-.bg-\[\#0b7a75\] *,
-.bg-\[\#0a1628\] * {
-  color: #ffffff !important;
-}
+        .bg-\[\#0b7a75\] *,
+        .bg-\[\#08625e\] *,
+        .bg-\[\#0a1628\] * {
+            color: #ffffff !important;
+        }
 
-    
-/* Unified marine-teal accent where white text appears across the project */
-.bg-\[\#0055a5\],
-.bg-\[\#004c94\],
-.bg-\[\#003e7a\],
-.bg-\[\#0a1628\],
-.bg-\[\#0b7a75\] {
-  background-color: #0b7a75 !important;
-  border-color: #08625e !important;
-  color: #ffffff !important;
-}
+        /* Unified marine-teal accent where white text appears across the project */
+        .bg-\[\#0055a5\],
+        .bg-\[\#004c94\],
+        .bg-\[\#003e7a\],
+        .bg-\[\#0a1628\],
+        .bg-\[\#0b7a75\] {
+            background-color: #0b7a75 !important;
+            border-color: #08625e !important;
+            color: #ffffff !important;
+        }
 
-.bg-\[\#0055a5\]:hover,
-.bg-\[\#004c94\]:hover,
-.bg-\[\#003e7a\]:hover,
-.bg-\[\#0a1628\]:hover,
-.bg-\[\#0b7a75\]:hover,
-.hover\:bg-\[\#0055a5\]:hover {
-  background-color: #08625e !important;
-  border-color: #08625e !important;
-  color: #ffffff !important;
-}
+        .bg-\[\#0055a5\]:hover,
+        .bg-\[\#004c94\]:hover,
+        .bg-\[\#003e7a\]:hover,
+        .bg-\[\#0a1628\]:hover,
+        .bg-\[\#0b7a75\]:hover,
+        .hover\:bg-\[\#0055a5\]:hover {
+            background-color: #08625e !important;
+            border-color: #08625e !important;
+            color: #ffffff !important;
+        }
 
-.bg-\[\#0055a5\] *,
-.bg-\[\#004c94\] *,
-.bg-\[\#003e7a\] *,
-.bg-\[\#0a1628\] *,
-.bg-\[\#0b7a75\] *,
-.ps-btn-primary,
-.ps-btn-primary *,
-.ps-btn-accent,
-.ps-btn-accent *,
-.ps-ticker-badge,
-.ps-ticker-badge *,
-.ps-brand-mark,
-.ps-brand-mark * {
-  color: #ffffff !important;
-}
+        .bg-\[\#0055a5\] *,
+        .bg-\[\#004c94\] *,
+        .bg-\[\#003e7a\] *,
+        .bg-\[\#0a1628\] *,
+        .bg-\[\#0b7a75\] *,
+        .ps-btn-primary,
+        .ps-btn-primary *,
+        .ps-btn-accent,
+        .ps-btn-accent *,
+        .ps-ticker-badge,
+        .ps-ticker-badge *,
+        .ps-brand-mark,
+        .ps-brand-mark * {
+            color: #ffffff !important;
+        }
 
-.ps-btn-primary,
-.gov-btn {
-  background: linear-gradient(135deg, #0b7a75 0%, #09625e 100%) !important;
-  border-color: #08625e !important;
-}
+        .ps-btn-primary,
+        .gov-btn {
+            background: linear-gradient(135deg, #0b7a75 0%, #09625e 100%) !important;
+            border-color: #08625e !important;
+        }
 
-.ps-btn-primary:hover,
-.gov-btn:hover {
-  background: linear-gradient(135deg, #0d8b85 0%, #08625e 100%) !important;
-  border-color: #08625e !important;
-}
+        .ps-btn-primary:hover,
+        .gov-btn:hover {
+            background: linear-gradient(135deg, #0d8b85 0%, #08625e 100%) !important;
+            border-color: #08625e !important;
+        }
 
-.ps-ticker-badge,
-.ps-brand-mark {
-  background: linear-gradient(135deg, #0b7a75 0%, #06524e 100%) !important;
-}
+        .ps-ticker-badge,
+        .ps-brand-mark {
+            background: linear-gradient(135deg, #0b7a75 0%, #06524e 100%) !important;
+        }
 
-.text-\[\#0055a5\],
-.ps-accent-text,
-.hover\:text-\[\#0055a5\]:hover {
-  color: #0b7a75 !important;
-}
+        .text-\[\#0055a5\],
+        .ps-accent-text,
+        .hover\:text-\[\#0055a5\]:hover {
+            color: #0b7a75 !important;
+        }
 
-.border-\[\#0055a5\],
-.hover\:border-\[\#0055a5\]:hover {
-  border-color: #0b7a75 !important;
-}
+        .border-\[\#0055a5\],
+        .hover\:border-\[\#0055a5\]:hover {
+            border-color: #0b7a75 !important;
+        }
+
+        /* Без кольорового ореолу/обтікання біля емблеми */
+        .ps-brand-mark.no-halo,
+        .ps-brand-mark.no-halo::after {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            content: none !important;
+        }
+
+        .ps-brand-mark.no-halo img {
+            filter: none !important;
+        }
     </style>
 </head>
 <body class="ministry-theme flex flex-col min-h-screen antialiased">
 
     <!-- NEWS TICKER BAR -->
-    <div id="tickerBar" class="ps-ticker px-4 py-1.5 text-xs flex items-center justify-between">
-        <div class="flex items-center space-x-3 overflow-hidden w-full">
-            <span class="ps-ticker-badge px-2.5 py-0.5 font-medium text-[10px] uppercase tracking-wider shrink-0 flex items-center gap-1">
-                <i class="fa-solid fa-shield-halved"></i> НОВИНИ ГАЛУЗІ
-            </span>
-            <div class="ticker-wrap">
-                <span id="tickerMarquee" class="ticker-content font-normal text-xs tracking-wide">
-                    Оновлення інформації...
+    <div id="tickerBar" class="ps-ticker px-4 sm:px-6 lg:px-8 py-1.5 text-xs flex items-center justify-between">
+        <div class="max-w-[1600px] w-full mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-3 overflow-hidden w-full">
+                <span class="ps-ticker-badge px-2.5 py-0.5 font-medium text-[10px] uppercase tracking-wider shrink-0 flex items-center gap-1">
+                    <i class="fa-solid fa-shield-halved"></i> НОВИНИ ГАЛУЗІ
                 </span>
+                <div class="ticker-wrap">
+                    <span id="tickerMarquee" class="ticker-content font-normal text-xs tracking-wide">
+                        Оновлення інформації...
+                    </span>
+                </div>
             </div>
+            <button type="button" onclick="renderTicker(true)" title="Оновити стрічку" class="ml-2 ps-text-secondary hover:text-[#0b7a75] text-xs shrink-0 p-1 transition">
+                <i class="fa-solid fa-rotate"></i>
+            </button>
         </div>
-        <button type="button" onclick="renderTicker(true)" title="Оновити стрічку" class="ml-2 ps-text-secondary hover:text-[#0b7a75] text-xs shrink-0 p-1 transition">
-            <i class="fa-solid fa-rotate"></i>
-        </button>
     </div>
 
     <!-- MAIN HEADER -->
     <header class="ps-header sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center space-x-3.5">
-
-
-                  <!-- emblrm або picto -->
-                <div class="ps-brand-mark no-halo w-10 h-10 flex items-center justify-center shrink-0 overflow-hidden">
-                    <img data-emblem alt="ЄІС ДМВВТ" class="w-8 h-8 object-contain">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <div class="ps-brand-mark no-halo w-20 h-20 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img data-emblem alt="ЄІС ДМВВТ" class="w-16 h-16 object-contain">
                 </div>
-
-
-                </div>
+                <div>
                     <div class="flex items-center gap-2">
                         <span class="ps-pill-tag px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider">
-                            · ЄІС ДМВВТ ·
+                            PortSecurity · ЄІС ДМВВТ
                         </span>
                         <span id="adminBadge" class="hidden text-xs text-[#0b7a75] font-medium items-center gap-1">
                             <i class="fa-solid fa-user-shield"></i> Режим Адміністратора
@@ -634,11 +662,11 @@
             </div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center space-x-6 text-xs font-medium overflow-x-auto py-2.5 border-t border-[#d6e2ee]" id="categoryTabs"></div>
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center space-x-6 text-xs font-medium overflow-x-auto py-2.5 border-t border-[#d6e2ee]" id="categoryTabs"></div>
     </header>
 
     <!-- OFFICIAL ANNOUNCEMENT BANNER -->
-    <div id="announcementBanner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div id="announcementBanner" class="hidden max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <div class="p-4 rounded-lg border border-[#d6e2ee] bg-[#f2f6fa] flex justify-between items-start">
             <div class="flex gap-3">
                 <i class="fa-solid fa-circle-info text-[#0b7a75] text-lg mt-0.5"></i>
@@ -654,7 +682,7 @@
     </div>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-grow">
+    <main class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-grow">
 
         <!-- ADMIN TOOLBAR -->
         <section id="adminToolbar" class="hidden ps-surface p-4 space-y-2.5">
@@ -718,7 +746,7 @@
             </div>
 
             <div id="siteTypeFilterBar" class="flex flex-wrap gap-1.5 text-xs"></div>
-            <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+            <div id="cardsGrid" class="ps-tiles-grid"></div>
         </section>
 
         <!-- SECTORIAL MODULES AREA -->
@@ -1163,10 +1191,10 @@
     </div>
 
     <!-- FIXED FOOTER IN GOV STYLE -->
-    <footer class="ps-footer gov-footer py-2.5 px-4 sm:px-6 text-xs safe-pb">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+    <footer class="ps-footer gov-footer py-2.5 px-4 sm:px-6 lg:px-8 text-xs safe-pb">
+        <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
             <p class="leading-relaxed">
-                <span class="font-medium"> · ЄІС ДМВВТ · </span> Міністерство розвитку громад, територій та інфраструктури України · Департамент морського та внутрішнього водного транспорту · © 2026
+                <span class="font-medium">ЄІС ДМВВТ · PortSecurity</span> | Міністерство розвитку громад, територій та інфраструктури України | Департамент морського та внутрішнього водного транспорту | © 2026
             </p>
             <div id="adminFooterAction" class="hidden">
                 <button type="button" onclick="openAdminPanelModal('projects')" class="px-3 py-1 rounded bg-white text-black hover:bg-[#0b7a75] hover:text-white transition flex items-center gap-1.5 text-xs font-medium">
@@ -1320,6 +1348,7 @@
             }
             return out;
         }
+
         function showToast(msg) {
             const toast = document.getElementById('toastNotification');
             const label = document.getElementById('toastMessage');
@@ -1773,7 +1802,7 @@
 
             grid.className = (viewMode === 'list' || viewMode === 'compact')
                 ? 'flex flex-col gap-2'
-                : 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4';
+                : 'ps-tiles-grid';
 
             if (items.length === 0) {
                 grid.innerHTML = '<div class="col-span-full py-12 text-center ps-text-secondary ps-surface"><i class="fa-solid fa-folder-open text-3xl mb-2 text-[#0b7a75]"></i><p class="text-xs">Жодного проєкту не знайдено</p></div>';
@@ -1976,7 +2005,7 @@
 
         async function fetchWeatherForPort(port) {
             try {
-                const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + port.lat + '&longitude=' + port.lng + '&current=temperature_2m,wind_speed_10m,weather_code&timezone=Europe/Kyiv&wind_speed_unit=ms';
+                const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + port.lat + '&longitude=' + port.lng + '¤t=temperature_2m,wind_speed_10m,weather_code&timezone=Europe/Kyiv&wind_speed_unit=ms';
                 const res = await fetch(url);
                 if (!res.ok) throw new Error('API error');
                 const data = await res.json();
