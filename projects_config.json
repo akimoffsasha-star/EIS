@@ -1069,6 +1069,102 @@
       "visible": true,
       "order": 48,
       "siteType": "other"
+    },
+    {
+      "id": 222,
+      "title": "IMO Conventions & Legal Framework",
+      "url": "https://www.imo.org/en/about/conventions/pages/listofconventions.aspx",
+      "desc": "Офіційний перелік конвенцій Міжнародної морської організації (SOLAS, MARPOL, STCW, COLREG, SAR тощо).",
+      "category": "industry",
+      "color": "#0057b8",
+      "icon": "fa-solid fa-scale-balanced",
+      "badge": "Рекомендовано",
+      "status": "Працює",
+      "tags": [
+        "IMO",
+        "Конвенції",
+        "SOLAS",
+        "MARPOL",
+        "STCW"
+      ],
+      "contactDept": "Департамент морського та внутрішнього водного транспорту",
+      "contactPerson": "Відповідальний за міжнародну взаємодію",
+      "contactPhone": "+380 (44) 351-40-00",
+      "contactEmail": "support@dmvvt.gov.ua",
+      "visible": true,
+      "order": 49,
+      "siteType": "intl"
+    },
+    {
+      "id": 223,
+      "title": "Paris MoU on Port State Control",
+      "url": "https://parismou.org/",
+      "desc": "Паризький меморандум про контроль державою порту (PSC): інспекції, списки суден та режими перевірок.",
+      "category": "industry",
+      "color": "#255c8a",
+      "icon": "fa-solid fa-clipboard-check",
+      "badge": "Рекомендовано",
+      "status": "Працює",
+      "tags": [
+        "Paris MoU",
+        "PSC",
+        "Інспекції",
+        "Контроль"
+      ],
+      "contactDept": "Департамент морського та внутрішнього водного транспорту",
+      "contactPerson": "Відповідальний за міжнародну взаємодію",
+      "contactPhone": "+380 (44) 351-40-00",
+      "contactEmail": "support@dmvvt.gov.ua",
+      "visible": true,
+      "order": 50,
+      "siteType": "psc"
+    },
+    {
+      "id": 224,
+      "title": "Tokyo MoU on Port State Control",
+      "url": "https://www.tokyo-mou.org/",
+      "desc": "Токійський меморандум про контроль державою порту в Азіатсько-Тихоокеанському регіоні: бюлетені та показники.",
+      "category": "industry",
+      "color": "#1e607a",
+      "icon": "fa-solid fa-ship",
+      "badge": "Рекомендовано",
+      "status": "Працює",
+      "tags": [
+        "Tokyo MoU",
+        "PSC",
+        "Безпека судноплавства"
+      ],
+      "contactDept": "Департамент морського та внутрішнього водного транспорту",
+      "contactPerson": "Відповідальний за міжнародну взаємодію",
+      "contactPhone": "+380 (44) 351-40-00",
+      "contactEmail": "support@dmvvt.gov.ua",
+      "visible": true,
+      "order": 51,
+      "siteType": "psc"
+    },
+    {
+      "id": 225,
+      "title": "ICPDR — International Commission for the Protection of the Danube River",
+      "url": "https://www.icpdr.org/",
+      "desc": "Міжнародна комісія із захисту річки Дунай: басейнові дані, моніторинг водних ресурсів та екологічна координація.",
+      "category": "industry",
+      "color": "#0f6e5c",
+      "icon": "fa-solid fa-water",
+      "badge": "Рекомендовано",
+      "status": "Працює",
+      "tags": [
+        "Дунай",
+        "ICPDR",
+        "Екологія",
+        "Внутрішні водні"
+      ],
+      "contactDept": "Департамент морського та внутрішнього водного транспорту",
+      "contactPerson": "Відповідальний за міжнародну взаємодію",
+      "contactPhone": "+380 (44) 351-40-00",
+      "contactEmail": "support@dmvvt.gov.ua",
+      "visible": true,
+      "order": 52,
+      "siteType": "danube"
     }
   ]
 }
