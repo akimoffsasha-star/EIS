@@ -17,34 +17,32 @@
 
     <style>
         :root {
-            /* Світовий GovTech / Maritime Command UI Design System */
+            /* Світла міністерсько-морська палітра: глибокий синій та морська бірюза */
             --gov-bg-primary: #ffffff;
-            --gov-bg-secondary: #f3f5f8;
-            --gov-bg-elevated: #fbfcfe;
-            --gov-bg-footer: #090d16;
+            --gov-bg-secondary: #f2f6fa;
+            --gov-bg-elevated: #f8fbfe;
+            --gov-bg-footer: #081220;
 
-            --gov-text-primary: #0b1320;
-            --gov-text-secondary: #526074;
+            --gov-text-primary: #0a1628;
+            --gov-text-secondary: #4a5d75;
             --gov-text-inverse: #ffffff;
 
-            --gov-accent-blue: #0057b8;
-            --gov-accent-hover: #004494;
-            --gov-accent-teal: #0f6e5c;
+            --gov-accent-blue: #0055a5;
+            --gov-accent-hover: #003e7a;
+            --gov-accent-teal: #0b7a75;
             --gov-accent-amber: #9a5b13;
-            --gov-border-color: #dde3ec;
-            --gov-border-strong: #c6d0de;
+            --gov-border-color: #d6e2ee;
+            --gov-border-strong: #b8cbe0;
 
-            /* Типографіка */
             --gov-font-main: 'e-Ukraine', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --gov-font-head: 'e-Ukraine Head', 'e-Ukraine', sans-serif;
 
-            /* Геометрія та глибина */
-            --gov-radius-sm: 5px;
+            --gov-radius-sm: 6px;
             --gov-radius-md: 10px;
             --gov-radius-lg: 14px;
             --gov-container-width: 1280px;
-            --gov-shadow-card: 0 1px 2px rgba(11, 19, 32, 0.04), 0 4px 12px rgba(11, 19, 32, 0.03);
-            --gov-shadow-hover: 0 10px 24px -6px rgba(11, 19, 32, 0.10), 0 2px 6px rgba(0, 87, 184, 0.06);
+            --gov-shadow-card: 0 1px 2px rgba(10, 22, 40, 0.04), 0 6px 18px -4px rgba(0, 85, 165, 0.06);
+            --gov-shadow-hover: 0 12px 26px -8px rgba(10, 22, 40, 0.12), 0 4px 10px -2px rgba(11, 122, 117, 0.11);
         }
 
         html, body {
@@ -63,37 +61,63 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        /* Чистий світлий морський фон з делікатною навігаційною сіткою */
+        body.ministry-theme {
+            background-color: #f3f7fb;
+            background-image:
+                radial-gradient(circle at 12% 0%, rgba(0, 85, 165, 0.07) 0%, transparent 42%),
+                radial-gradient(circle at 88% 6%, rgba(11, 122, 117, 0.07) 0%, transparent 40%),
+                linear-gradient(to right, rgba(0, 85, 165, 0.032) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(11, 122, 117, 0.032) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+            color: var(--gov-text-primary);
+        }
+
         h1, h2, h3, .font-head {
             font-family: var(--gov-font-head);
         }
 
         .ps-ticker {
-            background-color: var(--gov-bg-secondary);
+            background: linear-gradient(90deg, #e9f2fa 0%, #e5f4f2 100%);
             border-bottom: 1px solid var(--gov-border-color);
             color: var(--gov-text-primary);
         }
 
         .ps-ticker-badge {
-            background-color: var(--gov-text-primary);
+            background: linear-gradient(135deg, #0055a5 0%, #0b7a75 100%);
             color: var(--gov-text-inverse);
             border-radius: var(--gov-radius-sm);
+            letter-spacing: 0.06em;
         }
 
         header.ps-header {
-            background-color: var(--gov-bg-primary);
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.95);
             border-bottom: 1px solid var(--gov-border-color);
+            box-shadow: 0 2px 12px rgba(10, 22, 40, 0.03);
         }
 
         .ps-brand-mark {
-            background-color: var(--gov-text-primary);
+            background: linear-gradient(135deg, #00478a 0%, #0b7a75 100%);
             color: var(--gov-text-inverse);
             border-radius: var(--gov-radius-md);
+            box-shadow: 0 4px 12px rgba(0, 85, 165, 0.22);
+            position: relative;
+        }
+
+        .ps-brand-mark::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 13px;
+            border: 1px solid rgba(11, 122, 117, 0.28);
+            pointer-events: none;
         }
 
         .ps-pill-tag {
-            background-color: var(--gov-bg-secondary);
-            color: var(--gov-text-secondary);
-            border: 1px solid var(--gov-border-color);
+            background-color: #e6f1fa;
+            color: #004c94;
+            border: 1px solid #c3dcf2;
             border-radius: var(--gov-radius-sm);
         }
 
@@ -102,7 +126,7 @@
             color: var(--gov-text-primary);
             border: 1px solid var(--gov-border-color);
             border-radius: var(--gov-radius-md);
-            transition: border-color 0.15s ease;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
         .ps-input::placeholder {
@@ -112,13 +136,16 @@
         .ps-input:focus {
             outline: none;
             border-color: var(--gov-accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 85, 165, 0.12);
         }
 
         .ps-surface {
-            background-color: var(--gov-bg-secondary);
+            background-color: rgba(255, 255, 255, 0.93);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--gov-border-color);
             color: var(--gov-text-primary);
             border-radius: var(--gov-radius-md);
+            box-shadow: var(--gov-shadow-card);
         }
 
         .ps-card {
@@ -126,12 +153,33 @@
             border: 1px solid var(--gov-border-color);
             color: var(--gov-text-primary);
             border-radius: var(--gov-radius-md);
-            transition: border-color 0.15s ease, background-color 0.15s ease;
+            transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
         }
 
-        .ps-card:hover {
-            background-color: var(--gov-bg-primary);
-            border-color: var(--gov-accent-blue);
+        body.ministry-theme .ps-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--card-tint, #f3f8fd) 0%, #ffffff 84%);
+            background-color: var(--card-tint, #f3f8fd);
+            border: 1px solid var(--card-border-muted, #d4e2ef);
+            border-top: 3px solid var(--card-accent, #0055a5);
+            border-radius: var(--gov-radius-md);
+            box-shadow: var(--gov-shadow-card);
+        }
+
+        body.ministry-theme .ps-card:hover {
+            background: linear-gradient(180deg, var(--card-tint-hover, #e7f1fb) 0%, #ffffff 90%);
+            background-color: var(--card-tint-hover, #e7f1fb);
+            border-color: var(--card-accent, #0055a5);
+            box-shadow: var(--gov-shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        body.ministry-theme .ps-card .ps-card-icon {
+            background-color: var(--card-accent-soft, #e4effa);
+            color: var(--card-accent, #0055a5);
+            border: 1px solid var(--card-accent-border, #c1daf2);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
         }
 
         .ps-text-primary { color: var(--gov-text-primary); }
@@ -144,38 +192,38 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background-color: var(--gov-text-primary);
+            background: linear-gradient(135deg, #0055a5 0%, #0b7a75 100%);
             color: var(--gov-text-inverse);
-            border: 2px solid var(--gov-text-primary);
+            border: 1px solid #004c94;
             border-radius: var(--gov-radius-md);
             font-weight: 500;
             cursor: pointer;
             text-decoration: none;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            transition: filter 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
         }
 
         .gov-btn:hover,
         .ps-btn-primary:hover {
-            background-color: transparent;
-            color: var(--gov-text-primary);
+            filter: brightness(1.06);
+            box-shadow: 0 4px 12px rgba(0, 85, 165, 0.22);
         }
 
         .ps-btn-accent {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background-color: var(--gov-accent-blue);
+            background-color: var(--gov-accent-teal);
             color: var(--gov-text-inverse);
-            border: 2px solid var(--gov-accent-blue);
+            border: 1px solid var(--gov-accent-teal);
             border-radius: var(--gov-radius-md);
             font-weight: 500;
             cursor: pointer;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
+            transition: background-color 0.18s ease, border-color 0.18s ease;
         }
 
         .ps-btn-accent:hover {
-            background-color: var(--gov-accent-hover);
-            border-color: var(--gov-accent-hover);
+            background-color: #08625e;
+            border-color: #08625e;
         }
 
         .ps-btn-ghost {
@@ -192,8 +240,9 @@
         }
 
         .ps-btn-ghost:hover {
-            border-color: var(--gov-accent-blue);
+            border-color: var(--gov-accent-teal);
             color: var(--gov-accent-blue);
+            background-color: #f4f9fd;
         }
 
         footer.ps-footer,
@@ -204,15 +253,15 @@
             right: 0;
             width: 100%;
             z-index: 40;
-            background-color: var(--gov-bg-footer);
+            background: linear-gradient(90deg, #081322 0%, #091d2e 55%, #072229 100%);
             color: var(--gov-text-inverse);
-            border-top: 1px solid var(--gov-bg-footer);
+            border-top: 1px solid rgba(11, 122, 117, 0.35);
         }
 
         footer.ps-footer a,
         .gov-footer a {
             color: var(--gov-text-inverse);
-            opacity: 0.85;
+            opacity: 0.88;
             text-decoration: none;
         }
 
@@ -272,62 +321,6 @@
             padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
         }
 
-        /* Міністерський фон сторінки + картки зі стриманою кольоровою диференціацією та глибиною */
-        body.ministry-theme {
-            background:
-                radial-gradient(circle at 12% 0%, rgba(0, 87, 184, 0.05) 0%, transparent 42%),
-                radial-gradient(circle at 88% 8%, rgba(15, 110, 92, 0.04) 0%, transparent 38%),
-                #f2f5f9;
-            color: var(--gov-text-primary);
-        }
-
-        .ps-surface {
-            box-shadow: var(--gov-shadow-card);
-        }
-
-        header.ps-header {
-            backdrop-filter: blur(10px);
-            background-color: rgba(255, 255, 255, 0.96);
-        }
-
-        body.ministry-theme .ps-card {
-            position: relative;
-            background: linear-gradient(180deg, var(--card-tint, #f7faff) 0%, #ffffff 78%);
-            background-color: var(--card-tint, #f7faff);
-            border: 1px solid var(--card-border-muted, #d8dee8);
-            border-top: 3px solid var(--card-accent, #0057b8);
-            border-radius: var(--gov-radius-md);
-            box-shadow: var(--gov-shadow-card);
-            transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-        }
-
-        body.ministry-theme .ps-card:hover {
-            background: linear-gradient(180deg, var(--card-tint-hover, #eef5fc) 0%, #ffffff 88%);
-            background-color: var(--card-tint-hover, #eef5fc);
-            border-color: var(--card-accent, #0057b8);
-            box-shadow: var(--gov-shadow-hover);
-            transform: translateY(-2px);
-        }
-
-        body.ministry-theme .ps-card .ps-card-icon {
-            background-color: var(--card-accent-soft, #eef4fb);
-            color: var(--card-accent, #0057b8);
-            border: 1px solid var(--card-accent-border, #c8dcf5);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-        }
-
-        .ps-kpi-pill {
-            background: #ffffff;
-            border: 1px solid var(--gov-border-color);
-            border-radius: var(--gov-radius-md);
-            box-shadow: 0 1px 2px rgba(11, 19, 32, 0.03);
-            transition: border-color 0.15s ease, transform 0.15s ease;
-        }
-        .ps-kpi-pill:hover {
-            border-color: var(--gov-accent-blue);
-            transform: translateY(-1px);
-        }
-
         .ps-status-chip {
             display: inline-flex;
             align-items: center;
@@ -351,12 +344,11 @@
             font-size: 10px;
             padding: 1px 5px;
             border-radius: 4px;
-            background: #f3f5f8;
-            border: 1px solid #d5dde8;
-            color: #526074;
+            background: #eef4fa;
+            border: 1px solid #cbdbe9;
+            color: #3b526b;
         }
 
-        /* Анімована випливна панель клікабельного переліку під меню */
         #menuQuickDrawer {
             transform-origin: top center;
             transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
@@ -379,62 +371,61 @@
         }
 
         .drawer-item-link:hover {
-            background-color: #eef4fb;
-            border-color: #0057b8;
-            color: #0057b8;
+            background-color: #eaf4f8;
+            border-color: #0b7a75;
+            color: #0055a5;
             transform: translateX(2px);
         }
 
-        /* Стримана кольоровість для кнопок Панелі управління адміністратора */
         #adminToolbar .adm-btn-add {
-            background-color: #0f5c4c;
-            border-color: #0f5c4c;
+            background-color: #0b7a75;
+            border-color: #0b7a75;
             color: #ffffff;
         }
         #adminToolbar .adm-btn-add:hover {
-            background-color: #0b463a;
-            border-color: #0b463a;
+            background-color: #08625e;
+            border-color: #08625e;
             color: #ffffff;
         }
 
         #adminToolbar .adm-btn-export {
-            background-color: #eef4fb;
-            border-color: #b7d1f0;
-            color: #004494;
+            background-color: #e8f2fb;
+            border-color: #b7d4f0;
+            color: #004c94;
         }
         #adminToolbar .adm-btn-export:hover {
-            background-color: #dce9f9;
-            border-color: #0057b8;
+            background-color: #d7e8f8;
+            border-color: #0055a5;
         }
 
         #adminToolbar .adm-btn-github {
-            background-color: #0057b8;
-            border-color: #0057b8;
+            background-color: #0055a5;
+            border-color: #0055a5;
             color: #ffffff;
         }
         #adminToolbar .adm-btn-github:hover {
-            background-color: #004494;
-            border-color: #004494;
+            background-color: #003e7a;
+            border-color: #003e7a;
         }
 
         #adminToolbar .adm-btn-import {
-            background-color: #f4f1fb;
-            border-color: #d4c7f2;
-            color: #4c2d8a;
+            background-color: #e6f4f3;
+            border-color: #b6dfdc;
+            color: #096863;
         }
         #adminToolbar .adm-btn-import:hover {
-            background-color: #e9e2fa;
-            border-color: #6d46b8;
+            background-color: #d4ecea;
+            border-color: #0b7a75;
         }
 
         #adminToolbar .adm-btn-sync {
-            background-color: #e8f5f3;
-            border-color: #b8dfd9;
-            color: #0f5c4c;
+            background-color: #e4f2fa;
+            border-color: #b3d8ee;
+            color: #004c94;
         }
         #adminToolbar .adm-btn-sync:hover {
-            background-color: #d5ece8;
-            border-color: #167a66;
+            background-color: #d2e9f7;
+            border-color: #0055a5;
         }
 
         #adminToolbar .adm-btn-sec {
@@ -448,33 +439,33 @@
         }
 
         #adminToolbar .adm-btn-content {
-            background-color: #eaf2fb;
-            border-color: #c2daf5;
-            color: #004494;
+            background-color: #e5f3f2;
+            border-color: #b7dedb;
+            color: #096863;
         }
         #adminToolbar .adm-btn-content:hover {
-            background-color: #d8e8fa;
-            border-color: #0057b8;
+            background-color: #d3ebe9;
+            border-color: #0b7a75;
         }
 
         #adminToolbar .adm-btn-modules {
-            background-color: #eef5f0;
-            border-color: #c2decb;
-            color: #1e5c34;
+            background-color: #e8f1fa;
+            border-color: #bfd8f0;
+            color: #004c94;
         }
         #adminToolbar .adm-btn-modules:hover {
-            background-color: #dff0e5;
-            border-color: #2b7a47;
+            background-color: #d6e7f7;
+            border-color: #0055a5;
         }
 
         #adminToolbar .adm-btn-all {
-            background-color: #263244;
-            border-color: #263244;
+            background-color: #162c44;
+            border-color: #162c44;
             color: #ffffff;
         }
         #adminToolbar .adm-btn-all:hover {
-            background-color: #17202d;
-            border-color: #17202d;
+            background-color: #0c1b2b;
+            border-color: #0c1b2b;
         }
 
         .ps-pin-btn {
@@ -519,7 +510,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="ps-pill-tag px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider">
-                            ЄІС ДМВВТ
+                            PortSecurity · ЄІС ДМВВТ
                         </span>
                         <span id="adminBadge" class="hidden text-xs text-[#0057b8] font-medium items-center gap-1">
                             <i class="fa-solid fa-user-shield"></i> Режим Адміністратора
@@ -532,24 +523,16 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-end">
-                <div class="relative flex-grow sm:flex-grow-0 flex items-center gap-1.5">
-                    <div class="relative flex-grow">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 ps-text-secondary text-xs"></i>
-                        <input type="search" id="searchInput" name="eis_filter_query"
-                               oninput="handleSearch()"
-                               onfocus="this.removeAttribute('readonly'); if(this.value.includes('@')) this.value='';"
-                               readonly
-                               placeholder="Пошук систем, підрозділу, URL..."
-                               autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                               data-lpignore="true" data-1p-ignore="true" data-form-type="other"
-                               class="ps-input w-full sm:w-60 pl-9 pr-8 py-1.5 text-xs">
-                        <span class="ps-kbd hidden lg:inline-block absolute right-2 top-1/2 -translate-y-1/2">/</span>
-                    </div>
-                    <button type="button" onclick="openCommandPalette()" title="Швидка палітра команд (Ctrl+K)"
-                            class="ps-btn-ghost px-2.5 py-1.5 text-xs flex items-center gap-1 shrink-0">
-                        <i class="fa-solid fa-terminal text-[#0057b8]"></i>
-                        <span class="hidden xl:inline">Ctrl+K</span>
-                    </button>
+                <div class="relative flex-grow sm:flex-grow-0">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 ps-text-secondary text-xs"></i>
+                    <input type="search" id="searchInput" name="eis_filter_query"
+                           oninput="handleSearch()"
+                           onfocus="this.removeAttribute('readonly'); if(this.value.includes('@')) this.value='';"
+                           readonly
+                           placeholder="Пошук систем, підрозділу, URL..."
+                           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                           data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+                           class="ps-input w-full sm:w-60 pl-9 pr-3 py-1.5 text-xs">
                 </div>
 
                 <div class="flex items-center bg-[#f3f5f8] border border-[#e0e4ea] rounded-lg p-0.5 text-xs font-medium ps-text-primary">
@@ -566,23 +549,6 @@
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center space-x-6 text-xs font-medium overflow-x-auto py-2.5 border-t border-[#e0e4ea]" id="categoryTabs"></div>
-        <!-- ВИПЛИВНИЙ КЛІКАБЕЛЬНИЙ ПЕРЕЛІК ПІД МЕНЮ -->
-        <div id="menuQuickDrawer" class="drawer-closed hidden border-t border-[#e0e4ea] bg-[#f8fafc] shadow-sm">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <div class="flex items-center gap-2 text-xs font-semibold ps-text-primary">
-                        <i class="fa-solid fa-bars-staggered text-[#0057b8]"></i>
-                        <span id="menuDrawerTitle">Перелік ресурсів розділу</span>
-                        <span id="menuDrawerCount" class="font-mono text-[11px] ps-text-secondary"></span>
-                    </div>
-                    <button type="button" onclick="closeMenuDrawer()" title="Згорнути перелік" class="text-xs ps-text-secondary hover:text-black flex items-center gap-1 px-2 py-0.5 rounded hover:bg-[#e0e4ea]/60 transition">
-                        <span>Згорнути</span>
-                        <i class="fa-solid fa-chevron-up text-[10px]"></i>
-                    </button>
-                </div>
-                <div id="menuDrawerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1"></div>
-            </div>
-        </div>
     </header>
 
     <!-- OFFICIAL ANNOUNCEMENT BANNER -->
@@ -602,51 +568,7 @@
     </div>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5 flex-grow">
-
-        <!-- MARITIME PORTAL TELEMETRY & QUICK STATUS BAR -->
-        <section id="portalKpiStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <button type="button" onclick="setStatusFilter('all')" class="ps-kpi-pill p-3 text-left flex items-center justify-between gap-2">
-                <div>
-                    <div class="text-[11px] font-medium ps-text-secondary uppercase tracking-wider">Усього ресурсів</div>
-                    <div id="kpiTotalCount" class="text-lg font-bold font-mono ps-text-primary mt-0.5">—</div>
-                </div>
-                <div class="w-9 h-9 rounded-lg bg-[#eef4fb] text-[#0057b8] flex items-center justify-center text-sm shrink-0">
-                    <i class="fa-solid fa-layer-group"></i>
-                </div>
-            </button>
-
-            <button type="button" onclick="setStatusFilter('Працює')" class="ps-kpi-pill p-3 text-left flex items-center justify-between gap-2">
-                <div>
-                    <div class="text-[11px] font-medium ps-text-secondary uppercase tracking-wider">Штатний режим</div>
-                    <div id="kpiActiveCount" class="text-lg font-bold font-mono text-[#0f6e5c] mt-0.5">—</div>
-                </div>
-                <div class="w-9 h-9 rounded-lg bg-[#e8f5f1] text-[#0f6e5c] flex items-center justify-center text-sm shrink-0">
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-            </button>
-
-            <button type="button" onclick="setStatusFilter('issues')" class="ps-kpi-pill p-3 text-left flex items-center justify-between gap-2">
-                <div>
-                    <div class="text-[11px] font-medium ps-text-secondary uppercase tracking-wider">Регламент / Увага</div>
-                    <div id="kpiAttentionCount" class="text-lg font-bold font-mono text-[#9a5b13] mt-0.5">—</div>
-                </div>
-                <div class="w-9 h-9 rounded-lg bg-[#fdf5e7] text-[#9a5b13] flex items-center justify-center text-sm shrink-0">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                </div>
-            </button>
-
-            <div class="ps-kpi-pill p-3 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                    <div class="text-[11px] font-medium ps-text-secondary uppercase tracking-wider">Галузеві модулі</div>
-                    <div id="kpiModulesSummary" class="text-xs font-semibold ps-text-primary mt-1 truncate">AIS · Метео · Аналітика</div>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                    <button type="button" onclick="quickToggleModule('showAis')" title="AIS Мапа" class="px-2 py-1 rounded text-[11px] font-medium border border-[#dde3ec] hover:border-[#0057b8] hover:text-[#0057b8] transition">AIS</button>
-                    <button type="button" onclick="quickToggleModule('showWeather')" title="Гідрометео" class="px-2 py-1 rounded text-[11px] font-medium border border-[#dde3ec] hover:border-[#0057b8] hover:text-[#0057b8] transition">Метео</button>
-                </div>
-            </div>
-        </section>
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-grow">
 
         <!-- ADMIN TOOLBAR -->
         <section id="adminToolbar" class="hidden ps-surface p-4 space-y-2.5">
@@ -658,32 +580,32 @@
                     </h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="openProjectEditModal(null)" class="ps-btn-primary adm-btn-add px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="openProjectEditModal(null)" class="ps-btn-primary px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-plus"></i> Додати проєкт
                     </button>
-                    <button type="button" onclick="exportProjectsConfigJson()" class="ps-btn-ghost adm-btn-export px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="exportProjectsConfigJson()" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-file-export"></i> Експорт projects_config.json
                     </button>
-                    <button type="button" onclick="publishProjectsConfigToGitHub()" class="ps-btn-accent adm-btn-github px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="publishProjectsConfigToGitHub()" class="ps-btn-accent px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-brands fa-github"></i> Опублікувати на GitHub
                     </button>
-                    <button type="button" onclick="triggerImportJson()" class="ps-btn-ghost adm-btn-import px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="triggerImportJson()" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-file-import"></i> Імпорт JSON
                     </button>
                     <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="handleImportJsonFile(event)">
-                    <button type="button" onclick="syncFromServerJson(true)" class="ps-btn-ghost adm-btn-sync px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="syncFromServerJson(true)" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-cloud-arrow-down"></i> Оновити з сервера
                     </button>
-                    <button type="button" onclick="openAdminPanelModal('categories')" class="ps-btn-ghost adm-btn-sec px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="openAdminPanelModal('categories')" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-folder-tree"></i> Розділи
                     </button>
-                    <button type="button" onclick="openAdminPanelModal('content')" class="ps-btn-ghost adm-btn-content px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="openAdminPanelModal('content')" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-pen-to-square"></i> AIS / Метео
                     </button>
-                    <button type="button" onclick="openAdminPanelModal('modules')" class="ps-btn-ghost adm-btn-modules px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="openAdminPanelModal('modules')" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-sliders"></i> Модулі
                     </button>
-                    <button type="button" onclick="openAdminPanelModal('projects')" class="ps-btn-ghost adm-btn-all px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="openAdminPanelModal('projects')" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-gear"></i> Усі налаштування
                     </button>
                 </div>
@@ -691,21 +613,6 @@
             <p class="text-xs ps-text-secondary">
                 На кожній плитці доступні кнопки ▲ ▼ 👁️ ✏️ 🗑️. Зміни зберігаються локально. Для постійного зберігання: <strong class="ps-text-primary">Опублікувати на GitHub</strong> (потрібен PAT) або експорт JSON.
             </p>
-        </section>
-
-        <!-- PINNED QUICK ACCESS BAR -->
-        <section id="pinnedFavoritesSection" class="hidden ps-surface p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 text-xs font-semibold ps-text-primary">
-                    <i class="fa-solid fa-thumbtack text-[#0057b8]"></i>
-                    <span>Закріплені робочі ресурси</span>
-                    <span id="pinnedCountBadge" class="font-mono text-[11px] ps-text-secondary"></span>
-                </div>
-                <button type="button" onclick="clearPinnedProjects()" class="text-[11px] ps-text-secondary hover:text-[#0057b8] transition">
-                    Очистити закріплені
-                </button>
-            </div>
-            <div id="pinnedFavoritesList" class="flex flex-wrap gap-2"></div>
         </section>
 
         <!-- PORTAL CARDS / LIST -->
@@ -724,10 +631,7 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div id="siteTypeFilterBar" class="flex flex-wrap gap-1.5 text-xs"></div>
-                <div id="statusFilterBar" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
-            </div>
+            <div id="siteTypeFilterBar" class="flex flex-wrap gap-1.5 text-xs"></div>
             <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </section>
 
@@ -1172,29 +1076,11 @@
         <span id="toastMessage">Збережено</span>
     </div>
 
-    <!-- COMMAND PALETTE MODAL (CTRL+K / CMD+K) -->
-    <div id="commandPaletteModal" class="ps-cmd-backdrop fixed inset-0 bg-black/50 hidden items-start justify-center pt-16 sm:pt-24 p-4 z-50" onclick="if(event.target===this) closeCommandPalette()">
-        <div class="bg-white border border-[#dde3ec] rounded-xl max-w-xl w-full shadow-2xl overflow-hidden text-[#0b1320]">
-            <div class="flex items-center gap-2.5 px-4 py-3 border-b border-[#e0e4ea] bg-[#fbfcfe]">
-                <i class="fa-solid fa-magnifying-glass text-[#0057b8] text-sm"></i>
-                <input type="text" id="cmdPaletteInput" oninput="renderCommandPaletteResults()"
-                       placeholder="Перейти до реєстру, розділу або виконати дію..."
-                       class="w-full bg-transparent text-sm focus:outline-none">
-                <span class="ps-kbd">ESC</span>
-            </div>
-            <div id="cmdPaletteResults" class="max-h-80 overflow-y-auto divide-y divide-[#eef2f6] text-xs"></div>
-            <div class="px-4 py-2 bg-[#f3f5f8] border-t border-[#e0e4ea] flex items-center justify-between text-[11px] ps-text-secondary">
-                <span>Пошук по ресурсах, розділах та командах</span>
-                <span><span class="ps-kbd">↑↓</span> навігація · <span class="ps-kbd">Enter</span> відкрити</span>
-            </div>
-        </div>
-    </div>
-
     <!-- FIXED FOOTER IN GOV STYLE -->
     <footer class="ps-footer gov-footer py-2.5 px-4 sm:px-6 text-xs safe-pb">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
             <p class="leading-relaxed">
-                <span class="font-medium">ЄІС ДМВВТ</span> | Міністерство розвитку громад, територій та інфраструктури України | Департамент морського та внутрішнього водного транспорту | © 2026
+                <span class="font-medium">ЄІС ДМВВТ · PortSecurity</span> | Міністерство розвитку громад, територій та інфраструктури України | Департамент морського та внутрішнього водного транспорту | © 2026
             </p>
             <div id="adminFooterAction" class="hidden">
                 <button type="button" onclick="openAdminPanelModal('projects')" class="px-3 py-1 rounded bg-white text-black hover:bg-[#0057b8] hover:text-white transition flex items-center gap-1.5 text-xs font-medium">
@@ -1206,179 +1092,6 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-
-        function togglePinProject(id) {
-            const idx = pinnedProjectIds.indexOf(id);
-            if (idx === -1) {
-                pinnedProjectIds.unshift(id);
-                pinnedProjectIds = pinnedProjectIds.slice(0, 6);
-                showToast('Ресурс закріплено для швидкого доступу');
-            } else {
-                pinnedProjectIds.splice(idx, 1);
-                showToast('Ресурс відкріплено');
-            }
-            localStorage.setItem(STORAGE_KEYS.pinnedProjects, JSON.stringify(pinnedProjectIds));
-            renderPinnedFavorites();
-            renderCards();
-        }
-
-        function clearPinnedProjects() {
-            pinnedProjectIds = [];
-            localStorage.setItem(STORAGE_KEYS.pinnedProjects, JSON.stringify(pinnedProjectIds));
-            renderPinnedFavorites();
-            renderCards();
-            showToast('Список закріплених очищено');
-        }
-
-        function renderPinnedFavorites() {
-            const sec = document.getElementById('pinnedFavoritesSection');
-            const list = document.getElementById('pinnedFavoritesList');
-            const badge = document.getElementById('pinnedCountBadge');
-            if (!sec || !list) return;
-        
-            const pinnedItems = pinnedProjectIds
-                .map(id => projects.find(p => p.id === id))
-                .filter(p => p && (isAdmin || p.visible !== false));
-        
-            if (!pinnedItems.length) {
-                sec.classList.add('hidden');
-                return;
-            }
-            sec.classList.remove('hidden');
-            if (badge) badge.textContent = '(' + pinnedItems.length + ')';
-        
-            list.innerHTML = pinnedItems.map(p => {
-                const safeTitleAttr = escapeHtml(p.title || '');
-                const safeUrlAttr = escapeHtml(p.url || '');
-                const jsTitle = String(p.title || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-                const jsUrl = String(p.url || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-                const onclickAttr = escapeHtml("logVisit('" + jsTitle + "', '" + jsUrl + "')");
-        
-                return (
-                    '<a href="' + safeUrlAttr + '" target="_blank" rel="noopener" ' +
-                    'onclick="' + onclickAttr + '" ' +
-                    'class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#dde3ec] hover:border-[#0057b8] text-xs font-medium ps-text-primary hover:text-[#0057b8] transition shadow-xs">' +
-                    '<i class="' + escapeHtml(normalizeFaClass(p.icon)) + ' text-[#0057b8]"></i>' +
-                    '<span>' + safeTitleAttr + '</span>' +
-                    '<i class="fa-solid fa-arrow-up-right-from-square text-[10px] ps-text-secondary"></i>' +
-                    '</a>'
-                );
-            }).join('');
-        }
-
-
-        function copyResourceUrl(url, title) {
-            if (!url) return;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(url).then(() => {
-                    showToast('Скопійовано URL: ' + title);
-                }).catch(() => {
-                    showToast('URL: ' + url);
-                });
-            } else {
-                showToast('URL: ' + url);
-            }
-        }
-
-        function openCommandPalette() {
-            const modal = document.getElementById('commandPaletteModal');
-            const input = document.getElementById('cmdPaletteInput');
-            if (!modal || !input) return;
-            cmdSelectedIndex = 0;
-            input.value = '';
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            renderCommandPaletteResults();
-            setTimeout(() => input.focus(), 30);
-        }
-
-        function closeCommandPalette() {
-            const modal = document.getElementById('commandPaletteModal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function buildCommandPaletteItems(query) {
-            const q = (query || '').trim().toLowerCase();
-            const entries = [];
-
-            const visibleProjects = isAdmin ? projects : projects.filter(p => p.visible !== false);
-            visibleProjects.forEach(p => {
-                entries.push({
-                    type: 'Ресурс',
-                    icon: normalizeFaClass(p.icon),
-                    title: p.title,
-                    subtitle: p.desc || p.url || '',
-                    action: () => {
-                        logVisit(p.title, p.url);
-                        window.open(p.url, '_blank', 'noopener');
-                    }
-                });
-            });
-
-            categories.forEach(c => {
-                entries.push({
-                    type: 'Розділ',
-                    icon: 'fa-solid ' + (c.icon || 'fa-folder'),
-                    title: 'Розділ: ' + c.name,
-                    subtitle: 'Перемкнути активний розділ порталу',
-                    action: () => setCategory(c.id)
-                });
-            });
-
-            entries.push(
-                { type: 'Дія', icon: 'fa-solid fa-ship', title: 'Перемкнути модуль AIS мапи', subtitle: 'Показати або приховати карту дислокації', action: () => quickToggleModule('showAis') },
-                { type: 'Дія', icon: 'fa-solid fa-cloud-sun-rain', title: 'Перемкнути гідрометеомоніторинг', subtitle: 'Показати або приховати погоду в портах', action: () => quickToggleModule('showWeather') },
-                { type: 'Дія', icon: 'fa-solid fa-text-height', title: 'Збільшити масштаб шрифту (A+)', subtitle: 'Збільшити розмір тексту інтерфейсу', action: () => adjustFont(10) },
-                { type: 'Дія', icon: 'fa-solid fa-rotate-left', title: 'Скинути масштаб шрифту (100%)', subtitle: 'Повернути стандартний розмір тексту', action: () => resetFont() }
-            );
-
-            if (!q) return entries.slice(0, 14);
-            return entries.filter(item =>
-                item.title.toLowerCase().includes(q) ||
-                item.subtitle.toLowerCase().includes(q) ||
-                item.type.toLowerCase().includes(q)
-            ).slice(0, 16);
-        }
-
-        function executeCommandPaletteItem(idx) {
-            const input = document.getElementById('cmdPaletteInput');
-            const list = buildCommandPaletteItems(input ? input.value : '');
-            const chosen = list[idx];
-            closeCommandPalette();
-            if (chosen && typeof chosen.action === 'function') chosen.action();
-        }
-
-        function renderCommandPaletteResults() {
-            const box = document.getElementById('cmdPaletteResults');
-            const input = document.getElementById('cmdPaletteInput');
-            if (!box) return;
-            const list = buildCommandPaletteItems(input ? input.value : '');
-            if (!list.length) {
-                box.innerHTML = '<div class="p-6 text-center ps-text-secondary">Нічого не знайдено за вашим запитом</div>';
-                return;
-            }
-            if (cmdSelectedIndex >= list.length) cmdSelectedIndex = 0;
-            box.innerHTML = list.map((item, idx) => {
-                const active = idx === cmdSelectedIndex;
-                return (
-                    '<button type="button" onclick="executeCommandPaletteItem(' + idx + ')" ' +
-                    'onmouseenter="cmdSelectedIndex=' + idx + ';renderCommandPaletteResults();" ' +
-                    'class="w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 transition ' + (active ? 'bg-[#eef4fb] text-[#0057b8]' : 'hover:bg-[#f8fafc]') + '">' +
-                    '<span class="flex items-center gap-2.5 min-w-0">' +
-                    '<i class="' + escapeHtml(item.icon) + ' text-[#0057b8] shrink-0 w-4 text-center"></i>' +
-                    '<span class="min-w-0">' +
-                    '<span class="font-medium block truncate ps-text-primary">' + escapeHtml(item.title) + '</span>' +
-                    '<span class="text-[11px] ps-text-secondary block truncate">' + escapeHtml(item.subtitle) + '</span>' +
-                    '</span>' +
-                    '</span>' +
-                    '<span class="text-[10px] px-2 py-0.5 rounded bg-[#f3f5f8] border border-[#e0e4ea] ps-text-secondary shrink-0">' + escapeHtml(item.type) + '</span>' +
-                    '</button>'
-                );
-            }).join('');
-        }
-
         const ADMIN_PASS_MIN = 2101;
         const ADMIN_PASS_MAX = 2110;
 
@@ -1397,8 +1110,7 @@
             ghToken: 'eis_gh_token',
             ghRepo: 'eis_gh_repo',
             ghPath: 'eis_gh_path',
-            ghPublishSecret: 'eis_gh_publish_secret',
-            pinnedProjects: 'eis_pinned_projects_v18'
+            ghPublishSecret: 'eis_gh_publish_secret'
         };
 
         const SITE_TYPE_LABELS = {
@@ -1499,9 +1211,6 @@
         let isAdmin = localStorage.getItem(STORAGE_KEYS.isAdmin) === 'true';
         let currentCategory = 'dept';
         let currentSiteType = 'all';
-        let currentStatusFilter = 'all';
-        let pinnedProjectIds = loadJson(STORAGE_KEYS.pinnedProjects, []);
-        let cmdSelectedIndex = 0;
         let viewMode = localStorage.getItem(STORAGE_KEYS.viewMode) || 'tiles';
         let fontScale = Number(localStorage.getItem(STORAGE_KEYS.fontScale)) || 100;
         let mapInited = false;
@@ -1604,50 +1313,6 @@
             const dd = document.getElementById('iconPickerDropdown');
             if (wrapper && dd && !wrapper.contains(e.target)) {
                 dd.classList.add('hidden');
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            const cmdModal = document.getElementById('commandPaletteModal');
-            const cmdOpen = cmdModal && !cmdModal.classList.contains('hidden');
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                if (cmdOpen) closeCommandPalette();
-                else openCommandPalette();
-                return;
-            }
-            if (cmdOpen) {
-                const list = buildCommandPaletteItems(document.getElementById('cmdPaletteInput')?.value || '');
-                if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    cmdSelectedIndex = list.length ? (cmdSelectedIndex + 1) % list.length : 0;
-                    renderCommandPaletteResults();
-                } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    cmdSelectedIndex = list.length ? (cmdSelectedIndex - 1 + list.length) % list.length : 0;
-                    renderCommandPaletteResults();
-                } else if (e.key === 'Enter') {
-                    e.preventDefault();
-                    executeCommandPaletteItem(cmdSelectedIndex);
-                } else if (e.key === 'Escape') {
-                    e.preventDefault();
-                    closeCommandPalette();
-                }
-                return;
-            }
-            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-            if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
-                const searchInput = document.getElementById('searchInput');
-                if (searchInput) {
-                    e.preventDefault();
-                    searchInput.removeAttribute('readonly');
-                    searchInput.focus();
-                }
-            } else if (e.key === 'Escape') {
-                closeMenuDrawer();
-                closeContactModal();
-                closeProjectEditModal();
-                closeLoginModal();
             }
         });
 
@@ -1855,9 +1520,6 @@
         function initUI() {
             renderTabs();
             renderSiteTypeFilter();
-            renderStatusFilter();
-            renderKpiStrip();
-            renderPinnedFavorites();
             updateViewSwitcherUI();
             renderCards();
             updateModulesVisibility();
@@ -1984,239 +1646,31 @@
                 const cls = active
                     ? 'border-[#0057b8] text-[#0057b8] font-semibold'
                     : 'border-transparent ps-text-primary hover:text-[#0057b8]';
-                const isDrawerHere = drawerOpenForCategory === c.id;
-                return (
-                    '<div class="inline-flex items-center gap-0.5 pb-1.5 transition border-b-2 shrink-0 ' + cls + '">' +
-                    '<button type="button" onclick="setCategory(\'' + escapeHtml(c.id) + '\')" class="flex items-center gap-1.5 focus:outline-none">' +
-                    '<i class="fa-solid ' + escapeHtml(c.icon) + '"></i>' +
-                    '<span>' + escapeHtml(c.name) + '</span>' +
-                    '</button>' +
-                    '<button type="button" onclick="openCategoryDrawerByButton(event, \'' + escapeHtml(c.id) + '\')" title="Швидкий перелік розділу" class="p-0.5 rounded hover:bg-[#e0e4ea]/70 focus:outline-none">' +
-                    '<i class="fa-solid ' + (isDrawerHere ? 'fa-chevron-up' : 'fa-chevron-down') + ' text-[9px] opacity-75"></i>' +
-                    '</button>' +
-                    '</div>'
-                );
+                return '<button type="button" onclick="setCategory(\'' + escapeHtml(c.id) + '\')" class="pb-1.5 transition border-b-2 flex items-center gap-1.5 shrink-0 ' + cls + '"><i class="fa-solid ' + escapeHtml(c.icon) + '"></i> <span>' + escapeHtml(c.name) + '</span></button>';
             }).join('');
         }
-
-        const SUBTLE_TILE_PALETTES = [
-            { accent: '#0057b8', soft: '#e6f0fc', tint: '#f3f8fe', tintHover: '#e8f1fd', border: '#bfd8f5', borderMuted: '#cfe1f7' },
-            { accent: '#0f6e5c', soft: '#e2f4f0', tint: '#f1faf7', tintHover: '#e5f5f1', border: '#b6dfd6', borderMuted: '#cae9e2' },
-            { accent: '#5b4699', soft: '#ede8fa', tint: '#f7f5fd', tintHover: '#efebf9', border: '#cfc4ee', borderMuted: '#ded6f4' },
-            { accent: '#8c5412', soft: '#faebd7', tint: '#fdf7ef', tintHover: '#fbf0e0', border: '#e9cca4', borderMuted: '#f1dcc0' },
-            { accent: '#255c8a', soft: '#e4eff8', tint: '#f2f7fc', tintHover: '#e7f0f9', border: '#bbd4ea', borderMuted: '#cee0f0' },
-            { accent: '#3d6b35', soft: '#e7f4e4', tint: '#f3f9f1', tintHover: '#e8f4e5', border: '#bfe0b8', borderMuted: '#d0e9cb' },
-            { accent: '#8a2d4b', soft: '#f8e6ec', tint: '#fdf4f7', tintHover: '#fae9ef', border: '#e8b9c8', borderMuted: '#f0ced9' },
-            { accent: '#1e607a', soft: '#e3f1f6', tint: '#f1f8fb', tintHover: '#e6f2f7', border: '#b5d7e4', borderMuted: '#c9e1ea' }
-        ];
-
-        function hexToMutedFill(hex, alpha = 0.055) {
-            const clean = (hex || '').replace('#', '');
-            if (!/^[0-9a-fA-F]{6}$/.test(clean)) return '#f7faff';
-            const r = parseInt(clean.slice(0, 2), 16);
-            const g = parseInt(clean.slice(2, 4), 16);
-            const b = parseInt(clean.slice(4, 6), 16);
-            const mix = (c) => Math.round(255 * (1 - alpha) + c * alpha);
-            return 'rgb(' + mix(r) + ', ' + mix(g) + ', ' + mix(b) + ')';
-        }
-
-        function getTilePalette(project, index) {
-            if (project && /^#[0-9a-fA-F]{6}$/.test(project.color || '')) {
-                const hex = project.color;
-                return {
-                    accent: hex,
-                    soft: hexToMutedFill(hex, 0.14),
-                    tint: hexToMutedFill(hex, 0.06),
-                    tintHover: hexToMutedFill(hex, 0.11),
-                    border: hex + '55',
-                    borderMuted: hexToMutedFill(hex, 0.22)
-                };
-            }
-            const seed = (Number(project?.id) || 0) * 7 + (index + 1) * 3;
-            return SUBTLE_TILE_PALETTES[Math.abs(seed) % SUBTLE_TILE_PALETTES.length];
-        }
-
-        let drawerOpenForCategory = null;
-        let drawerCloseTimer = null;
-
-        function closeMenuDrawer() {
-            const drawer = document.getElementById('menuQuickDrawer');
-            if (!drawer) return;
-            drawerOpenForCategory = null;
-            drawer.classList.remove('drawer-open');
-            drawer.classList.add('drawer-closed');
-            if (drawerCloseTimer) clearTimeout(drawerCloseTimer);
-            drawerCloseTimer = setTimeout(() => {
-                if (!drawerOpenForCategory) drawer.classList.add('hidden');
-            }, 220);
-        }
-
-        function toggleMenuDrawer(catId) {
-            const drawer = document.getElementById('menuQuickDrawer');
-            const grid = document.getElementById('menuDrawerGrid');
-            const titleEl = document.getElementById('menuDrawerTitle');
-            const countEl = document.getElementById('menuDrawerCount');
-            if (!drawer || !grid) return;
-
-            if (drawerOpenForCategory === catId && !drawer.classList.contains('hidden')) {
-                closeMenuDrawer();
-                return;
-            }
-
-            let items = projects.slice();
-            if (!isAdmin) items = items.filter(p => p.visible !== false);
-            if (catId !== 'all') items = items.filter(p => p.category === catId);
-            items.sort((a, b) => (a.order || 0) - (b.order || 0));
-
-            const catObj = categories.find(c => c.id === catId);
-            if (titleEl) titleEl.textContent = 'Швидкий перехід: ' + (catObj ? catObj.name : catId);
-            if (countEl) countEl.textContent = '(' + items.length + ')';
-
-            if (!items.length) {
-                grid.innerHTML = '<div class="col-span-full text-xs ps-text-secondary py-2">У цьому розділі наразі немає доступних систем.</div>';
-            } else {
-                grid.innerHTML = items.map(p => (
-                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" ' +
-                    'onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" ' +
-                    'class="drawer-item-link flex items-center justify-between gap-2 px-3 py-2 rounded-md bg-white border border-[#e0e4ea] text-xs ps-text-primary">' +
-                    '<span class="flex items-center gap-2 min-w-0">' +
-                    '<i class="' + escapeHtml(normalizeFaClass(p.icon)) + ' text-[#0057b8] shrink-0"></i>' +
-                    '<span class="font-medium truncate">' + escapeHtml(p.title) + '</span>' +
-                    '</span>' +
-                    '<i class="fa-solid fa-arrow-up-right-from-square text-[10px] ps-text-secondary shrink-0"></i>' +
-                    '</a>'
-                )).join('');
-            }
-
-            if (drawerCloseTimer) clearTimeout(drawerCloseTimer);
-            drawerOpenForCategory = catId;
-            drawer.classList.remove('hidden');
-            requestAnimationFrame(() => {
-                drawer.classList.remove('drawer-closed');
-                drawer.classList.add('drawer-open');
-            });
-
-            if (typeof anime !== 'undefined') {
-                anime({
-                    targets: '#menuQuickDrawer .drawer-item-link',
-                    opacity: [0, 1],
-                    translateY: [-4, 0],
-                    delay: anime.stagger(18),
-                    duration: 200,
-                    easing: 'easeOutQuad'
-                });
-            }
-        }
-
-        document.addEventListener('click', (e) => {
-            const header = document.querySelector('header.ps-header');
-            const drawer = document.getElementById('menuQuickDrawer');
-            if (drawer && !drawer.classList.contains('hidden') && header && !header.contains(e.target)) {
-                closeMenuDrawer();
-            }
-        });
 
         function setCategory(id) {
-            const sameCategory = currentCategory === id;
             currentCategory = id;
             currentSiteType = 'all';
-            currentStatusFilter = 'all';
             renderTabs();
             renderSiteTypeFilter();
-            renderStatusFilter();
-            renderKpiStrip();
             renderCards();
-            if (sameCategory) {
-                toggleMenuDrawer(id);
-            }
-        }
-
-        function setStatusFilter(statusKey) {
-            currentStatusFilter = (currentStatusFilter === statusKey && statusKey !== 'all') ? 'all' : statusKey;
-            renderStatusFilter();
-            renderCards();
-        }
-
-        function renderStatusFilter() {
-            const bar = document.getElementById('statusFilterBar');
-            if (!bar) return;
-            const opts = [
-                { key: 'all', label: 'Усі статуси' },
-                { key: 'Працює', label: 'Працює' },
-                { key: 'issues', label: 'Технічні роботи / У розробці' }
-            ];
-            bar.innerHTML = opts.map(o => {
-                const active = currentStatusFilter === o.key;
-                const cls = active
-                    ? 'bg-[#0057b8] text-white border-[#0057b8] font-medium'
-                    : 'bg-[#f3f5f8] border-[#e0e4ea] ps-text-secondary hover:border-[#0057b8] hover:text-[#0057b8]';
-                const safeKey = String(o.key).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-                const onclickAttr = escapeHtml("setStatusFilter('" + safeKey + "')");
-                return '<button type="button" onclick="' + onclickAttr + '" class="px-2.5 py-1 rounded border text-xs transition ' + cls + '">' + escapeHtml(o.label) + '</button>';
-            }).join('');
-        }
-
-
-        function quickToggleModule(flagName) {
-            moduleConfig[flagName] = !moduleConfig[flagName];
-            localStorage.setItem(STORAGE_KEYS.moduleConfig, JSON.stringify(moduleConfig));
-            updateModulesVisibility();
-            renderKpiStrip();
-            showToast((flagName === 'showAis' ? 'AIS мапа' : 'Гідрометеомоніторинг') + ': ' + (moduleConfig[flagName] ? 'увімкнено' : 'приховано'));
-        }
-
-        function renderKpiStrip() {
-            const totalEl = document.getElementById('kpiTotalCount');
-            const activeEl = document.getElementById('kpiActiveCount');
-            const attnEl = document.getElementById('kpiAttentionCount');
-            const modEl = document.getElementById('kpiModulesSummary');
-            if (!totalEl || !activeEl || !attnEl) return;
-
-            const visiblePool = isAdmin ? projects : projects.filter(p => p.visible !== false);
-            const activeCount = visiblePool.filter(p => (p.status || 'Працює') === 'Працює').length;
-            const attnCount = visiblePool.filter(p => (p.status || 'Працює') !== 'Працює').length;
-
-            totalEl.textContent = String(visiblePool.length);
-            activeEl.textContent = String(activeCount);
-            attnEl.textContent = String(attnCount);
-
-            if (modEl) {
-                const enabled = [];
-                if (moduleConfig.showAis || isAdmin) enabled.push('AIS');
-                if (moduleConfig.showWeather || isAdmin) enabled.push('Метео');
-                if (moduleConfig.showAnalytics || isAdmin) enabled.push('Аналітика');
-                if (moduleConfig.showLogs || isAdmin) enabled.push('Журнал');
-                modEl.textContent = enabled.length ? enabled.join(' · ') : 'Базовий режим';
-            }
-        }
-
-        function openCategoryDrawerByButton(event, id) {
-            if (event) event.stopPropagation();
-            if (currentCategory !== id) {
-                currentCategory = id;
-                currentSiteType = 'all';
-                renderTabs();
-                renderSiteTypeFilter();
-                renderCards();
-            }
-            toggleMenuDrawer(id);
         }
 
         function renderCards() {
             const grid = document.getElementById('cardsGrid');
             if (!grid) return;
-        
+
             const searchEl = document.getElementById('searchInput');
             const rawSearch = searchEl && !searchEl.value.includes('@') ? searchEl.value : '';
             const searchQ = rawSearch.trim().toLowerCase();
-        
+
             let items = projects.slice();
             if (!isAdmin) items = items.filter(p => p.visible !== false);
             if (currentCategory !== 'all') items = items.filter(p => p.category === currentCategory);
             if (currentSiteType !== 'all') items = items.filter(p => (p.siteType || 'other') === currentSiteType);
-            if (currentStatusFilter === 'Працює') items = items.filter(p => (p.status || 'Працює') === 'Працює');
-            if (currentStatusFilter === 'issues') items = items.filter(p => (p.status || 'Працює') !== 'Працює');
-        
+
             if (searchQ) {
                 items = items.filter(p =>
                     (p.title || '').toLowerCase().includes(searchQ) ||
@@ -2227,29 +1681,19 @@
                 );
             }
             items.sort((a, b) => (a.order || 0) - (b.order || 0));
-        
+
             const countEl = document.getElementById('cardsCount');
             if (countEl) countEl.innerText = 'Відображено: ' + items.length;
-        
+
             grid.className = (viewMode === 'list' || viewMode === 'compact')
                 ? 'flex flex-col gap-2'
                 : 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4';
-        
+
             if (items.length === 0) {
                 grid.innerHTML = '<div class="col-span-full py-12 text-center ps-text-secondary ps-surface"><i class="fa-solid fa-folder-open text-3xl mb-2 text-[#0057b8]"></i><p class="text-xs">Жодного проєкту не знайдено</p></div>';
                 return;
             }
-        
-            const jsEscape = (val) => String(val || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        
-            const makeLogVisitAttr = (p) => escapeHtml(
-                "logVisit('" + jsEscape(p.title) + "', '" + jsEscape(p.url) + "')"
-            );
-        
-            const makeCopyUrlAttr = (p) => escapeHtml(
-                "copyResourceUrl('" + jsEscape(p.url) + "', '" + jsEscape(p.title) + "')"
-            );
-        
+
             const renderAdminBtns = (p, visible) => isAdmin
                 ? '<div class="flex items-center gap-0.5 text-xs shrink-0">' +
                     '<button type="button" onclick="moveProjectOrder(' + p.id + ', -1)" title="Вгору" class="p-1.5 rounded hover:bg-[#e0e4ea] ps-text-secondary hover:text-black"><i class="fa-solid fa-arrow-up"></i></button>' +
@@ -2259,69 +1703,63 @@
                     '<button type="button" onclick="deleteProject(' + p.id + ')" title="Видалити" class="p-1.5 rounded hover:bg-[#e0e4ea] ps-text-secondary hover:text-black"><i class="fa-solid fa-trash"></i></button>' +
                   '</div>'
                 : '';
-        
+
             if (viewMode === 'list') {
                 grid.innerHTML = items.map(p => {
                     const visible = p.visible !== false;
                     const typeLabel = SITE_TYPE_LABELS[p.siteType] || '';
-                    const logAttr = makeLogVisitAttr(p);
                     return (
                         '<div class="ps-card px-4 py-3 flex flex-wrap sm:flex-nowrap items-center gap-3 ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
                         '<div class="w-8 h-8 rounded bg-white border border-[#e0e4ea] flex items-center justify-center text-[#000000] text-xs shrink-0"><i class="' + escapeHtml(normalizeFaClass(p.icon)) + '"></i></div>' +
                         '<div class="min-w-0 flex-1">' +
                         '<div class="flex flex-wrap items-center gap-2">' +
-                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="text-sm font-medium ps-text-primary hover:text-[#0057b8] transition truncate">' + escapeHtml(p.title) + '</a>' +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="text-sm font-medium ps-text-primary hover:text-[#0057b8] transition truncate">' + escapeHtml(p.title) + '</a>' +
                         (typeLabel ? '<span class="text-xs px-2 py-0.5 rounded bg-white border border-[#e0e4ea] ps-text-secondary">' + escapeHtml(typeLabel) + '</span>' : '') +
                         (!visible ? '<span class="text-xs px-2 py-0.5 rounded bg-white border border-[#e0e4ea] ps-text-secondary font-medium">Приховано</span>' : '') +
                         '</div>' +
                         '<p class="text-xs ps-text-secondary truncate mt-0.5">' + escapeHtml(p.desc || p.url || '') + '</p>' +
                         '</div>' +
                         renderAdminBtns(p, visible) +
-                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="ps-btn-primary px-3 py-1.5 text-xs shrink-0">Відкрити</a>' +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="ps-btn-primary px-3 py-1.5 text-xs shrink-0">Відкрити</a>' +
                         '</div>'
                     );
                 }).join('');
                 return;
             }
-        
+
             if (viewMode === 'compact') {
                 grid.innerHTML = items.map(p => {
                     const visible = p.visible !== false;
-                    const logAttr = makeLogVisitAttr(p);
                     return (
                         '<div class="ps-card px-3 py-2 flex items-center gap-2.5 text-xs ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
                         '<span class="w-2 h-2 rounded-full bg-[#0057b8] shrink-0"></span>' +
-                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="font-medium ps-text-primary hover:text-[#0057b8] truncate flex-1">' + escapeHtml(p.title) + '</a>' +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="font-medium ps-text-primary hover:text-[#0057b8] truncate flex-1">' + escapeHtml(p.title) + '</a>' +
                         '<span class="text-xs ps-text-secondary hidden sm:inline truncate max-w-[40%]">' + escapeHtml(p.desc || '') + '</span>' +
                         (isAdmin ? '<button type="button" onclick="toggleVisibility(' + p.id + ')" class="p-1 text-[#0057b8]"><i class="fa-solid ' + (visible ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>' : '') +
-                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="text-[#0057b8]"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>' +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="text-[#0057b8]"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>' +
                         '</div>'
                     );
                 }).join('');
                 return;
             }
-        
-            grid.innerHTML = items.map((p, idx) => {
-                const isOkStatus = (p.status || 'Працює') === 'Працює';
-                const statusClass = isOkStatus
-                    ? 'text-[#0f6e5c] bg-[#edf8f5] border-[#bfe5db]'
-                    : 'text-[#9a5b13] bg-[#fdf5e7] border-[#edd3a8]';
-                const statusDotColor = isOkStatus ? '#0f6e5c' : '#9a5b13';
-        
+
+            grid.innerHTML = items.map(p => {
+                const statusClass = p.status === 'Працює'
+                    ? 'text-[#0057b8] bg-white border-[#e0e4ea]'
+                    : 'ps-text-secondary bg-white border-[#e0e4ea]';
+
                 const visible = p.visible !== false;
                 const typeLabel = SITE_TYPE_LABELS[p.siteType] || '';
-                const pal = getTilePalette(p, idx);
-                const logAttr = makeLogVisitAttr(p);
-                const copyAttr = makeCopyUrlAttr(p);
-        
+
+                const cardAccent = /^#[0-9a-fA-F]{6}$/.test(p.color || '') ? p.color : '#0055a5';
                 return (
-                    '<div style="--card-accent:' + escapeHtml(pal.accent) + ';--card-accent-soft:' + escapeHtml(pal.soft) + ';--card-accent-border:' + escapeHtml(pal.border) + ';--card-tint:' + escapeHtml(pal.tint) + ';--card-tint-hover:' + escapeHtml(pal.tintHover) + ';--card-border-muted:' + escapeHtml(pal.borderMuted || pal.border) + ';" class="ps-card p-4 flex flex-col justify-between ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
+                    '<div style="--card-accent:' + escapeHtml(cardAccent) + ';--card-accent-soft:#e4effa;--card-accent-border:#c1daf2;--card-tint:#f3f8fd;--card-tint-hover:#e7f1fb;--card-border-muted:#d4e2ef;" class="ps-card p-4 flex flex-col justify-between ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
                     '<div class="flex items-start gap-3">' +
-                    '<div class="ps-card-icon w-9 h-9 rounded flex items-center justify-center text-sm shrink-0"><i class="' + escapeHtml(normalizeFaClass(p.icon)) + '"></i></div>' +
+                    '<div class="ps-card-icon w-9 h-9 rounded flex items-center justify-center text-sm shrink-0" style="color:' + escapeHtml(cardAccent) + ';"><i class="' + escapeHtml(normalizeFaClass(p.icon)) + '"></i></div>' +
                     '<div class="min-w-0 flex-1">' +
                     '<div class="flex items-start justify-between gap-2">' +
-                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="text-sm font-medium ps-text-primary hover:text-[#0057b8] transition leading-snug line-clamp-1" title="' + escapeHtml(p.title) + '">' + escapeHtml(p.title) + '</a>' +
-                    '<span class="ps-status-chip ' + statusClass + '"><span class="ps-status-dot" style="background:' + statusDotColor + '"></span>' + escapeHtml(p.status || 'Працює') + '</span>' +
+                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="text-sm font-medium ps-text-primary hover:text-[#0057b8] transition leading-snug line-clamp-1" title="' + escapeHtml(p.title) + '">' + escapeHtml(p.title) + '</a>' +
+                    '<span class="text-[11px] px-2 py-0.5 rounded border font-medium shrink-0 ' + statusClass + '">' + escapeHtml(p.status || 'Працює') + '</span>' +
                     '</div>' +
                     '<div class="flex items-center gap-2 mt-0.5">' +
                     (typeLabel ? '<span class="text-xs ps-text-secondary">' + escapeHtml(typeLabel) + '</span>' : '') +
@@ -2332,12 +1770,8 @@
                     '</div>' +
                     '<div class="flex items-center justify-between gap-2 mt-3.5 pt-2.5 border-t border-[#e0e4ea] text-xs">' +
                     (isAdmin ? renderAdminBtns(p, visible) : '') +
-                    '<div class="flex items-center gap-3">' +
                     '<button type="button" onclick="openContactModal(' + p.id + ')" class="ps-text-secondary hover:text-[#0057b8] font-medium text-xs flex items-center gap-1 transition"><i class="fa-solid fa-headset"></i> Підтримка</button>' +
-                    '<button type="button" onclick="' + copyAttr + '" title="Скопіювати посилання" class="ps-text-secondary hover:text-[#0057b8] text-xs flex items-center gap-1 transition"><i class="fa-regular fa-copy"></i> URL</button>' +
-                    '<button type="button" onclick="togglePinProject(' + p.id + ')" title="' + (pinnedProjectIds.includes(p.id) ? 'Відкріпити' : 'Закріпити') + '" class="ps-pin-btn ' + (pinnedProjectIds.includes(p.id) ? 'is-pinned text-[#0057b8]' : 'ps-text-secondary hover:text-[#0057b8]') + ' text-xs flex items-center gap-1"><i class="fa-solid fa-thumbtack"></i></button>' +
-                    '</div>' +
-                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="' + logAttr + '" class="ps-btn-primary px-3 py-1 text-xs flex items-center gap-1.5">Відкрити <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>' +
+                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="ps-btn-primary px-3 py-1 text-xs flex items-center gap-1.5">Відкрити <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>' +
                     '</div>' +
                     '</div>'
                 );
