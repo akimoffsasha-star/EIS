@@ -476,6 +476,18 @@
             background-color: #17202d;
             border-color: #17202d;
         }
+
+        .ps-pin-btn {
+            opacity: 0.72;
+            transition: opacity 0.15s ease, color 0.15s ease, transform 0.15s ease;
+        }
+        .ps-card:hover .ps-pin-btn,
+        .ps-pin-btn.is-pinned {
+            opacity: 1;
+        }
+        .ps-cmd-backdrop {
+            backdrop-filter: blur(4px);
+        }
     </style>
 </head>
 <body class="ministry-theme flex flex-col min-h-screen antialiased">
@@ -520,16 +532,24 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-end">
-                <div class="relative flex-grow sm:flex-grow-0">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 ps-text-secondary text-xs"></i>
-                    <input type="search" id="searchInput" name="eis_filter_query"
-                           oninput="handleSearch()"
-                           onfocus="this.removeAttribute('readonly'); if(this.value.includes('@')) this.value='';"
-                           readonly
-                           placeholder="Пошук систем, підрозділу, URL..."
-                           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                           data-lpignore="true" data-1p-ignore="true" data-form-type="other"
-                           class="ps-input w-full sm:w-60 pl-9 pr-3 py-1.5 text-xs">
+                <div class="relative flex-grow sm:flex-grow-0 flex items-center gap-1.5">
+                    <div class="relative flex-grow">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 ps-text-secondary text-xs"></i>
+                        <input type="search" id="searchInput" name="eis_filter_query"
+                               oninput="handleSearch()"
+                               onfocus="this.removeAttribute('readonly'); if(this.value.includes('@')) this.value='';"
+                               readonly
+                               placeholder="Пошук систем, підрозділу, URL..."
+                               autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                               data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+                               class="ps-input w-full sm:w-60 pl-9 pr-8 py-1.5 text-xs">
+                        <span class="ps-kbd hidden lg:inline-block absolute right-2 top-1/2 -translate-y-1/2">/</span>
+                    </div>
+                    <button type="button" onclick="openCommandPalette()" title="Швидка палітра команд (Ctrl+K)"
+                            class="ps-btn-ghost px-2.5 py-1.5 text-xs flex items-center gap-1 shrink-0">
+                        <i class="fa-solid fa-terminal text-[#0057b8]"></i>
+                        <span class="hidden xl:inline">Ctrl+K</span>
+                    </button>
                 </div>
 
                 <div class="flex items-center bg-[#f3f5f8] border border-[#e0e4ea] rounded-lg p-0.5 text-xs font-medium ps-text-primary">
@@ -671,6 +691,21 @@
             <p class="text-xs ps-text-secondary">
                 На кожній плитці доступні кнопки ▲ ▼ 👁️ ✏️ 🗑️. Зміни зберігаються локально. Для постійного зберігання: <strong class="ps-text-primary">Опублікувати на GitHub</strong> (потрібен PAT) або експорт JSON.
             </p>
+        </section>
+
+        <!-- PINNED QUICK ACCESS BAR -->
+        <section id="pinnedFavoritesSection" class="hidden ps-surface p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs font-semibold ps-text-primary">
+                    <i class="fa-solid fa-thumbtack text-[#0057b8]"></i>
+                    <span>Закріплені робочі ресурси</span>
+                    <span id="pinnedCountBadge" class="font-mono text-[11px] ps-text-secondary"></span>
+                </div>
+                <button type="button" onclick="clearPinnedProjects()" class="text-[11px] ps-text-secondary hover:text-[#0057b8] transition">
+                    Очистити закріплені
+                </button>
+            </div>
+            <div id="pinnedFavoritesList" class="flex flex-wrap gap-2"></div>
         </section>
 
         <!-- PORTAL CARDS / LIST -->
@@ -1137,6 +1172,24 @@
         <span id="toastMessage">Збережено</span>
     </div>
 
+    <!-- COMMAND PALETTE MODAL (CTRL+K / CMD+K) -->
+    <div id="commandPaletteModal" class="ps-cmd-backdrop fixed inset-0 bg-black/50 hidden items-start justify-center pt-16 sm:pt-24 p-4 z-50" onclick="if(event.target===this) closeCommandPalette()">
+        <div class="bg-white border border-[#dde3ec] rounded-xl max-w-xl w-full shadow-2xl overflow-hidden text-[#0b1320]">
+            <div class="flex items-center gap-2.5 px-4 py-3 border-b border-[#e0e4ea] bg-[#fbfcfe]">
+                <i class="fa-solid fa-magnifying-glass text-[#0057b8] text-sm"></i>
+                <input type="text" id="cmdPaletteInput" oninput="renderCommandPaletteResults()"
+                       placeholder="Перейти до реєстру, розділу або виконати дію..."
+                       class="w-full bg-transparent text-sm focus:outline-none">
+                <span class="ps-kbd">ESC</span>
+            </div>
+            <div id="cmdPaletteResults" class="max-h-80 overflow-y-auto divide-y divide-[#eef2f6] text-xs"></div>
+            <div class="px-4 py-2 bg-[#f3f5f8] border-t border-[#e0e4ea] flex items-center justify-between text-[11px] ps-text-secondary">
+                <span>Пошук по ресурсах, розділах та командах</span>
+                <span><span class="ps-kbd">↑↓</span> навігація · <span class="ps-kbd">Enter</span> відкрити</span>
+            </div>
+        </div>
+    </div>
+
     <!-- FIXED FOOTER IN GOV STYLE -->
     <footer class="ps-footer gov-footer py-2.5 px-4 sm:px-6 text-xs safe-pb">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
@@ -1153,6 +1206,170 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
+
+        function togglePinProject(id) {
+            const idx = pinnedProjectIds.indexOf(id);
+            if (idx === -1) {
+                pinnedProjectIds.unshift(id);
+                pinnedProjectIds = pinnedProjectIds.slice(0, 6);
+                showToast('Ресурс закріплено для швидкого доступу');
+            } else {
+                pinnedProjectIds.splice(idx, 1);
+                showToast('Ресурс відкріплено');
+            }
+            localStorage.setItem(STORAGE_KEYS.pinnedProjects, JSON.stringify(pinnedProjectIds));
+            renderPinnedFavorites();
+            renderCards();
+        }
+
+        function clearPinnedProjects() {
+            pinnedProjectIds = [];
+            localStorage.setItem(STORAGE_KEYS.pinnedProjects, JSON.stringify(pinnedProjectIds));
+            renderPinnedFavorites();
+            renderCards();
+            showToast('Список закріплених очищено');
+        }
+
+        function renderPinnedFavorites() {
+            const sec = document.getElementById('pinnedFavoritesSection');
+            const list = document.getElementById('pinnedFavoritesList');
+            const badge = document.getElementById('pinnedCountBadge');
+            if (!sec || !list) return;
+
+            const pinnedItems = pinnedProjectIds
+                .map(id => projects.find(p => p.id === id))
+                .filter(p => p && (isAdmin || p.visible !== false));
+
+            if (!pinnedItems.length) {
+                sec.classList.add('hidden');
+                return;
+            }
+            sec.classList.remove('hidden');
+            if (badge) badge.textContent = '(' + pinnedItems.length + ')';
+
+            list.innerHTML = pinnedItems.map(p => (
+                '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" ' +
+                'onclick="logVisit('' + escapeHtml(p.title) + '', '' + escapeHtml(p.url) + '')" ' +
+                'class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#dde3ec] hover:border-[#0057b8] text-xs font-medium ps-text-primary hover:text-[#0057b8] transition shadow-xs">' +
+                '<i class="' + escapeHtml(normalizeFaClass(p.icon)) + ' text-[#0057b8]"></i>' +
+                '<span>' + escapeHtml(p.title) + '</span>' +
+                '<i class="fa-solid fa-arrow-up-right-from-square text-[10px] ps-text-secondary"></i>' +
+                '</a>'
+            )).join('');
+        }
+
+        function copyResourceUrl(url, title) {
+            if (!url) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    showToast('Скопійовано URL: ' + title);
+                }).catch(() => {
+                    showToast('URL: ' + url);
+                });
+            } else {
+                showToast('URL: ' + url);
+            }
+        }
+
+        function openCommandPalette() {
+            const modal = document.getElementById('commandPaletteModal');
+            const input = document.getElementById('cmdPaletteInput');
+            if (!modal || !input) return;
+            cmdSelectedIndex = 0;
+            input.value = '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderCommandPaletteResults();
+            setTimeout(() => input.focus(), 30);
+        }
+
+        function closeCommandPalette() {
+            const modal = document.getElementById('commandPaletteModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function buildCommandPaletteItems(query) {
+            const q = (query || '').trim().toLowerCase();
+            const entries = [];
+
+            const visibleProjects = isAdmin ? projects : projects.filter(p => p.visible !== false);
+            visibleProjects.forEach(p => {
+                entries.push({
+                    type: 'Ресурс',
+                    icon: normalizeFaClass(p.icon),
+                    title: p.title,
+                    subtitle: p.desc || p.url || '',
+                    action: () => {
+                        logVisit(p.title, p.url);
+                        window.open(p.url, '_blank', 'noopener');
+                    }
+                });
+            });
+
+            categories.forEach(c => {
+                entries.push({
+                    type: 'Розділ',
+                    icon: 'fa-solid ' + (c.icon || 'fa-folder'),
+                    title: 'Розділ: ' + c.name,
+                    subtitle: 'Перемкнути активний розділ порталу',
+                    action: () => setCategory(c.id)
+                });
+            });
+
+            entries.push(
+                { type: 'Дія', icon: 'fa-solid fa-ship', title: 'Перемкнути модуль AIS мапи', subtitle: 'Показати або приховати карту дислокації', action: () => quickToggleModule('showAis') },
+                { type: 'Дія', icon: 'fa-solid fa-cloud-sun-rain', title: 'Перемкнути гідрометеомоніторинг', subtitle: 'Показати або приховати погоду в портах', action: () => quickToggleModule('showWeather') },
+                { type: 'Дія', icon: 'fa-solid fa-text-height', title: 'Збільшити масштаб шрифту (A+)', subtitle: 'Збільшити розмір тексту інтерфейсу', action: () => adjustFont(10) },
+                { type: 'Дія', icon: 'fa-solid fa-rotate-left', title: 'Скинути масштаб шрифту (100%)', subtitle: 'Повернути стандартний розмір тексту', action: () => resetFont() }
+            );
+
+            if (!q) return entries.slice(0, 14);
+            return entries.filter(item =>
+                item.title.toLowerCase().includes(q) ||
+                item.subtitle.toLowerCase().includes(q) ||
+                item.type.toLowerCase().includes(q)
+            ).slice(0, 16);
+        }
+
+        function executeCommandPaletteItem(idx) {
+            const input = document.getElementById('cmdPaletteInput');
+            const list = buildCommandPaletteItems(input ? input.value : '');
+            const chosen = list[idx];
+            closeCommandPalette();
+            if (chosen && typeof chosen.action === 'function') chosen.action();
+        }
+
+        function renderCommandPaletteResults() {
+            const box = document.getElementById('cmdPaletteResults');
+            const input = document.getElementById('cmdPaletteInput');
+            if (!box) return;
+            const list = buildCommandPaletteItems(input ? input.value : '');
+            if (!list.length) {
+                box.innerHTML = '<div class="p-6 text-center ps-text-secondary">Нічого не знайдено за вашим запитом</div>';
+                return;
+            }
+            if (cmdSelectedIndex >= list.length) cmdSelectedIndex = 0;
+            box.innerHTML = list.map((item, idx) => {
+                const active = idx === cmdSelectedIndex;
+                return (
+                    '<button type="button" onclick="executeCommandPaletteItem(' + idx + ')" ' +
+                    'onmouseenter="cmdSelectedIndex=' + idx + ';renderCommandPaletteResults();" ' +
+                    'class="w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 transition ' + (active ? 'bg-[#eef4fb] text-[#0057b8]' : 'hover:bg-[#f8fafc]') + '">' +
+                    '<span class="flex items-center gap-2.5 min-w-0">' +
+                    '<i class="' + escapeHtml(item.icon) + ' text-[#0057b8] shrink-0 w-4 text-center"></i>' +
+                    '<span class="min-w-0">' +
+                    '<span class="font-medium block truncate ps-text-primary">' + escapeHtml(item.title) + '</span>' +
+                    '<span class="text-[11px] ps-text-secondary block truncate">' + escapeHtml(item.subtitle) + '</span>' +
+                    '</span>' +
+                    '</span>' +
+                    '<span class="text-[10px] px-2 py-0.5 rounded bg-[#f3f5f8] border border-[#e0e4ea] ps-text-secondary shrink-0">' + escapeHtml(item.type) + '</span>' +
+                    '</button>'
+                );
+            }).join('');
+        }
+
         const ADMIN_PASS_MIN = 2101;
         const ADMIN_PASS_MAX = 2110;
 
@@ -1171,7 +1388,8 @@
             ghToken: 'eis_gh_token',
             ghRepo: 'eis_gh_repo',
             ghPath: 'eis_gh_path',
-            ghPublishSecret: 'eis_gh_publish_secret'
+            ghPublishSecret: 'eis_gh_publish_secret',
+            pinnedProjects: 'eis_pinned_projects_v18'
         };
 
         const SITE_TYPE_LABELS = {
@@ -1273,6 +1491,8 @@
         let currentCategory = 'dept';
         let currentSiteType = 'all';
         let currentStatusFilter = 'all';
+        let pinnedProjectIds = loadJson(STORAGE_KEYS.pinnedProjects, []);
+        let cmdSelectedIndex = 0;
         let viewMode = localStorage.getItem(STORAGE_KEYS.viewMode) || 'tiles';
         let fontScale = Number(localStorage.getItem(STORAGE_KEYS.fontScale)) || 100;
         let mapInited = false;
@@ -1379,6 +1599,33 @@
         });
 
         document.addEventListener('keydown', (e) => {
+            const cmdModal = document.getElementById('commandPaletteModal');
+            const cmdOpen = cmdModal && !cmdModal.classList.contains('hidden');
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                if (cmdOpen) closeCommandPalette();
+                else openCommandPalette();
+                return;
+            }
+            if (cmdOpen) {
+                const list = buildCommandPaletteItems(document.getElementById('cmdPaletteInput')?.value || '');
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    cmdSelectedIndex = list.length ? (cmdSelectedIndex + 1) % list.length : 0;
+                    renderCommandPaletteResults();
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    cmdSelectedIndex = list.length ? (cmdSelectedIndex - 1 + list.length) % list.length : 0;
+                    renderCommandPaletteResults();
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    executeCommandPaletteItem(cmdSelectedIndex);
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeCommandPalette();
+                }
+                return;
+            }
             const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
             if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
                 const searchInput = document.getElementById('searchInput');
@@ -1601,6 +1848,7 @@
             renderSiteTypeFilter();
             renderStatusFilter();
             renderKpiStrip();
+            renderPinnedFavorites();
             updateViewSwitcherUI();
             renderCards();
             updateModulesVisibility();
@@ -2058,8 +2306,15 @@
                     '</div>' +
                     '<div class="flex items-center justify-between gap-2 mt-3.5 pt-2.5 border-t border-[#e0e4ea] text-xs">' +
                     (isAdmin ? renderAdminBtns(p, visible) : '') +
+                    '<div class="flex items-center justify-between gap-2 mt-3.5 pt-2.5 border-t border-[#e0e4ea] text-xs">' +
+                    (isAdmin ? renderAdminBtns(p, visible) : '') +
+                    '<div class="flex items-center gap-3">' +
                     '<button type="button" onclick="openContactModal(' + p.id + ')" class="ps-text-secondary hover:text-[#0057b8] font-medium text-xs flex items-center gap-1 transition"><i class="fa-solid fa-headset"></i> Підтримка</button>' +
-                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="ps-btn-primary px-3 py-1 text-xs flex items-center gap-1.5">Відкрити <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>' +
+                    '<button type="button" onclick="copyResourceUrl('' + escapeHtml(p.url) + '', '' + escapeHtml(p.title) + '')" title="Скопіювати посилання" class="ps-text-secondary hover:text-[#0057b8] text-xs flex items-center gap-1 transition"><i class="fa-regular fa-copy"></i> URL</button>' +
+                    '<button type="button" onclick="togglePinProject(' + p.id + ')" title="' + (pinnedProjectIds.includes(p.id) ? 'Відкріпити' : 'Закріпити') + '" class="ps-pin-btn ' + (pinnedProjectIds.includes(p.id) ? 'is-pinned text-[#0057b8]' : 'ps-text-secondary hover:text-[#0057b8]') + ' text-xs flex items-center gap-1"><i class="fa-solid fa-thumbtack"></i></button>' +
+                    '</div>' +
+                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit('' + escapeHtml(p.title) + '', '' + escapeHtml(p.url) + '')" class="ps-btn-primary px-3 py-1 text-xs flex items-center gap-1.5">Відкрити <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>' +
+                    '</div>' +
                     '</div>' +
                     '</div>'
                 );
