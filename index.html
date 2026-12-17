@@ -1669,7 +1669,7 @@
 
         async function fetchWeatherForPort(port) {
             try {
-                const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + port.lat + '&longitude=' + port.lng + '¤t=temperature_2m,wind_speed_10m,weather_code&timezone=Europe/Kyiv&wind_speed_unit=ms';
+                const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + port.lat + '&longitude=' + port.lng + '&current=temperature_2m,wind_speed_10m,weather_code&timezone=Europe/Kyiv&wind_speed_unit=ms';
                 const res = await fetch(url);
                 if (!res.ok) throw new Error('API error');
                 const data = await res.json();
