@@ -2626,25 +2626,73 @@ footer .container {
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    // 1. Уніфікація кнопок панелі адміністратора (прибираємо «світлофор»)
-    const restyleAdminButtons = () => {
-      document.querySelectorAll('button').forEach(btn => {
-        const txt = btn.textContent.trim();
-        if (txt.includes('Додати проєкт') || txt.includes('Додати новий проєкт')) {
-          btn.style.cssText = 'background:#0f2744!important;color:#fff!important;border:1px solid #0f2744!important;border-radius:6px!important;font-weight:600!important;';
-        } else if (txt.includes('Опублікувати на GitHub') || txt.includes('Опублікувати зараз')) {
-          btn.style.cssText = 'background:#0ea5e9!important;color:#fff!important;border:1px solid #0284c7!important;border-radius:6px!important;font-weight:600!important;box-shadow:0 2px 8px rgba(14,165,233,.3)!important;';
-        } else if (
-          txt.includes('Експорт') || txt.includes('Імпорт') || txt.includes('Оновити з сервера') ||
-          txt.includes('Розділи') || txt.includes('AIS / Метео') || txt.includes('Модулі') || txt.includes('Усі налаштування')
-        ) {
-          btn.style.cssText = 'background:#ffffff!important;color:#0f2744!important;border:1px solid #e2e8f0!important;border-radius:6px!important;font-weight:500!important;';
-        }
-      });
-    };
-    restyleAdminButtons();
+    let isApplying = false;
 
-    // 2. Автопублікація через repository_dispatch із перевіркою ліміту 64 KB
+    const applyPortSecurityStyle = () => {
+      if (isApplying) return;
+      isApplying = true;
+
+      try {
+        // 1. Робимо нижній футер 100% непрозорим (Chrome + Firefox) навіть після зміни теми
+        const bottomBar = Array.from(document.querySelectorAll('footer, div')).find(el =>
+          el.textContent.includes('ЄІС ДМВВТ Enterprise') &&
+          getComputedStyle(el).position === 'fixed'
+        );
+
+        if (bottomBar) {
+          bottomBar.style.setProperty('background-color', '#0f2744', 'important');
+          bottomBar.style.setProperty('background-image', 'linear-gradient(90deg, #0f2744 0%, #1a3a5c 100%)', 'important');
+          bottomBar.style.setProperty('color', '#cbd5e1', 'important');
+          bottomBar.style.setProperty('opacity', '1', 'important');
+          bottomBar.style.setProperty('backdrop-filter', 'none', 'important');
+          bottomBar.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
+          bottomBar.style.setProperty('border-top', '1px solid #243f63', 'important');
+          bottomBar.style.setProperty('z-index', '9999', 'important');
+
+          bottomBar.querySelectorAll('span, a, p, div').forEach(child => {
+            child.style.setProperty('background-color', 'transparent', 'important');
+            child.style.setProperty('color', '#e2e8f0', 'important');
+          });
+        }
+
+        // 2. Уніфікація кнопок адмін-панелі, карток («Відкрити»), AIS та футера
+        document.querySelectorAll('button, a').forEach(el => {
+          const txt = el.textContent.trim();
+
+          if (txt.includes('Додати проєкт') || txt.includes('Додати новий проєкт')) {
+            el.style.cssText = 'background:#0f2744!important;color:#fff!important;border:1px solid #0f2744!important;border-radius:6px!important;font-weight:600!important;';
+          } else if (txt.includes('Опублікувати на GitHub') || txt.includes('Опублікувати зараз')) {
+            el.style.cssText = 'background:#0ea5e9!important;color:#fff!important;border:1px solid #0284c7!important;border-radius:6px!important;font-weight:600!important;box-shadow:0 2px 8px rgba(14,165,233,.3)!important;';
+          } else if (txt === 'Відкрити') {
+            el.style.cssText = 'background:#0f2744!important;color:#ffffff!important;border:1px solid #0f2744!important;border-radius:6px!important;font-weight:500!important;';
+          } else if (txt.includes('Панель Керування')) {
+            el.style.cssText = 'background:rgba(255,255,255,0.12)!important;color:#ffffff!important;border:1px solid rgba(255,255,255,0.3)!important;border-radius:6px!important;font-weight:500!important;';
+          } else if (
+            txt.includes('Експорт') || txt.includes('Імпорт') || txt.includes('Оновити з сервера') ||
+            txt.includes('Розділи') || txt.includes('AIS / Метео') || txt.includes('Модулі') || txt.includes('Усі налаштування') ||
+            txt === 'MarineTraffic' || txt === 'VesselFinder' || txt === 'АМПУ'
+          ) {
+            el.style.cssText = 'background:#ffffff!important;color:#0f2744!important;border:1px solid #cbd5e1!important;border-radius:6px!important;font-weight:500!important;';
+          }
+        });
+      } finally {
+        isApplying = false;
+      }
+    };
+
+    // Запускаємо одразу після завантаження
+    applyPortSecurityStyle();
+
+    // Відстежуємо як перемальовку карток, так і зміну класів/стилів при перемиканні теми
+    const observer = new MutationObserver(() => applyPortSecurityStyle());
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'style']
+    });
+
+    // 3. Автопублікація через repository_dispatch із перевіркою ліміту 64 KB
     let dispatchTimer = null;
     const origSetItem = localStorage.setItem.bind(localStorage);
 
@@ -2660,7 +2708,6 @@ footer .container {
 
         if (!hasPat) return;
 
-        // Перевірка ліміту GitHub repository_dispatch (64 KB = 65536 байт)
         const payloadBytes = new Blob([value]).size;
         if (payloadBytes > 62000) {
           console.warn(`Увага: розмір конфігурації (${payloadBytes} байт) наближається до ліміту GitHub dispatch (64 KB).`);
@@ -2677,6 +2724,36 @@ footer .container {
     };
   });
 </script>
+
+
+
+ <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Знаходимо нижній блок за його точним текстом
+    const bottomBar = Array.from(document.querySelectorAll('footer, div')).find(el =>
+      el.textContent.includes('ЄІС ДМВВТ Enterprise') &&
+      getComputedStyle(el).position === 'fixed'
+    );
+
+    if (bottomBar) {
+      bottomBar.style.setProperty('background-color', '#0f2744', 'important');
+      bottomBar.style.setProperty('background-image', 'linear-gradient(90deg, #0f2744 0%, #1a3a5c 100%)', 'important');
+      bottomBar.style.setProperty('color', '#cbd5e1', 'important');
+      bottomBar.style.setProperty('opacity', '1', 'important');
+      bottomBar.style.setProperty('backdrop-filter', 'none', 'important');
+      bottomBar.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
+      bottomBar.style.setProperty('border-top', '1px solid #243f63', 'important');
+      bottomBar.style.setProperty('z-index', '9999', 'important');
+
+      // Перефарбовуємо внутрішній текст та посилання, щоб не залишалися жовтими/темними
+      bottomBar.querySelectorAll('span, a, p, div').forEach(child => {
+        child.style.setProperty('background-color', 'transparent', 'important');
+        child.style.setProperty('color', '#e2e8f0', 'important');
+      });
+    }
+  });
+</script>
+   
 
 </body>
 </html>
