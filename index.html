@@ -98,6 +98,78 @@
             box-shadow: 0 2px 12px rgba(10, 22, 40, 0.03);
         }
 
+        /* Гармонійна адаптивна сітка банера (шапки) */
+        .ps-header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.875rem 1.25rem;
+        }
+
+        .ps-header-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            min-width: 0;
+            flex: 1 1 360px;
+        }
+
+        .ps-header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.5rem 0.625rem;
+            flex: 0 1 auto;
+        }
+
+        @media (max-width: 1024px) {
+            .ps-header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .ps-header-brand {
+                flex-basis: 100%;
+            }
+            .ps-header-controls {
+                justify-content: flex-start;
+            }
+        }
+
+        /* Годинник Київського часу */
+        .ps-kyiv-clock {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #f2f6fa;
+            border: 1px solid #d6e2ee;
+            border-radius: var(--gov-radius-md);
+            padding: 0.35rem 0.65rem;
+            line-height: 1.15;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .ps-kyiv-clock .clock-time {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text-primary);
+            letter-spacing: 0.02em;
+        }
+
+        .ps-kyiv-clock .clock-meta {
+            font-size: 0.65rem;
+            color: var(--gov-text-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
         .ps-brand-mark {
             background: linear-gradient(135deg, #00478a 0%, #0b7a75 100%);
             color: var(--gov-text-inverse);
@@ -113,6 +185,19 @@
             border-radius: 13px;
             border: 1px solid rgba(11, 122, 117, 0.28);
             pointer-events: none;
+        }
+
+        /* Без кольорового ореолу/обтікання біля емблеми */
+        .ps-brand-mark.no-halo,
+        .ps-brand-mark.no-halo::after {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            content: none !important;
+        }
+
+        .ps-brand-mark.no-halo img {
+            filter: none !important;
         }
 
         .ps-pill-tag {
@@ -578,19 +663,6 @@
         .hover\:border-\[\#0055a5\]:hover {
             border-color: #0b7a75 !important;
         }
-
-        /* Без кольорового ореолу/обтікання біля емблеми */
-        .ps-brand-mark.no-halo,
-        .ps-brand-mark.no-halo::after {
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            content: none !important;
-        }
-
-        .ps-brand-mark.no-halo img {
-            filter: none !important;
-        }
     </style>
 </head>
 <body class="ministry-theme flex flex-col min-h-screen antialiased">
@@ -616,49 +688,60 @@
 
     <!-- MAIN HEADER -->
     <header class="ps-header sticky top-0 z-40">
-        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center space-x-4">
-                <div class="ps-brand-mark no-halo w-20 h-20 flex items-center justify-center shrink-0 overflow-hidden">
-                    <img data-emblem alt="ЄІС ДМВВТ" class="w-16 h-16 object-contain">
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="ps-pill-tag px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider">
-                            PortSecurity · ЄІС ДМВВТ
-                        </span>
-                        <span id="adminBadge" class="hidden text-xs text-[#0b7a75] font-medium items-center gap-1">
-                            <i class="fa-solid fa-user-shield"></i> Режим Адміністратора
-                        </span>
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="ps-header-top">
+                <!-- BRAND BLOCK -->
+                <div class="ps-header-brand">
+                    <div class="ps-brand-mark no-halo w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center shrink-0 overflow-hidden">
+                        <img data-emblem alt="ЄІС ДМВВТ" class="w-14 h-14 sm:w-16 sm:h-16 object-contain">
                     </div>
-                    <h1 class="text-base sm:text-lg font-semibold tracking-tight ps-text-primary mt-0.5">
-                        Єдина Інформаційна Система Департаменту морського та внутрішнього водного транспорту
-                    </h1>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-end">
-                <div class="relative flex-grow sm:flex-grow-0">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 ps-text-secondary text-xs"></i>
-                    <input type="search" id="searchInput" name="eis_filter_query"
-                           oninput="handleSearch()"
-                           onfocus="this.removeAttribute('readonly'); if(this.value.includes('@')) this.value='';"
-                           readonly
-                           placeholder="Пошук систем, підрозділу, URL..."
-                           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                           data-lpignore="true" data-1p-ignore="true" data-form-type="other"
-                           class="ps-input w-full sm:w-60 pl-9 pr-3 py-1.5 text-xs">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="ps-pill-tag px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider shrink-0">
+                                PortSecurity · ЄІС ДМВВТ
+                            </span>
+                            <span id="adminBadge" class="hidden text-xs text-[#0b7a75] font-medium items-center gap-1 shrink-0">
+                                <i class="fa-solid fa-user-shield"></i> Режим Адміністратора
+                            </span>
+                        </div>
+                        <h1 class="text-sm sm:text-base lg:text-lg font-semibold tracking-tight ps-text-primary mt-1 leading-snug">
+                            Єдина Інформаційна Система Департаменту морського та внутрішнього водного транспорту
+                        </h1>
+                    </div>
                 </div>
 
-                <div class="flex items-center bg-[#f2f6fa] border border-[#d6e2ee] rounded-lg p-0.5 text-xs font-medium ps-text-primary">
-                    <button type="button" onclick="adjustFont(-10)" title="Зменшити шрифт" class="px-2 py-1 hover:bg-white rounded transition">A-</button>
-                    <button type="button" onclick="resetFont()" title="Скинути шрифт" class="px-2 py-1 hover:bg-white rounded border-x border-[#d6e2ee] transition">A</button>
-                    <button type="button" onclick="adjustFont(10)" title="Збільшити шрифт" class="px-2 py-1 hover:bg-white rounded transition">A+</button>
-                </div>
+                <!-- CONTROLS & KYIV CLOCK -->
+                <div class="ps-header-controls">
+                    <div class="relative flex-grow sm:flex-grow-0 min-w-[180px]">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 ps-text-secondary text-xs"></i>
+                        <input type="search" id="searchInput" name="eis_filter_query"
+                               oninput="handleSearch()"
+                               onfocus="this.removeAttribute('readonly'); if(this.value.includes('@')) this.value='';"
+                               readonly
+                               placeholder="Пошук систем, підрозділу, URL..."
+                               autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                               data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+                               class="ps-input w-full sm:w-56 lg:w-60 pl-9 pr-3 py-1.5 text-xs">
+                    </div>
 
-                <button type="button" id="authBtn" onclick="openLoginModal()"
-                        class="ps-btn-ghost px-3.5 py-1.5 text-xs flex items-center gap-1.5">
-                    <i class="fa-solid fa-lock text-[#0b7a75]"></i> <span>Вхід Адміністратора</span>
-                </button>
+                    <div class="flex items-center bg-[#f2f6fa] border border-[#d6e2ee] rounded-lg p-0.5 text-xs font-medium ps-text-primary shrink-0">
+                        <button type="button" onclick="adjustFont(-10)" title="Зменшити шрифт" class="px-2 py-1 hover:bg-white rounded transition">A-</button>
+                        <button type="button" onclick="resetFont()" title="Скинути шрифт" class="px-2 py-1 hover:bg-white rounded border-x border-[#d6e2ee] transition">A</button>
+                        <button type="button" onclick="adjustFont(10)" title="Збільшити шрифт" class="px-2 py-1 hover:bg-white rounded transition">A+</button>
+                    </div>
+
+                    <button type="button" id="authBtn" onclick="openLoginModal()"
+                            class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-lock text-[#0b7a75]"></i> <span>Вхід Адміністратора</span>
+                    </button>
+
+                    <!-- KYIV CLOCK -->
+                     <div id="kyivClock" class="ps-kyiv-clock" title="Київський час (Europe/Kyiv)">
+                        <i class="fa-regular fa-clock text-[#0b7a75] text-sm"></i>
+                        <span id="kyivClockTime" class="clock-time">--:--</span>
+                        <span id="kyivClockSub" class="clock-meta font-medium text-[#08625e]">---, --.--</span>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -1333,6 +1416,39 @@
         let analyticsChartInstance = null;
         let searchDebounceTimer = null;
 
+        /* Годинник Київського часу */
+        function updateKyivClock() {
+            const timeEl = document.getElementById('kyivClockTime');
+            const subEl = document.getElementById('kyivClockSub');
+            if (!timeEl || !subEl) return;
+            const now = new Date();
+            try {
+                timeEl.textContent = new Intl.DateTimeFormat('uk-UA', {
+                    timeZone: 'Europe/Kyiv',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }).format(now);
+
+                const weekday = new Intl.DateTimeFormat('uk-UA', {
+                    timeZone: 'Europe/Kyiv',
+                    weekday: 'short'
+                }).format(now).replace('.', '');
+
+                const dayMonth = new Intl.DateTimeFormat('uk-UA', {
+                    timeZone: 'Europe/Kyiv',
+                    day: '2-digit',
+                    month: '2-digit'
+                }).format(now);
+
+                const capWeekday = weekday.charAt(0).toUpperCase() + weekday.slice(1);
+                subEl.textContent = capWeekday + ', ' + dayMonth;
+            } catch (err) {
+                timeEl.textContent = now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+                subEl.textContent = now.toLocaleDateString('uk-UA', { weekday: 'short', day: '2-digit', month: '2-digit' });
+            }
+        }
+
         function escapeHtml(str) {
             const s = String(str ?? '');
             const amp = String.fromCharCode(38);
@@ -1433,6 +1549,8 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             applyFontScale();
+            updateKyivClock();
+            setInterval(updateKyivClock, 1000);
 
             const searchEl = document.getElementById('searchInput');
             if (searchEl) {
