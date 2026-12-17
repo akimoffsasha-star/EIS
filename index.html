@@ -971,15 +971,16 @@
             let out = '';
             for (let i = 0; i < s.length; i += 1) {
                 const code = s.charCodeAt(i);
-                if (code === 38) out += '&';
-                else if (code === 60) out += '<';
-                else if (code === 62) out += '>';
-                else if (code === 34) out += '"';
-                else if (code === 39) out += ''';
+                if (code === 38) out += '&amp;';
+                else if (code === 60) out += '&lt;';
+                else if (code === 62) out += '&gt;';
+                else if (code === 34) out += '&quot;';
+                else if (code === 39) out += '&#39;';
                 else out += s.charAt(i);
             }
             return out;
         }
+
 
         function showToast(msg) {
             const toast = document.getElementById('toastNotification');
