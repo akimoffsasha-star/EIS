@@ -1595,7 +1595,18 @@
                 const cls = active
                     ? 'border-[#0057b8] text-[#0057b8] font-semibold'
                     : 'border-transparent ps-text-primary hover:text-[#0057b8]';
-                const isDrawerHere = drawerOpenForCategory === c.id; return '<button type="button" onclick="setCategory(\'' + escapeHtml(c.id) + '\')" class="pb-1.5 transition border-b-2 flex items-center gap-1.5 shrink-0 ' + cls + '"><i class="fa-solid ' + escapeHtml(c.icon) + '"></i> <span>' + escapeHtml(c.name) + '</span><i class="fa-solid ' + (isDrawerHere ? 'fa-chevron-up' : 'fa-chevron-down') + ' text-[9px] opacity-65"></i></button>';
+                const isDrawerHere = drawerOpenForCategory === c.id;
+                return (
+                    '<div class="inline-flex items-center gap-0.5 pb-1.5 transition border-b-2 shrink-0 ' + cls + '">' +
+                    '<button type="button" onclick="setCategory(\'' + escapeHtml(c.id) + '\')" class="flex items-center gap-1.5 focus:outline-none">' +
+                    '<i class="fa-solid ' + escapeHtml(c.icon) + '"></i>' +
+                    '<span>' + escapeHtml(c.name) + '</span>' +
+                    '</button>' +
+                    '<button type="button" onclick="openCategoryDrawerByButton(event, \'' + escapeHtml(c.id) + '\')" title="Швидкий перелік розділу" class="p-0.5 rounded hover:bg-[#e0e4ea]/70 focus:outline-none">' +
+                    '<i class="fa-solid ' + (isDrawerHere ? 'fa-chevron-up' : 'fa-chevron-down') + ' text-[9px] opacity-75"></i>' +
+                    '</button>' +
+                    '</div>'
+                );
             }).join('');
         }
 
@@ -1710,9 +1721,19 @@
             renderCards();
             if (sameCategory) {
                 toggleMenuDrawer(id);
-            } else {
-                toggleMenuDrawer(id);
             }
+        }
+
+        function openCategoryDrawerByButton(event, id) {
+            if (event) event.stopPropagation();
+            if (currentCategory !== id) {
+                currentCategory = id;
+                currentSiteType = 'all';
+                renderTabs();
+                renderSiteTypeFilter();
+                renderCards();
+            }
+            toggleMenuDrawer(id);
         }
 
         function renderCards() {
