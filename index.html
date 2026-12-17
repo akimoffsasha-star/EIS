@@ -2753,7 +2753,80 @@ footer .container {
     }
   });
 </script>
-   
+
+    <!-- ═══ Фінальний стиль PortSecurity + Автопублікація ═══ -->
+<style id="portsecurity-fast-fix">
+  /* 1. Непрозорий темно-синій футер у Chrome і Firefox */
+  footer,
+  footer > div,
+  .fixed.bottom-0,
+  [class*="bottom-0"][class*="fixed"] {
+    background-color: #0f2744 !important;
+    background-image: linear-gradient(90deg, #0f2744 0%, #1a3a5c 100%) !important;
+    color: #e2e8f0 !important;
+    opacity: 1 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-top: 1px solid #243f63 !important;
+    z-index: 9999 !important;
+  }
+
+  footer span, footer a, footer p,
+  .fixed.bottom-0 span, .fixed.bottom-0 a, .fixed.bottom-0 p {
+    color: #e2e8f0 !important;
+    background-color: transparent !important;
+  }
+
+  /* 2. Відступ знизу, щоб футер не закривав нижній ряд карток */
+  body {
+    background-color: #f0f4f8 !important;
+    padding-bottom: 68px !important;
+  }
+
+  /* 3. Гармонізація кнопок (без «світлофора») */
+  button[onclick*="publish"],
+  button[id*="publish"] {
+    background-color: #0ea5e9 !important;
+    border-color: #0284c7 !important;
+    color: #ffffff !important;
+  }
+
+  article a[target="_blank"],
+  .project-card a {
+    background-color: #0f2744 !important;
+    color: #ffffff !important;
+  }
+</style>
+
+<script>
+  // Легка автопублікація на GitHub через 3 сек після змін (без зависань)
+  (function () {
+    let dispatchTimer = null;
+    const origSetItem = localStorage.setItem.bind(localStorage);
+
+    localStorage.setItem = function (key, value) {
+      origSetItem(key, value);
+
+      if (key.toLowerCase().includes('config') || key.toLowerCase().includes('projects')) {
+        const hasPat = Object.keys(localStorage).some(k => {
+          const val = localStorage.getItem(k) || '';
+          return (k.toLowerCase().includes('pat') || k.toLowerCase().includes('token') || k.toLowerCase().includes('gh')) &&
+                 (val.startsWith('ghp_') || val.startsWith('github_pat_'));
+        });
+
+        if (!hasPat || new Blob([value]).size > 62000) return;
+
+        clearTimeout(dispatchTimer);
+        dispatchTimer = setTimeout(() => {
+          const pubBtn = Array.from(document.querySelectorAll('button'))
+            .find(b => b.textContent.includes('Опублікувати на GitHub'));
+          if (pubBtn) pubBtn.click();
+        }, 3000);
+      }
+    };
+  })();
+</script>
+
 
 </body>
 </html>
