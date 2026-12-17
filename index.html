@@ -264,9 +264,156 @@
         .safe-pb {
             padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
         }
+
+        /* Міністерський фон сторінки + білі картки зі стриманою кольоровою диференціацією */
+        body.ministry-theme {
+            background-color: #f3f5f8;
+            color: #000000;
+        }
+
+        body.ministry-theme .ps-card {
+            background-color: #ffffff;
+            border: 1px solid #d8dee8;
+            border-top: 3px solid var(--card-accent, #0057b8);
+            border-radius: var(--gov-radius-md);
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        body.ministry-theme .ps-card:hover {
+            border-color: var(--card-accent, #0057b8);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            transform: translateY(-1px);
+        }
+
+        body.ministry-theme .ps-card .ps-card-icon {
+            background-color: var(--card-accent-soft, #eef4fb);
+            color: var(--card-accent, #0057b8);
+            border: 1px solid var(--card-accent-border, #c8dcf5);
+        }
+
+        /* Анімована випливна панель клікабельного переліку під меню */
+        #menuQuickDrawer {
+            transform-origin: top center;
+            transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #menuQuickDrawer.drawer-closed {
+            opacity: 0;
+            transform: translateY(-8px) scaleY(0.97);
+            pointer-events: none;
+        }
+
+        #menuQuickDrawer.drawer-open {
+            opacity: 1;
+            transform: translateY(0) scaleY(1);
+            pointer-events: auto;
+        }
+
+        .drawer-item-link {
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+        }
+
+        .drawer-item-link:hover {
+            background-color: #eef4fb;
+            border-color: #0057b8;
+            color: #0057b8;
+            transform: translateX(2px);
+        }
+
+        /* Стримана кольоровість для кнопок Панелі управління адміністратора */
+        #adminToolbar .adm-btn-add {
+            background-color: #0f5c4c;
+            border-color: #0f5c4c;
+            color: #ffffff;
+        }
+        #adminToolbar .adm-btn-add:hover {
+            background-color: #0b463a;
+            border-color: #0b463a;
+            color: #ffffff;
+        }
+
+        #adminToolbar .adm-btn-export {
+            background-color: #eef4fb;
+            border-color: #b7d1f0;
+            color: #004494;
+        }
+        #adminToolbar .adm-btn-export:hover {
+            background-color: #dce9f9;
+            border-color: #0057b8;
+        }
+
+        #adminToolbar .adm-btn-github {
+            background-color: #0057b8;
+            border-color: #0057b8;
+            color: #ffffff;
+        }
+        #adminToolbar .adm-btn-github:hover {
+            background-color: #004494;
+            border-color: #004494;
+        }
+
+        #adminToolbar .adm-btn-import {
+            background-color: #f4f1fb;
+            border-color: #d4c7f2;
+            color: #4c2d8a;
+        }
+        #adminToolbar .adm-btn-import:hover {
+            background-color: #e9e2fa;
+            border-color: #6d46b8;
+        }
+
+        #adminToolbar .adm-btn-sync {
+            background-color: #e8f5f3;
+            border-color: #b8dfd9;
+            color: #0f5c4c;
+        }
+        #adminToolbar .adm-btn-sync:hover {
+            background-color: #d5ece8;
+            border-color: #167a66;
+        }
+
+        #adminToolbar .adm-btn-sec {
+            background-color: #fdf5e7;
+            border-color: #ebd3a7;
+            color: #8a5300;
+        }
+        #adminToolbar .adm-btn-sec:hover {
+            background-color: #faebd0;
+            border-color: #b56e00;
+        }
+
+        #adminToolbar .adm-btn-content {
+            background-color: #eaf2fb;
+            border-color: #c2daf5;
+            color: #004494;
+        }
+        #adminToolbar .adm-btn-content:hover {
+            background-color: #d8e8fa;
+            border-color: #0057b8;
+        }
+
+        #adminToolbar .adm-btn-modules {
+            background-color: #eef5f0;
+            border-color: #c2decb;
+            color: #1e5c34;
+        }
+        #adminToolbar .adm-btn-modules:hover {
+            background-color: #dff0e5;
+            border-color: #2b7a47;
+        }
+
+        #adminToolbar .adm-btn-all {
+            background-color: #263244;
+            border-color: #263244;
+            color: #ffffff;
+        }
+        #adminToolbar .adm-btn-all:hover {
+            background-color: #17202d;
+            border-color: #17202d;
+        }
     </style>
 </head>
-<body class="flex flex-col min-h-screen antialiased">
+<body class="ministry-theme flex flex-col min-h-screen antialiased">
 
     <!-- NEWS TICKER BAR -->
     <div id="tickerBar" class="ps-ticker px-4 py-1.5 text-xs flex items-center justify-between">
@@ -295,7 +442,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="ps-pill-tag px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider">
-                            PortSecurity · ЄІС ДМВВТ
+                            ЄІС ДМВВТ
                         </span>
                         <span id="adminBadge" class="hidden text-xs text-[#0057b8] font-medium items-center gap-1">
                             <i class="fa-solid fa-user-shield"></i> Режим Адміністратора
@@ -334,6 +481,23 @@
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center space-x-6 text-xs font-medium overflow-x-auto py-2.5 border-t border-[#e0e4ea]" id="categoryTabs"></div>
+        <!-- ВИПЛИВНИЙ КЛІКАБЕЛЬНИЙ ПЕРЕЛІК ПІД МЕНЮ -->
+        <div id="menuQuickDrawer" class="drawer-closed hidden border-t border-[#e0e4ea] bg-[#f8fafc] shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <div class="flex items-center gap-2 text-xs font-semibold ps-text-primary">
+                        <i class="fa-solid fa-bars-staggered text-[#0057b8]"></i>
+                        <span id="menuDrawerTitle">Перелік ресурсів розділу</span>
+                        <span id="menuDrawerCount" class="font-mono text-[11px] ps-text-secondary"></span>
+                    </div>
+                    <button type="button" onclick="closeMenuDrawer()" title="Згорнути перелік" class="text-xs ps-text-secondary hover:text-black flex items-center gap-1 px-2 py-0.5 rounded hover:bg-[#e0e4ea]/60 transition">
+                        <span>Згорнути</span>
+                        <i class="fa-solid fa-chevron-up text-[10px]"></i>
+                    </button>
+                </div>
+                <div id="menuDrawerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1"></div>
+            </div>
+        </div>
     </header>
 
     <!-- OFFICIAL ANNOUNCEMENT BANNER -->
@@ -365,32 +529,32 @@
                     </h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="openProjectEditModal(null)" class="ps-btn-primary px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="openProjectEditModal(null)" class="ps-btn-primary adm-btn-add px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-plus"></i> Додати проєкт
                     </button>
-                    <button type="button" onclick="exportProjectsConfigJson()" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="exportProjectsConfigJson()" class="ps-btn-ghost adm-btn-export px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-file-export"></i> Експорт projects_config.json
                     </button>
-                    <button type="button" onclick="publishProjectsConfigToGitHub()" class="ps-btn-accent px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="publishProjectsConfigToGitHub()" class="ps-btn-accent adm-btn-github px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-brands fa-github"></i> Опублікувати на GitHub
                     </button>
-                    <button type="button" onclick="triggerImportJson()" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="triggerImportJson()" class="ps-btn-ghost adm-btn-import px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-file-import"></i> Імпорт JSON
                     </button>
                     <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="handleImportJsonFile(event)">
-                    <button type="button" onclick="syncFromServerJson(true)" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="syncFromServerJson(true)" class="ps-btn-ghost adm-btn-sync px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-cloud-arrow-down"></i> Оновити з сервера
                     </button>
-                    <button type="button" onclick="openAdminPanelModal('categories')" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="openAdminPanelModal('categories')" class="ps-btn-ghost adm-btn-sec px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-folder-tree"></i> Розділи
                     </button>
-                    <button type="button" onclick="openAdminPanelModal('content')" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="openAdminPanelModal('content')" class="ps-btn-ghost adm-btn-content px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-pen-to-square"></i> AIS / Метео
                     </button>
-                    <button type="button" onclick="openAdminPanelModal('modules')" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="openAdminPanelModal('modules')" class="ps-btn-ghost adm-btn-modules px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-sliders"></i> Модулі
                     </button>
-                    <button type="button" onclick="openAdminPanelModal('projects')" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
+                    <button type="button" onclick="openAdminPanelModal('projects')" class="ps-btn-ghost adm-btn-all px-3 py-1.5 text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-gear"></i> Усі налаштування
                     </button>
                 </div>
@@ -865,7 +1029,7 @@
     <footer class="ps-footer gov-footer py-2.5 px-4 sm:px-6 text-xs safe-pb">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
             <p class="leading-relaxed">
-                <span class="font-medium">ЄІС ДМВВТ · PortSecurity</span> | Міністерство розвитку громад, територій та інфраструктури України | Департамент морського та внутрішнього водного транспорту | © 2026
+                <span class="font-medium">ЄІС ДМВВТ</span> | Міністерство розвитку громад, територій та інфраструктури України | Департамент морського та внутрішнього водного транспорту | © 2026
             </p>
             <div id="adminFooterAction" class="hidden">
                 <button type="button" onclick="openAdminPanelModal('projects')" class="px-3 py-1 rounded bg-white text-black hover:bg-[#0057b8] hover:text-white transition flex items-center gap-1.5 text-xs font-medium">
@@ -1431,16 +1595,124 @@
                 const cls = active
                     ? 'border-[#0057b8] text-[#0057b8] font-semibold'
                     : 'border-transparent ps-text-primary hover:text-[#0057b8]';
-                return '<button type="button" onclick="setCategory(\'' + escapeHtml(c.id) + '\')" class="pb-1.5 transition border-b-2 flex items-center gap-1.5 shrink-0 ' + cls + '"><i class="fa-solid ' + escapeHtml(c.icon) + '"></i> <span>' + escapeHtml(c.name) + '</span></button>';
+                const isDrawerHere = drawerOpenForCategory === c.id; return '<button type="button" onclick="setCategory(\'' + escapeHtml(c.id) + '\')" class="pb-1.5 transition border-b-2 flex items-center gap-1.5 shrink-0 ' + cls + '"><i class="fa-solid ' + escapeHtml(c.icon) + '"></i> <span>' + escapeHtml(c.name) + '</span><i class="fa-solid ' + (isDrawerHere ? 'fa-chevron-up' : 'fa-chevron-down') + ' text-[9px] opacity-65"></i></button>';
             }).join('');
         }
 
+        const SUBTLE_TILE_PALETTES = [
+            { accent: '#0057b8', soft: '#eef4fb', border: '#c5dcf6' },
+            { accent: '#0f6e5c', soft: '#eaf6f3', border: '#bde3da' },
+            { accent: '#5b4699', soft: '#f2effb', border: '#d6ccf2' },
+            { accent: '#8c5412', soft: '#fbf3e8', border: '#edd4b2' },
+            { accent: '#255c8a', soft: '#ecf3f9', border: '#c4d9ec' },
+            { accent: '#3d6b35', soft: '#eef6ec', border: '#c7e2c1' }
+        ];
+
+        function getTilePalette(project, index) {
+            if (project && /^#[0-9a-fA-F]{6}$/.test(project.color || '')) {
+                const hex = project.color;
+                return {
+                    accent: hex,
+                    soft: hex + '14',
+                    border: hex + '40'
+                };
+            }
+            const seed = (Number(project?.id) || (index + 1));
+            return SUBTLE_TILE_PALETTES[Math.abs(seed) % SUBTLE_TILE_PALETTES.length];
+        }
+
+        let drawerOpenForCategory = null;
+        let drawerCloseTimer = null;
+
+        function closeMenuDrawer() {
+            const drawer = document.getElementById('menuQuickDrawer');
+            if (!drawer) return;
+            drawerOpenForCategory = null;
+            drawer.classList.remove('drawer-open');
+            drawer.classList.add('drawer-closed');
+            if (drawerCloseTimer) clearTimeout(drawerCloseTimer);
+            drawerCloseTimer = setTimeout(() => {
+                if (!drawerOpenForCategory) drawer.classList.add('hidden');
+            }, 220);
+        }
+
+        function toggleMenuDrawer(catId) {
+            const drawer = document.getElementById('menuQuickDrawer');
+            const grid = document.getElementById('menuDrawerGrid');
+            const titleEl = document.getElementById('menuDrawerTitle');
+            const countEl = document.getElementById('menuDrawerCount');
+            if (!drawer || !grid) return;
+
+            if (drawerOpenForCategory === catId && !drawer.classList.contains('hidden')) {
+                closeMenuDrawer();
+                return;
+            }
+
+            let items = projects.slice();
+            if (!isAdmin) items = items.filter(p => p.visible !== false);
+            if (catId !== 'all') items = items.filter(p => p.category === catId);
+            items.sort((a, b) => (a.order || 0) - (b.order || 0));
+
+            const catObj = categories.find(c => c.id === catId);
+            if (titleEl) titleEl.textContent = 'Швидкий перехід: ' + (catObj ? catObj.name : catId);
+            if (countEl) countEl.textContent = '(' + items.length + ')';
+
+            if (!items.length) {
+                grid.innerHTML = '<div class="col-span-full text-xs ps-text-secondary py-2">У цьому розділі наразі немає доступних систем.</div>';
+            } else {
+                grid.innerHTML = items.map(p => (
+                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" ' +
+                    'onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" ' +
+                    'class="drawer-item-link flex items-center justify-between gap-2 px-3 py-2 rounded-md bg-white border border-[#e0e4ea] text-xs ps-text-primary">' +
+                    '<span class="flex items-center gap-2 min-w-0">' +
+                    '<i class="' + escapeHtml(normalizeFaClass(p.icon)) + ' text-[#0057b8] shrink-0"></i>' +
+                    '<span class="font-medium truncate">' + escapeHtml(p.title) + '</span>' +
+                    '</span>' +
+                    '<i class="fa-solid fa-arrow-up-right-from-square text-[10px] ps-text-secondary shrink-0"></i>' +
+                    '</a>'
+                )).join('');
+            }
+
+            if (drawerCloseTimer) clearTimeout(drawerCloseTimer);
+            drawerOpenForCategory = catId;
+            drawer.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                drawer.classList.remove('drawer-closed');
+                drawer.classList.add('drawer-open');
+            });
+
+            if (typeof anime !== 'undefined') {
+                anime({
+                    targets: '#menuQuickDrawer .drawer-item-link',
+                    opacity: [0, 1],
+                    translateY: [-4, 0],
+                    delay: anime.stagger(18),
+                    duration: 200,
+                    easing: 'easeOutQuad'
+                });
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const header = document.querySelector('header.ps-header');
+            const drawer = document.getElementById('menuQuickDrawer');
+            if (drawer && !drawer.classList.contains('hidden') && header && !header.contains(e.target)) {
+                closeMenuDrawer();
+            }
+        });
+
         function setCategory(id) {
+            const sameCategory = currentCategory === id;
             currentCategory = id;
             currentSiteType = 'all';
             renderTabs();
             renderSiteTypeFilter();
             renderCards();
+            if (sameCategory) {
+                toggleMenuDrawer(id);
+            } else {
+                toggleMenuDrawer(id);
+            }
         }
 
         function renderCards() {
@@ -1528,18 +1800,19 @@
                 return;
             }
 
-            grid.innerHTML = items.map(p => {
+            grid.innerHTML = items.map((p, idx) => {
                 const statusClass = p.status === 'Працює'
-                    ? 'text-[#0057b8] bg-white border-[#e0e4ea]'
-                    : 'ps-text-secondary bg-white border-[#e0e4ea]';
+                    ? 'text-[#0057b8] bg-[#f4f8fd] border-[#c7dcf5]'
+                    : 'ps-text-secondary bg-[#f7f8fa] border-[#e0e4ea]';
 
                 const visible = p.visible !== false;
                 const typeLabel = SITE_TYPE_LABELS[p.siteType] || '';
+                const pal = getTilePalette(p, idx);
 
                 return (
-                    '<div class="ps-card p-4 flex flex-col justify-between ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
+                    '<div style="--card-accent:' + escapeHtml(pal.accent) + ';--card-accent-soft:' + escapeHtml(pal.soft) + ';--card-accent-border:' + escapeHtml(pal.border) + ';" class="ps-card p-4 flex flex-col justify-between ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
                     '<div class="flex items-start gap-3">' +
-                    '<div class="w-9 h-9 rounded bg-white border border-[#e0e4ea] flex items-center justify-center text-[#000000] text-sm shrink-0"><i class="' + escapeHtml(normalizeFaClass(p.icon)) + '"></i></div>' +
+                    '<div class="ps-card-icon w-9 h-9 rounded flex items-center justify-center text-sm shrink-0"><i class="' + escapeHtml(normalizeFaClass(p.icon)) + '"></i></div>' +
                     '<div class="min-w-0 flex-1">' +
                     '<div class="flex items-start justify-between gap-2">' +
                     '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="text-sm font-medium ps-text-primary hover:text-[#0057b8] transition leading-snug line-clamp-1" title="' + escapeHtml(p.title) + '">' + escapeHtml(p.title) + '</a>' +
