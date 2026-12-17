@@ -1,2 +1,137 @@
 @import "tailwindcss";
 @source "../index.html";
+
+/* ═══════════════════════════════════════════════════════════
+   ЄІС ДМВВТ — PortSecurity Design System Override
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --navy:           #0f2744;
+  --navy-light:     #1a3a5c;
+  --navy-mid:       #243f63;
+  --accent:         #0ea5e9;
+  --accent-hover:   #0284c7;
+  --success:        #059669;
+  --bg-body:        #f0f4f8;
+  --bg-card:        #ffffff;
+  --bg-muted:       #f8fafc;
+  --border:         #e2e8f0;
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --shadow-sm:      0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md:      0 4px 12px rgba(15, 23, 42, 0.07), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --radius-sm:      6px;
+  --radius-lg:      14px;
+}
+
+body {
+  background-color: var(--bg-body) !important;
+  color: var(--text-primary) !important;
+  padding-bottom: 68px !important; /* Фікс накладання нижнього футера на картки */
+}
+
+/* 1. Шапка: прибираємо кислотно-жовтий фон теми Windows 8.1 на користь фірмового Navy */
+header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 55%, var(--navy-mid) 100%) !important;
+  color: #f8fafc !important;
+  border-bottom: 2px solid var(--accent) !important;
+  box-shadow: 0 2px 16px rgba(15, 39, 68, 0.25) !important;
+}
+
+header input {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* Перемикачі тем та кнопки в шапці */
+header button {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #f1f5f9 !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+header button:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+/* 2. Панель управління адміністратора: прибираємо «світлофор» кнопок */
+#adminBar, [id*="admin"] .flex-wrap button {
+  background-color: var(--bg-card) !important;
+  color: var(--navy) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  font-weight: 500 !important;
+}
+
+#adminBar button:hover, [id*="admin"] .flex-wrap button:hover {
+  background-color: var(--bg-muted) !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Головна дія: + Додати проєкт (глибокий Navy як .btn-primary у PortSecurity) */
+button[onclick*="openProjectModal"],
+button[onclick*="addProject"] {
+  background-color: var(--navy) !important;
+  border-color: var(--navy) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+button[onclick*="openProjectModal"]:hover,
+button[onclick*="addProject"]:hover {
+  background-color: var(--navy-light) !important;
+}
+
+/* Дія публікації: Опублікувати на GitHub (фірмовий Sky Blue як .btn-info у PortSecurity) */
+button[onclick*="publishToGitHub"],
+button[onclick*="publishConfig"] {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3) !important;
+}
+
+button[onclick*="publishToGitHub"]:hover,
+button[onclick*="publishConfig"]:hover {
+  background-color: var(--accent-hover) !important;
+}
+
+/* 3. Плитки проєктів та кнопки «Відкрити» */
+article, .project-card, [class*="tile"] {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+article:hover, .project-card:hover {
+  box-shadow: var(--shadow-md) !important;
+  border-color: rgba(14, 165, 233, 0.4) !important;
+}
+
+/* Заміна яскраво-помаранчевої кнопки «Відкрити» на стриманий Navy */
+article a[target="_blank"],
+.project-card a {
+  background-color: var(--navy) !important;
+  color: #ffffff !important;
+  border-radius: var(--radius-sm) !important;
+  transition: background-color 0.18s ease !important;
+}
+
+article a[target="_blank"]:hover,
+.project-card a:hover {
+  background-color: var(--accent) !important;
+}
+
+/* 4. Нижній фіксований футер у стилі .app-footer */
+footer {
+  background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%) !important;
+  color: #94a3b8 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  z-index: 50 !important;
+}
