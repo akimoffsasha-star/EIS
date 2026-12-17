@@ -2526,7 +2526,7 @@ const NEWS_FEED_URL = './news.json';
             });
         }
     </script>
-    <!-- ═══ PortSecurity Design System + Auto-Publish Hook ═══ -->
+    <!-- ═══ PortSecurity Design System + Safe Auto-Dispatch ═══ -->
 <style id="portsecurity-theme-override">
   :root {
     --ps-navy: #0f2744;
@@ -2543,10 +2543,10 @@ const NEWS_FEED_URL = './news.json';
   body {
     background-color: var(--ps-bg) !important;
     color: var(--ps-text) !important;
-    padding-bottom: 68px !important; /* Фікс накладання футера на нижні картки */
+    padding-bottom: 68px !important; /* Фікс накладання футера на нижній ряд карток */
   }
 
-  /* Шапка у стилі PortSecurity (.navbar-custom) */
+  /* Шапка у фірмовому стилі PortSecurity (.navbar-custom) */
   header {
     background: linear-gradient(135deg, var(--ps-navy) 0%, var(--ps-navy-light) 55%, var(--ps-navy-mid) 100%) !important;
     color: #f8fafc !important;
@@ -2566,19 +2566,12 @@ const NEWS_FEED_URL = './news.json';
     border: 1px solid rgba(255, 255, 255, 0.25) !important;
     color: #f1f5f9 !important;
     border-radius: 6px !important;
+    transition: all 0.18s ease !important;
   }
 
   header button:hover {
-    background-color: rgba(255, 255, 255, 0.18) !important;
+    background-color: rgba(255, 255, 255, 0.2) !important;
     color: #ffffff !important;
-  }
-
-  /* Панель адміністратора: прибираємо «світлофор» кнопок */
-  #adminPanel button,
-  [id*="admin"] button {
-    border-radius: 6px !important;
-    font-weight: 500 !important;
-    transition: all 0.18s ease !important;
   }
 
   /* Кнопки «Відкрити» на плитках — глибокий Navy замість яскраво-помаранчевого */
@@ -2587,6 +2580,7 @@ const NEWS_FEED_URL = './news.json';
     background-color: var(--ps-navy) !important;
     color: #ffffff !important;
     border-radius: 6px !important;
+    transition: background-color 0.18s ease !important;
   }
 
   article a[target="_blank"]:hover,
@@ -2594,7 +2588,7 @@ const NEWS_FEED_URL = './news.json';
     background-color: var(--ps-accent) !important;
   }
 
-  /* Підвал у стилі .app-footer */
+  /* Фіксований підвал у стилі .app-footer */
   footer {
     background: linear-gradient(90deg, var(--ps-navy) 0%, var(--ps-navy-light) 100%) !important;
     color: #94a3b8 !important;
@@ -2605,42 +2599,57 @@ const NEWS_FEED_URL = './news.json';
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    // 1. Гармонізація кнопок панелі адміністратора за їх текстом
-    document.querySelectorAll('button').forEach(btn => {
-      const txt = btn.textContent.trim();
-      if (txt.includes('Додати проєкт') || txt.includes('Додати новий проєкт')) {
-        btn.style.cssText = 'background:#0f2744!important;color:#fff!important;border:1px solid #0f2744!important;';
-      } else if (txt.includes('Опублікувати на GitHub') || txt.includes('Опублікувати зараз')) {
-        btn.style.cssText = 'background:#0ea5e9!important;color:#fff!important;border:1px solid #0284c7!important;box-shadow:0 2px 8px rgba(14,165,233,.3)!important;';
-      } else if (
-        txt.includes('Експорт') || txt.includes('Імпорт') || txt.includes('Оновити з сервера') ||
-        txt.includes('Розділи') || txt.includes('AIS / Метео') || txt.includes('Модулі') || txt.includes('Усі налаштування')
-      ) {
-        btn.style.cssText = 'background:#ffffff!important;color:#0f2744!important;border:1px solid #e2e8f0!important;';
-      }
-    });
+    // 1. Уніфікація кнопок панелі адміністратора (прибираємо «світлофор»)
+    const restyleAdminButtons = () => {
+      document.querySelectorAll('button').forEach(btn => {
+        const txt = btn.textContent.trim();
+        if (txt.includes('Додати проєкт') || txt.includes('Додати новий проєкт')) {
+          btn.style.cssText = 'background:#0f2744!important;color:#fff!important;border:1px solid #0f2744!important;border-radius:6px!important;font-weight:600!important;';
+        } else if (txt.includes('Опублікувати на GitHub') || txt.includes('Опублікувати зараз')) {
+          btn.style.cssText = 'background:#0ea5e9!important;color:#fff!important;border:1px solid #0284c7!important;border-radius:6px!important;font-weight:600!important;box-shadow:0 2px 8px rgba(14,165,233,.3)!important;';
+        } else if (
+          txt.includes('Експорт') || txt.includes('Імпорт') || txt.includes('Оновити з сервера') ||
+          txt.includes('Розділи') || txt.includes('AIS / Метео') || txt.includes('Модулі') || txt.includes('Усі налаштування')
+        ) {
+          btn.style.cssText = 'background:#ffffff!important;color:#0f2744!important;border:1px solid #e2e8f0!important;border-radius:6px!important;font-weight:500!important;';
+        }
+      });
+    };
+    restyleAdminButtons();
 
-    // 2. Автопублікація на GitHub через 2 сек після збереження змін у адмінці (якщо PAT збережено)
-    let autoPublishTimer = null;
+    // 2. Автопублікація через repository_dispatch із перевіркою ліміту 64 KB
+    let dispatchTimer = null;
     const origSetItem = localStorage.setItem.bind(localStorage);
+
     localStorage.setItem = function(key, value) {
       origSetItem(key, value);
-      if (key.toLowerCase().includes('project') || key.toLowerCase().includes('config')) {
-        const hasToken = Object.keys(localStorage).some(k =>
-          (k.toLowerCase().includes('pat') || k.toLowerCase().includes('token') || k.toLowerCase().includes('gh')) &&
-          localStorage.getItem(k)?.startsWith('gh')
-        );
-        if (hasToken) {
-          clearTimeout(autoPublishTimer);
-          autoPublishTimer = setTimeout(() => {
-            const pubBtn = Array.from(document.querySelectorAll('button'))
-              .find(b => b.textContent.includes('Опублікувати на GitHub'));
-            if (pubBtn) pubBtn.click();
-          }, 2000);
+
+      if (key.toLowerCase().includes('config') || key.toLowerCase().includes('projects')) {
+        const hasPat = Object.keys(localStorage).some(k => {
+          const val = localStorage.getItem(k) || '';
+          return (k.toLowerCase().includes('pat') || k.toLowerCase().includes('token') || k.toLowerCase().includes('gh')) &&
+                 (val.startsWith('ghp_') || val.startsWith('github_pat_'));
+        });
+
+        if (!hasPat) return;
+
+        // Перевірка ліміту GitHub repository_dispatch (64 KB = 65536 байт)
+        const payloadBytes = new Blob([value]).size;
+        if (payloadBytes > 62000) {
+          console.warn(`Увага: розмір конфігурації (${payloadBytes} байт) наближається до ліміту GitHub dispatch (64 KB).`);
+          return;
         }
+
+        clearTimeout(dispatchTimer);
+        dispatchTimer = setTimeout(() => {
+          const pubBtn = Array.from(document.querySelectorAll('button'))
+            .find(b => b.textContent.includes('Опублікувати на GitHub'));
+          if (pubBtn) pubBtn.click();
+        }, 3000);
       }
     };
   });
 </script>
+
 </body>
 </html>
