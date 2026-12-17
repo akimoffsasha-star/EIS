@@ -1235,28 +1235,37 @@
             const list = document.getElementById('pinnedFavoritesList');
             const badge = document.getElementById('pinnedCountBadge');
             if (!sec || !list) return;
-
+        
             const pinnedItems = pinnedProjectIds
                 .map(id => projects.find(p => p.id === id))
                 .filter(p => p && (isAdmin || p.visible !== false));
-
+        
             if (!pinnedItems.length) {
                 sec.classList.add('hidden');
                 return;
             }
             sec.classList.remove('hidden');
             if (badge) badge.textContent = '(' + pinnedItems.length + ')';
-
-            list.innerHTML = pinnedItems.map(p => (
-                '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" ' +
-                'onclick="logVisit('' + escapeHtml(p.title) + '', '' + escapeHtml(p.url) + '')" ' +
-                'class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#dde3ec] hover:border-[#0057b8] text-xs font-medium ps-text-primary hover:text-[#0057b8] transition shadow-xs">' +
-                '<i class="' + escapeHtml(normalizeFaClass(p.icon)) + ' text-[#0057b8]"></i>' +
-                '<span>' + escapeHtml(p.title) + '</span>' +
-                '<i class="fa-solid fa-arrow-up-right-from-square text-[10px] ps-text-secondary"></i>' +
-                '</a>'
-            )).join('');
+        
+            list.innerHTML = pinnedItems.map(p => {
+                const safeTitleAttr = escapeHtml(p.title || '');
+                const safeUrlAttr = escapeHtml(p.url || '');
+                const jsTitle = String(p.title || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                const jsUrl = String(p.url || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                const onclickAttr = escapeHtml("logVisit('" + jsTitle + "', '" + jsUrl + "')");
+        
+                return (
+                    '<a href="' + safeUrlAttr + '" target="_blank" rel="noopener" ' +
+                    'onclick="' + onclickAttr + '" ' +
+                    'class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#dde3ec] hover:border-[#0057b8] text-xs font-medium ps-text-primary hover:text-[#0057b8] transition shadow-xs">' +
+                    '<i class="' + escapeHtml(normalizeFaClass(p.icon)) + ' text-[#0057b8]"></i>' +
+                    '<span>' + safeTitleAttr + '</span>' +
+                    '<i class="fa-solid fa-arrow-up-right-from-square text-[10px] ps-text-secondary"></i>' +
+                    '</a>'
+                );
+            }).join('');
         }
+
 
         function copyResourceUrl(url, title) {
             if (!url) return;
