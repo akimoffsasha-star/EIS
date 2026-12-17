@@ -1004,21 +1004,24 @@
         let analyticsChartInstance = null;
         let searchDebounceTimer = null;
 
+        const HTML_ESCAPE_MAP = Object.freeze({
+            38: '&',
+            60: '<',
+            62: '>',
+            34: '"',
+            39: '''
+        });
+        
         function escapeHtml(str) {
             const s = String(str ?? '');
             let out = '';
             for (let i = 0; i < s.length; i += 1) {
                 const code = s.charCodeAt(i);
-                if (code === 38) out += '&';
-                else if (code === 60) out += '<';
-                else if (code === 62) out += '>';
-                else if (code === 34) out += '"';
-                else if (code === 39) out += ''';
-                else out += s.charAt(i);
+                out += HTML_ESCAPE_MAP[code] ?? s.charAt(i);
             }
             return out;
         }
-
+  
         function showToast(msg) {
             const toast = document.getElementById('toastNotification');
             const label = document.getElementById('toastMessage');
