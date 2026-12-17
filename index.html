@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="uk" class="h-full">
+<html lang="uk" class="h-full dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:,">
-    <title>ЄІС ДМВВТ — PortSecurity</title>
+    <title>ЄІС ДМВВТ · PortSecurity</title>
 
     <link rel="stylesheet" href="./dist/output.css">
 
@@ -32,9 +32,6 @@
             --ps-accent-strong: #0ea5e9;
             --ps-accent-warm: #f59e0b;
             --ps-accent-soft: rgba(34, 184, 207, 0.14);
-            --ps-ok: #22c55e;
-            --ps-warn: #f59e0b;
-            --ps-danger: #ef4444;
         }
 
         html, body {
@@ -52,7 +49,6 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
-        /* Верхня стрічка новин */
         .ps-ticker {
             background: linear-gradient(90deg, #132337 0%, #182c45 100%);
             border-bottom: 1px solid var(--ps-border);
@@ -65,9 +61,8 @@
             border: 1px solid rgba(245, 158, 11, 0.35);
         }
 
-        /* Головна шапка PortSecurity */
         header.ps-header {
-            background: rgba(13, 24, 38, 0.92);
+            background: rgba(13, 24, 38, 0.94);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--ps-border);
@@ -134,7 +129,7 @@
             border: 1px solid rgba(125, 211, 252, 0.28);
             border-radius: 8px;
             font-weight: 600;
-            transition: filter 0.18s ease, transform 0.15s ease;
+            transition: filter 0.18s ease;
         }
 
         .ps-btn-primary:hover {
@@ -278,10 +273,12 @@
             <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-end">
                 <div class="relative flex-grow sm:flex-grow-0">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 ps-text-muted text-xs"></i>
-                    <input type="search" id="searchInput" name="eis_portal_filter"
+                    <input type="text" id="searchInput" name="eis_filter_query"
                            oninput="handleSearch()"
+                           onfocus="if(this.value.includes('@')) this.value='';"
                            placeholder="Пошук систем, підрозділу, URL..."
                            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                           data-lpignore="true" data-1p-ignore="true" data-form-type="other"
                            class="ps-input w-full sm:w-60 pl-9 pr-3 py-1.5 rounded-lg text-xs">
                 </div>
 
@@ -926,10 +923,19 @@
             { class: 'fab fa-github', label: 'GitHub' }
         ];
 
+        function loadJson(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (err) {
+                return fallback;
+            }
+        }
+
         let categories = loadJson(STORAGE_KEYS.categories, DEFAULT_CATEGORIES);
         let projects = loadJson(STORAGE_KEYS.projects, []);
         let logs = loadJson(STORAGE_KEYS.logs, []);
-        let moduleConfig = { ...DEFAULT_MODULE_CONFIG, ...loadJson(STORAGE_KEYS.moduleConfig, {}) };
+        let moduleConfig = Object.assign({}, DEFAULT_MODULE_CONFIG, loadJson(STORAGE_KEYS.moduleConfig, {}));
 
         let aisPorts = loadJson(STORAGE_KEYS.aisPorts, [
             { id: 1, name: 'Одеський морський порт', lat: 46.4950, lng: 30.7420, ships: 18, status: 'Навігація відкрита', note: 'Обмеження для маломірних' },
@@ -959,15 +965,6 @@
         let leafletMap = null;
         let analyticsChartInstance = null;
         let searchDebounceTimer = null;
-
-        function loadJson(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : fallback;
-            } catch (err) {
-                return fallback;
-            }
-        }
 
         function escapeHtml(str) {
             const s = String(str ?? '');
@@ -1071,7 +1068,12 @@
             document.documentElement.classList.add('dark');
 
             const searchEl = document.getElementById('searchInput');
-            if (searchEl) searchEl.value = '';
+            if (searchEl) {
+                searchEl.value = '';
+                setTimeout(() => {
+                    if (searchEl.value && searchEl.value.includes('@')) searchEl.value = '';
+                }, 100);
+            }
 
             fetch('./fa_icons.json?v=' + Date.now(), { cache: 'no-store' })
                 .then(r => r.ok ? r.json() : null)
@@ -1408,7 +1410,9 @@
             const grid = document.getElementById('cardsGrid');
             if (!grid) return;
 
-            const searchQ = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const searchEl = document.getElementById('searchInput');
+            const rawSearch = searchEl && !searchEl.value.includes('@') ? searchEl.value : '';
+            const searchQ = rawSearch.trim().toLowerCase();
 
             let items = projects.slice();
             if (!isAdmin) items = items.filter(p => p.visible !== false);
@@ -1989,7 +1993,9 @@
             if (targetPos < 0 || targetPos >= scope.length) return;
             const idxA = projects.indexOf(scope[posInScope]);
             const idxB = projects.indexOf(scope[targetPos]);
-            [projects[idxA], projects[idxB]] = [projects[idxB], projects[idxA]];
+            const tmp = projects[idxA];
+            projects[idxA] = projects[idxB];
+            projects[idxB] = tmp;
             projects.forEach((p, i) => { p.order = i + 1; });
             saveProjects();
             renderAdminProjectsList();
@@ -2165,11 +2171,10 @@
             if (id) {
                 const idx = projects.findIndex(p => String(p.id) === String(id));
                 if (idx !== -1) {
-                    projects[idx] = {
-                        ...projects[idx],
+                    projects[idx] = Object.assign({}, projects[idx], {
                         title, url, desc, category, status, siteType, icon, color, tags,
                         contactDept, contactPerson, contactPhone, contactEmail
-                    };
+                    });
                 }
             } else {
                 const nextId = projects.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0) + 1;
@@ -2248,9 +2253,9 @@
                         data: [12, 45, 89, 134, 178, 210, 195],
                         borderColor: '#22b8cf',
                         backgroundColor: (context) => {
-                            const { ctx: c, chartArea } = context.chart;
-                            if (!chartArea) return 'rgba(34, 184, 207, 0.16)';
-                            const g = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+                            const area = context.chart.chartArea;
+                            if (!area) return 'rgba(34, 184, 207, 0.16)';
+                            const g = context.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
                             g.addColorStop(0, 'rgba(34, 184, 207, 0.35)');
                             g.addColorStop(1, 'rgba(34, 184, 207, 0.02)');
                             return g;
