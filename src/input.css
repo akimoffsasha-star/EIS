@@ -1,8 +1,7 @@
 @import "tailwindcss";
-@source "../index.html";
 
 /* ═══════════════════════════════════════════════════════════
-   ЄІС ДМВВТ — PortSecurity Design System Override
+   ЄІС ДМВВТ — PortSecurity Design System
    ═══════════════════════════════════════════════════════════ */
 :root {
   --navy:           #0f2744;
@@ -23,141 +22,136 @@
   --radius-lg:      14px;
 }
 
+:root[data-theme="gov"] body {
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+}
+
 body {
-  background-color: var(--bg-body) !important;
-  color: var(--text-primary) !important;
-  padding-bottom: 68px !important; /* Фікс накладання нижнього футера на картки */
+  padding-bottom: 68px;
 }
 
-/* 1. Шапка: прибираємо кислотно-жовтий фон теми Windows 8.1 на користь фірмового Navy */
-header {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 55%, var(--navy-mid) 100%) !important;
-  color: #f8fafc !important;
-  border-bottom: 2px solid var(--accent) !important;
-  box-shadow: 0 2px 16px rgba(15, 39, 68, 0.25) !important;
+/* 1. Шапка для інституційної теми */
+:root[data-theme="gov"] header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 55%, var(--navy-mid) 100%);
+  color: #f8fafc;
+  border-bottom: 2px solid var(--accent);
+  box-shadow: 0 2px 16px rgba(15, 39, 68, 0.25);
 }
 
-header input {
-  background-color: rgba(0, 0, 0, 0.25) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  color: #ffffff !important;
-  border-radius: var(--radius-sm) !important;
+:root[data-theme="gov"] header input {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
 }
 
-/* Перемикачі тем та кнопки в шапці */
-header button {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  color: #f1f5f9 !important;
-  border-radius: var(--radius-sm) !important;
+:root[data-theme="gov"] header button {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #f1f5f9;
+  border-radius: var(--radius-sm);
 }
 
-header button:hover {
-  background-color: rgba(255, 255, 255, 0.2) !important;
-  color: #ffffff !important;
+:root[data-theme="gov"] header button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
 }
 
-/* 2. Панель управління адміністратора: прибираємо «світлофор» кнопок */
-#adminBar, [id*="admin"] .flex-wrap button {
-  background-color: var(--bg-card) !important;
-  color: var(--navy) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius-sm) !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
-  font-weight: 500 !important;
+/* 2. Панель управління адміністратора */
+#adminToolbar .flex-wrap > button {
+  background-color: var(--bg-card);
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  font-weight: 500;
 }
 
-#adminBar button:hover, [id*="admin"] .flex-wrap button:hover {
-  background-color: var(--bg-muted) !important;
-  border-color: #cbd5e1 !important;
+#adminToolbar .flex-wrap > button:hover {
+  background-color: var(--bg-muted);
+  border-color: #cbd5e1;
 }
 
-/* Головна дія: + Додати проєкт (глибокий Navy як .btn-primary у PortSecurity) */
+/* Головна дія: Додати проєкт */
+button[onclick*="openProjectEditModal"],
 button[onclick*="openProjectModal"],
 button[onclick*="addProject"] {
-  background-color: var(--navy) !important;
-  border-color: var(--navy) !important;
-  color: #ffffff !important;
-  font-weight: 600 !important;
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+  font-weight: 600;
 }
 
+button[onclick*="openProjectEditModal"]:hover,
 button[onclick*="openProjectModal"]:hover,
 button[onclick*="addProject"]:hover {
-  background-color: var(--navy-light) !important;
+  background-color: var(--navy-light);
 }
 
-/* Дія публікації: Опублікувати на GitHub (фірмовий Sky Blue як .btn-info у PortSecurity) */
+/* Дія публікації: Опублікувати на GitHub */
+button[onclick*="publishProjectsConfigToGitHub"],
 button[onclick*="publishToGitHub"],
 button[onclick*="publishConfig"] {
-  background-color: var(--accent) !important;
-  border-color: var(--accent) !important;
-  color: #ffffff !important;
-  font-weight: 600 !important;
-  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3) !important;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3);
 }
 
+button[onclick*="publishProjectsConfigToGitHub"]:hover,
 button[onclick*="publishToGitHub"]:hover,
 button[onclick*="publishConfig"]:hover {
-  background-color: var(--accent-hover) !important;
+  background-color: var(--accent-hover);
 }
 
 /* 3. Плитки проєктів та кнопки «Відкрити» */
-article, .project-card, [class*="tile"] {
-  background-color: var(--bg-card) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius-lg) !important;
-  box-shadow: var(--shadow-sm) !important;
+:root[data-theme="gov"] .portal-card {
+  background-color: var(--bg-card);
+  border-color: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
-article:hover, .project-card:hover {
-  box-shadow: var(--shadow-md) !important;
-  border-color: rgba(14, 165, 233, 0.4) !important;
+:root[data-theme="gov"] .portal-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(14, 165, 233, 0.4);
 }
 
-/* Заміна яскраво-помаранчевої кнопки «Відкрити» на стриманий Navy */
-article a[target="_blank"],
-.project-card a {
-  background-color: var(--navy) !important;
-  color: #ffffff !important;
-  border-radius: var(--radius-sm) !important;
-  transition: background-color 0.18s ease !important;
+:root[data-theme="gov"] .portal-card a[target="_blank"] {
+  background-color: var(--navy);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.18s ease;
 }
 
-article a[target="_blank"]:hover,
-.project-card a:hover {
-  background-color: var(--accent) !important;
+:root[data-theme="gov"] .portal-card a[target="_blank"]:hover {
+  background-color: var(--accent);
 }
 
-/* 4. Нижній фіксований футер у стилі .app-footer */
-/* Універсальний 100% непрозорий футер у всіх браузерах */
-footer, .app-footer {
-  position: fixed !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  z-index: 1030 !important;
-
-  /* 1. Явний суцільний колір (fallback + перебиття прозорості) */
-  background-color: #0f2744 !important;
-  /* 2. Суцільний непрозорий градієнт у стилі PortSecurity */
-  background-image: linear-gradient(90deg, #0f2744 0%, #1a3a5c 100%) !important;
-
-  /* 3. Вимикаємо розмиття та прозорість, які ламають рендеринг у Chrome */
-  opacity: 1 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-
-  /* 4. Чіткий текст та верхня межа */
-  color: #cbd5e1 !important;
-  border-top: 1px solid #243f63 !important;
-  box-shadow: 0 -2px 10px rgba(15, 39, 68, 0.25) !important;
-  padding: 10px 18px !important;
+/* 4. Нижній фіксований непрозорий футер */
+footer,
+.app-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 40;
+  background-color: #0f2744;
+  background-image: linear-gradient(90deg, #0f2744 0%, #1a3a5c 100%);
+  opacity: 1;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #cbd5e1;
+  border-top: 1px solid #243f63;
+  box-shadow: 0 -2px 10px rgba(15, 39, 68, 0.25);
+  padding: 10px 18px;
 }
 
-/* Гарантуємо, що внутрішні контейнери футера не мають прозорого фону */
 footer > div,
 footer .container {
-  background-color: transparent !important;
-  opacity: 1 !important;
+  background-color: transparent;
+  opacity: 1;
 }
