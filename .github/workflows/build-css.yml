@@ -7,6 +7,7 @@ on:
     paths:
       - "index.html"
       - "src/input.css"
+      - "input.css"
       - "src/**/*.css"
       - ".github/workflows/build-css.yml"
   workflow_dispatch:
@@ -20,8 +21,7 @@ concurrency:
 
 env:
   TAILWIND_VERSION: "v4.3.5"
-  # Soft invalidation: bump to force a new cache key
-  CACHE_EPOCH: "1"
+  CACHE_EPOCH: "2"
 
 jobs:
   build-css:
@@ -59,10 +59,12 @@ jobs:
           path: .tools/tailwindcss
           key: ${{ runner.os }}-tailwind-${{ env.TAILWIND_VERSION }}-e${{ env.CACHE_EPOCH }}
 
-      - name: Ensure input.css exists
+      - name: Sync input.css into src/input.css if root input.css is newer
         run: |
           mkdir -p src dist
-          if [ ! -f src/input.css ]; then
+          if [ -f "input.css" ]; then
+            cp input.css src/input.css
+          elif [ ! -f "src/input.css" ]; then
             printf '%s\n' '@import "tailwindcss";' '@source "../index.html";' > src/input.css
           fi
 
@@ -96,10 +98,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           grep -qxF '.tools/' .gitignore 2>/dev/null || echo '.tools/' >> .gitignore
-          git add dist/output.css src/input.css .gitignore
+          git add dist/output.css src/input.css .gitignore || true
           if git diff --staged --quiet; then
             echo "No CSS changes to commit"
           else
-            git commit -m "chore: build dist/output.css (${TAILWIND_VERSION}) [skip ci]"
+            git commit -m "chore: build dist/output.css (${TAILWIND_VERSION})"
             git push
           fi
