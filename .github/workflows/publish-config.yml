@@ -93,11 +93,11 @@ jobs:
           print("validation OK")
           PY
 
-      - name: Commit and push
+      - name: Commit and push (with rebase protection)
         if: github.event_name == 'repository_dispatch'
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
           git add projects_config.json
           if git diff --staged --quiet; then
             echo "No changes in projects_config.json"
@@ -107,6 +107,18 @@ jobs:
             # sanitize multiline
             MSG=$(echo "$MSG" | head -c 200 | tr '\n' ' ')
             git commit -m "$MSG"
-            git push
-            echo "Published projects_config.json"
+
+            # Rebase and retry push up to 3 times if news/css bot pushed concurrently
+            BRANCH=$(git rev-parse --abbrev-ref HEAD)
+            for i in 1 2 3; do
+              git pull --rebase origin "$BRANCH"
+              if git push origin "$BRANCH"; then
+                echo "Published projects_config.json"
+                exit 0
+              fi
+              echo "Push attempt $i failed, retrying in 2s..."
+              sleep 2
+            done
+            echo "::error::Failed to push projects_config.json after 3 attempts"
+            exit 1
           fi
