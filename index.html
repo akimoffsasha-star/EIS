@@ -1616,7 +1616,9 @@
             { accent: '#5b4699', soft: '#f2effb', border: '#d6ccf2' },
             { accent: '#8c5412', soft: '#fbf3e8', border: '#edd4b2' },
             { accent: '#255c8a', soft: '#ecf3f9', border: '#c4d9ec' },
-            { accent: '#3d6b35', soft: '#eef6ec', border: '#c7e2c1' }
+            { accent: '#3d6b35', soft: '#eef6ec', border: '#c7e2c1' },
+            { accent: '#8a2d4b', soft: '#f9eef2', border: '#ecc4d1' },
+            { accent: '#1e607a', soft: '#ebf5f8', border: '#bddce7' }
         ];
 
         function getTilePalette(project, index) {
@@ -1628,7 +1630,7 @@
                     border: hex + '40'
                 };
             }
-            const seed = (Number(project?.id) || (index + 1));
+            const seed = (Number(project?.id) || 0) * 7 + (index + 1) * 3;
             return SUBTLE_TILE_PALETTES[Math.abs(seed) % SUBTLE_TILE_PALETTES.length];
         }
 
