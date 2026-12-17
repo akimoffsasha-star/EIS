@@ -2150,9 +2150,12 @@
                 const cls = active
                     ? 'bg-[#0057b8] text-white border-[#0057b8] font-medium'
                     : 'bg-[#f3f5f8] border-[#e0e4ea] ps-text-secondary hover:border-[#0057b8] hover:text-[#0057b8]';
-                return '<button type="button" onclick="setStatusFilter('' + o.key + '')" class="px-2.5 py-1 rounded border text-xs transition ' + cls + '">' + escapeHtml(o.label) + '</button>';
+                const safeKey = String(o.key).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                const onclickAttr = escapeHtml("setStatusFilter('" + safeKey + "')");
+                return '<button type="button" onclick="' + onclickAttr + '" class="px-2.5 py-1 rounded border text-xs transition ' + cls + '">' + escapeHtml(o.label) + '</button>';
             }).join('');
         }
+
 
         function quickToggleModule(flagName) {
             moduleConfig[flagName] = !moduleConfig[flagName];
