@@ -33,8 +33,6 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      # Explicit restore → save so the binary is always persisted after a miss,
-      # even if a later step fails (combined cache only saves at successful job end).
       - name: Restore Tailwind CLI cache
         id: cache-tw
         uses: actions/cache/restore@v4
@@ -71,7 +69,6 @@ jobs:
       - name: Compile minified CSS
         run: ./.tools/tailwindcss -i ./src/input.css -o ./dist/output.css --minify
 
-      # Success artifact only on manual run — CSS is committed to the repo on push.
       - name: Upload CSS artifact (manual runs only)
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
@@ -82,7 +79,6 @@ jobs:
           compression-level: 9
           if-no-files-found: error
 
-      # Failure debug: small files only (no 230KB index.html)
       - name: Upload CSS debug on failure
         if: failure()
         uses: actions/upload-artifact@v4
@@ -100,10 +96,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           grep -qxF '.tools/' .gitignore 2>/dev/null || echo '.tools/' >> .gitignore
-          git add dist/output.css src/input.css .gitignore || true
+          git add dist/output.css src/input.css .gitignore
           if git diff --staged --quiet; then
             echo "No CSS changes to commit"
           else
-            git commit -m "chore: build dist/output.css (${TAILWIND_VERSION})"
+            git commit -m "chore: build dist/output.css (${TAILWIND_VERSION}) [skip ci]"
             git push
           fi
