@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk" class="h-full dark">
+<html lang="uk" class="h-full scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,21 +17,27 @@
 
     <style>
         :root {
-            --ps-bg-canvas: #0b1420;
-            --ps-bg-elevated: #111e2e;
-            --ps-bg-surface: #16263a;
-            --ps-bg-surface-hover: #1c3049;
-            --ps-border: rgba(125, 168, 207, 0.16);
-            --ps-border-strong: rgba(56, 189, 248, 0.35);
+            /* Кольори */
+            --gov-bg-primary: #ffffff;
+            --gov-bg-secondary: #f3f5f8;
+            --gov-bg-footer: #000000;
 
-            --ps-text-primary: #eef4fa;
-            --ps-text-secondary: #b6c8da;
-            --ps-text-muted: #7f96ad;
+            --gov-text-primary: #000000;
+            --gov-text-secondary: #666666;
+            --gov-text-inverse: #ffffff;
 
-            --ps-accent: #22b8cf;
-            --ps-accent-strong: #0ea5e9;
-            --ps-accent-warm: #f59e0b;
-            --ps-accent-soft: rgba(34, 184, 207, 0.14);
+            --gov-accent-blue: #0057b8;
+            --gov-accent-hover: #004494;
+            --gov-border-color: #e0e4ea;
+
+            /* Типографіка */
+            --gov-font-main: 'e-Ukraine', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --gov-font-head: 'e-Ukraine Head', 'e-Ukraine', sans-serif;
+
+            /* Геометрія */
+            --gov-radius-sm: 4px;
+            --gov-radius-md: 8px;
+            --gov-container-width: 1280px;
         }
 
         html, body {
@@ -40,141 +46,173 @@
         }
 
         body {
-            background-color: var(--ps-bg-canvas);
-            background-image:
-                radial-gradient(circle at 15% 0%, rgba(14, 165, 233, 0.12), transparent 45%),
-                radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.07), transparent 40%);
-            color: var(--ps-text-primary);
-            padding-bottom: 68px;
+            font-family: var(--gov-font-main);
+            background-color: var(--gov-bg-primary);
+            color: var(--gov-text-primary);
+            font-size: 16px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 64px;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        h1, h2, h3, .font-head {
+            font-family: var(--gov-font-head);
+        }
+
         .ps-ticker {
-            background: linear-gradient(90deg, #132337 0%, #182c45 100%);
-            border-bottom: 1px solid var(--ps-border);
-            color: var(--ps-text-secondary);
+            background-color: var(--gov-bg-secondary);
+            border-bottom: 1px solid var(--gov-border-color);
+            color: var(--gov-text-primary);
         }
 
         .ps-ticker-badge {
-            background-color: rgba(245, 158, 11, 0.16);
-            color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.35);
+            background-color: var(--gov-text-primary);
+            color: var(--gov-text-inverse);
+            border-radius: var(--gov-radius-sm);
         }
 
         header.ps-header {
-            background: rgba(13, 24, 38, 0.94);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--ps-border);
-            box-shadow: 0 8px 28px rgba(3, 9, 18, 0.45);
+            background-color: var(--gov-bg-primary);
+            border-bottom: 1px solid var(--gov-border-color);
         }
 
         .ps-brand-mark {
-            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-            color: #f8fafc;
-            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
+            background-color: var(--gov-text-primary);
+            color: var(--gov-text-inverse);
+            border-radius: var(--gov-radius-md);
         }
 
         .ps-pill-tag {
-            background-color: var(--ps-accent-soft);
-            color: #67e8f9;
-            border: 1px solid rgba(34, 211, 238, 0.25);
+            background-color: var(--gov-bg-secondary);
+            color: var(--gov-text-secondary);
+            border: 1px solid var(--gov-border-color);
+            border-radius: var(--gov-radius-sm);
         }
 
         .ps-input {
-            background-color: #0b1420;
-            color: var(--ps-text-primary);
-            border: 1px solid var(--ps-border);
-            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            background-color: var(--gov-bg-primary);
+            color: var(--gov-text-primary);
+            border: 1px solid var(--gov-border-color);
+            border-radius: var(--gov-radius-md);
+            transition: border-color 0.15s ease;
         }
 
         .ps-input::placeholder {
-            color: var(--ps-text-muted);
+            color: var(--gov-text-secondary);
         }
 
         .ps-input:focus {
             outline: none;
-            border-color: var(--ps-accent);
-            box-shadow: 0 0 0 3px rgba(34, 184, 207, 0.15);
+            border-color: var(--gov-accent-blue);
         }
 
         .ps-surface {
-            background-color: var(--ps-bg-elevated);
-            border: 1px solid var(--ps-border);
-            color: var(--ps-text-primary);
+            background-color: var(--gov-bg-secondary);
+            border: 1px solid var(--gov-border-color);
+            color: var(--gov-text-primary);
+            border-radius: var(--gov-radius-md);
         }
 
         .ps-card {
-            background-color: var(--ps-bg-surface);
-            border: 1px solid var(--ps-border);
-            color: var(--ps-text-primary);
-            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+            background-color: var(--gov-bg-secondary);
+            border: 1px solid var(--gov-border-color);
+            color: var(--gov-text-primary);
+            border-radius: var(--gov-radius-md);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
         }
 
         .ps-card:hover {
-            transform: translateY(-2px);
-            background-color: var(--ps-bg-surface-hover);
-            border-color: var(--ps-border-strong);
-            box-shadow: 0 12px 24px -6px rgba(2, 8, 18, 0.55);
+            background-color: var(--gov-bg-primary);
+            border-color: var(--gov-accent-blue);
         }
 
-        .ps-text-primary { color: var(--ps-text-primary); }
-        .ps-text-secondary { color: var(--ps-text-secondary); }
-        .ps-text-muted { color: var(--ps-text-muted); }
-        .ps-accent-text { color: #38bdf8; }
+        .ps-text-primary { color: var(--gov-text-primary); }
+        .ps-text-secondary { color: var(--gov-text-secondary); }
+        .ps-text-muted { color: var(--gov-text-secondary); }
+        .ps-accent-text { color: var(--gov-accent-blue); }
 
+        .gov-btn,
         .ps-btn-primary {
-            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-            color: #f8fafc;
-            border: 1px solid rgba(125, 211, 252, 0.28);
-            border-radius: 8px;
-            font-weight: 600;
-            transition: filter 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gov-text-primary);
+            color: var(--gov-text-inverse);
+            border: 2px solid var(--gov-text-primary);
+            border-radius: var(--gov-radius-md);
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
 
+        .gov-btn:hover,
         .ps-btn-primary:hover {
-            filter: brightness(1.08);
+            background-color: transparent;
+            color: var(--gov-text-primary);
         }
 
         .ps-btn-accent {
-            background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
-            color: #06131f;
-            border: 1px solid rgba(165, 243, 252, 0.4);
-            border-radius: 8px;
-            font-weight: 700;
-            transition: filter 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gov-accent-blue);
+            color: var(--gov-text-inverse);
+            border: 2px solid var(--gov-accent-blue);
+            border-radius: var(--gov-radius-md);
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .ps-btn-accent:hover {
-            filter: brightness(1.08);
+            background-color: var(--gov-accent-hover);
+            border-color: var(--gov-accent-hover);
         }
 
         .ps-btn-ghost {
-            background-color: rgba(255, 255, 255, 0.04);
-            color: var(--ps-text-secondary);
-            border: 1px solid var(--ps-border);
-            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gov-bg-primary);
+            color: var(--gov-text-primary);
+            border: 1px solid var(--gov-border-color);
+            border-radius: var(--gov-radius-md);
             font-weight: 500;
-            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
         }
 
         .ps-btn-ghost:hover {
-            background-color: rgba(255, 255, 255, 0.09);
-            color: var(--ps-text-primary);
-            border-color: rgba(148, 197, 233, 0.35);
+            border-color: var(--gov-accent-blue);
+            color: var(--gov-accent-blue);
         }
 
-        footer.ps-footer {
+        footer.ps-footer,
+        .gov-footer {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             width: 100%;
             z-index: 40;
-            background-color: #0b1420;
-            color: var(--ps-text-secondary);
-            border-top: 1px solid var(--ps-border);
-            box-shadow: 0 -6px 20px rgba(2, 8, 18, 0.5);
+            background-color: var(--gov-bg-footer);
+            color: var(--gov-text-inverse);
+            border-top: 1px solid var(--gov-bg-footer);
+        }
+
+        footer.ps-footer a,
+        .gov-footer a {
+            color: var(--gov-text-inverse);
+            opacity: 0.85;
+            text-decoration: none;
+        }
+
+        footer.ps-footer a:hover,
+        .gov-footer a:hover {
+            opacity: 1;
+            text-decoration: underline;
         }
 
         .ticker-wrap {
@@ -213,7 +251,6 @@
         }
 
         @media (max-width: 640px) {
-            .ps-card:hover { transform: none; }
             #categoryTabs {
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
@@ -221,7 +258,7 @@
             }
             #categoryTabs::-webkit-scrollbar { display: none; }
             body { overflow-x: hidden; }
-            header h1 { font-size: 0.85rem !important; line-height: 1.25; }
+            header h1 { font-size: 0.9rem !important; line-height: 1.25; }
         }
 
         .safe-pb {
@@ -229,21 +266,21 @@
         }
     </style>
 </head>
-<body class="flex flex-col min-h-screen font-sans antialiased text-base selection:bg-cyan-500 selection:text-slate-950">
+<body class="flex flex-col min-h-screen antialiased">
 
     <!-- NEWS TICKER BAR -->
     <div id="tickerBar" class="ps-ticker px-4 py-1.5 text-xs flex items-center justify-between">
         <div class="flex items-center space-x-3 overflow-hidden w-full">
-            <span class="ps-ticker-badge px-2.5 py-0.5 rounded font-bold text-[10px] uppercase tracking-wider shrink-0 flex items-center gap-1">
+            <span class="ps-ticker-badge px-2.5 py-0.5 font-medium text-[10px] uppercase tracking-wider shrink-0 flex items-center gap-1">
                 <i class="fa-solid fa-shield-halved"></i> НОВИНИ ГАЛУЗІ
             </span>
             <div class="ticker-wrap">
-                <span id="tickerMarquee" class="ticker-content font-medium text-xs tracking-wide">
+                <span id="tickerMarquee" class="ticker-content font-normal text-xs tracking-wide">
                     Оновлення інформації...
                 </span>
             </div>
         </div>
-        <button type="button" onclick="renderTicker(true)" title="Оновити стрічку" class="ml-2 ps-text-muted hover:text-cyan-400 text-xs shrink-0 p-1 transition">
+        <button type="button" onclick="renderTicker(true)" title="Оновити стрічку" class="ml-2 ps-text-secondary hover:text-[#0057b8] text-xs shrink-0 p-1 transition">
             <i class="fa-solid fa-rotate"></i>
         </button>
     </div>
@@ -252,19 +289,19 @@
     <header class="ps-header sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex items-center space-x-3.5">
-                <div class="ps-brand-mark w-11 h-11 rounded-xl flex items-center justify-center text-xl font-bold shrink-0">
+                <div class="ps-brand-mark w-10 h-10 flex items-center justify-center text-lg font-bold shrink-0">
                     <i class="fa-solid fa-anchor"></i>
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="ps-pill-tag px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded">
+                        <span class="ps-pill-tag px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider">
                             PortSecurity · ЄІС ДМВВТ
                         </span>
-                        <span id="adminBadge" class="hidden text-xs text-amber-400 font-bold items-center gap-1">
+                        <span id="adminBadge" class="hidden text-xs text-[#0057b8] font-medium items-center gap-1">
                             <i class="fa-solid fa-user-shield"></i> Режим Адміністратора
                         </span>
                     </div>
-                    <h1 class="text-base sm:text-lg font-extrabold tracking-wide ps-text-primary uppercase mt-0.5">
+                    <h1 class="text-base sm:text-lg font-semibold tracking-tight ps-text-primary mt-0.5">
                         Єдина Інформаційна Система Департаменту морського та внутрішнього водного транспорту
                     </h1>
                 </div>
@@ -272,43 +309,44 @@
 
             <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-end">
                 <div class="relative flex-grow sm:flex-grow-0">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 ps-text-muted text-xs"></i>
-                    <input type="text" id="searchInput" name="eis_filter_query"
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 ps-text-secondary text-xs"></i>
+                    <input type="search" id="searchInput" name="eis_filter_query"
                            oninput="handleSearch()"
-                           onfocus="if(this.value.includes('@')) this.value='';"
+                           onfocus="this.removeAttribute('readonly'); if(this.value.includes('@')) this.value='';"
+                           readonly
                            placeholder="Пошук систем, підрозділу, URL..."
                            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                            data-lpignore="true" data-1p-ignore="true" data-form-type="other"
-                           class="ps-input w-full sm:w-60 pl-9 pr-3 py-1.5 rounded-lg text-xs">
+                           class="ps-input w-full sm:w-60 pl-9 pr-3 py-1.5 text-xs">
                 </div>
 
-                <div class="flex items-center bg-[#0b1420] border border-[var(--ps-border)] rounded-lg p-0.5 text-xs font-bold ps-text-secondary">
-                    <button type="button" onclick="adjustFont(-10)" title="Зменшити шрифт" class="px-2 py-1 hover:bg-white/10 rounded transition">A-</button>
-                    <button type="button" onclick="resetFont()" title="Скинути шрифт" class="px-2 py-1 hover:bg-white/10 rounded border-x border-[var(--ps-border)] transition">A</button>
-                    <button type="button" onclick="adjustFont(10)" title="Збільшити шрифт" class="px-2 py-1 hover:bg-white/10 rounded transition">A+</button>
+                <div class="flex items-center bg-[#f3f5f8] border border-[#e0e4ea] rounded-lg p-0.5 text-xs font-medium ps-text-primary">
+                    <button type="button" onclick="adjustFont(-10)" title="Зменшити шрифт" class="px-2 py-1 hover:bg-white rounded transition">A-</button>
+                    <button type="button" onclick="resetFont()" title="Скинути шрифт" class="px-2 py-1 hover:bg-white rounded border-x border-[#e0e4ea] transition">A</button>
+                    <button type="button" onclick="adjustFont(10)" title="Збільшити шрифт" class="px-2 py-1 hover:bg-white rounded transition">A+</button>
                 </div>
 
                 <button type="button" id="authBtn" onclick="openLoginModal()"
                         class="ps-btn-ghost px-3.5 py-1.5 text-xs flex items-center gap-1.5">
-                    <i class="fa-solid fa-lock text-amber-400"></i> <span>Вхід Адміністратора</span>
+                    <i class="fa-solid fa-lock text-[#0057b8]"></i> <span>Вхід Адміністратора</span>
                 </button>
             </div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center space-x-5 text-xs font-bold uppercase tracking-wider overflow-x-auto py-2.5 border-t border-[var(--ps-border)]" id="categoryTabs"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center space-x-6 text-xs font-medium overflow-x-auto py-2.5 border-t border-[#e0e4ea]" id="categoryTabs"></div>
     </header>
 
     <!-- OFFICIAL ANNOUNCEMENT BANNER -->
     <div id="announcementBanner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
-        <div class="p-4 rounded-xl border border-amber-400/35 bg-amber-500/10 flex justify-between items-start shadow-lg">
+        <div class="p-4 rounded-lg border border-[#e0e4ea] bg-[#f3f5f8] flex justify-between items-start">
             <div class="flex gap-3">
-                <i class="fa-solid fa-triangle-exclamation text-amber-400 text-xl mt-0.5"></i>
+                <i class="fa-solid fa-circle-info text-[#0057b8] text-lg mt-0.5"></i>
                 <div>
-                    <h3 id="annTitle" class="font-extrabold text-sm uppercase ps-text-primary"></h3>
+                    <h3 id="annTitle" class="font-semibold text-sm ps-text-primary"></h3>
                     <p id="annBody" class="text-xs mt-1 leading-relaxed ps-text-secondary"></p>
                 </div>
             </div>
-            <button type="button" onclick="dismissAnnouncement()" class="ps-text-muted hover:text-white text-sm p-1">
+            <button type="button" onclick="dismissAnnouncement()" class="ps-text-secondary hover:text-black text-sm p-1">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
@@ -318,11 +356,11 @@
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-grow">
 
         <!-- ADMIN TOOLBAR -->
-        <section id="adminToolbar" class="hidden ps-surface rounded-2xl p-4 shadow-lg space-y-2.5 border-cyan-500/25">
+        <section id="adminToolbar" class="hidden ps-surface p-4 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <h2 class="text-xs font-black uppercase tracking-widest text-amber-400">
+                    <span class="w-2 h-2 rounded-full bg-[#0057b8]"></span>
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-[#0057b8]">
                         Панель управління адміністратора
                     </h2>
                 </div>
@@ -357,28 +395,28 @@
                     </button>
                 </div>
             </div>
-            <p class="text-[11px] ps-text-muted">
-                На кожній плитці доступні кнопки ▲ ▼ 👁️ ✏️ 🗑️. Зміни зберігаються локально. Для постійного зберігання: <strong class="ps-text-secondary">Опублікувати на GitHub</strong> (потрібен PAT) або експорт JSON.
+            <p class="text-xs ps-text-secondary">
+                На кожній плитці доступні кнопки ▲ ▼ 👁️ ✏️ 🗑️. Зміни зберігаються локально. Для постійного зберігання: <strong class="ps-text-primary">Опублікувати на GitHub</strong> (потрібен PAT) або експорт JSON.
             </p>
         </section>
 
         <!-- PORTAL CARDS / LIST -->
         <section class="space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h2 class="text-xs font-black uppercase tracking-widest ps-text-secondary flex items-center gap-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e0e4ea] pb-2.5">
+                <h2 class="text-sm font-semibold ps-text-primary flex items-center gap-2">
                     <i class="fa-solid fa-cubes ps-accent-text"></i> <span id="sectionTitle">Інформаційні ресурси та реєстри</span>
                 </h2>
                 <div class="flex flex-wrap items-center gap-2">
-                    <div class="flex items-center bg-[#0b1420] border border-[var(--ps-border)] rounded-lg p-0.5 text-[11px] font-bold">
-                        <button type="button" onclick="setViewMode('tiles')" id="viewBtn-tiles" class="px-2.5 py-1 rounded-md bg-cyan-500 text-slate-950">Плитки</button>
-                        <button type="button" onclick="setViewMode('list')" id="viewBtn-list" class="px-2.5 py-1 rounded-md ps-text-muted hover:text-white">Список</button>
-                        <button type="button" onclick="setViewMode('compact')" id="viewBtn-compact" class="px-2.5 py-1 rounded-md ps-text-muted hover:text-white">Компакт</button>
+                    <div class="flex items-center bg-[#f3f5f8] border border-[#e0e4ea] rounded-lg p-0.5 text-xs font-medium">
+                        <button type="button" onclick="setViewMode('tiles')" id="viewBtn-tiles" class="px-2.5 py-1 rounded bg-black text-white">Плитки</button>
+                        <button type="button" onclick="setViewMode('list')" id="viewBtn-list" class="px-2.5 py-1 rounded ps-text-secondary hover:text-black">Список</button>
+                        <button type="button" onclick="setViewMode('compact')" id="viewBtn-compact" class="px-2.5 py-1 rounded ps-text-secondary hover:text-black">Компакт</button>
                     </div>
-                    <span id="cardsCount" class="text-xs font-mono font-bold ps-text-muted">...</span>
+                    <span id="cardsCount" class="text-xs font-mono ps-text-secondary">...</span>
                 </div>
             </div>
 
-            <div id="siteTypeFilterBar" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+            <div id="siteTypeFilterBar" class="flex flex-wrap gap-1.5 text-xs"></div>
             <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </section>
 
@@ -386,25 +424,25 @@
         <div id="systemModulesContainer" class="space-y-5">
 
             <!-- AIS MAP SECTION -->
-            <section id="aisMapSection" class="ps-surface rounded-2xl p-4 sm:p-5 shadow-xl space-y-3 hidden">
+            <section id="aisMapSection" class="ps-surface p-4 sm:p-5 space-y-3 hidden">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="min-w-0 flex-1">
-                        <h2 class="text-xs font-black uppercase tracking-widest text-amber-400 flex items-center gap-2">
-                            <i class="fa-solid fa-map-location-dot"></i> AIS Дислокація суден у портах України
+                        <h2 class="text-sm font-semibold ps-text-primary flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot ps-accent-text"></i> AIS Дислокація суден у портах України
                         </h2>
-                        <p class="text-[11px] ps-text-muted mt-0.5">Мапа акваторій + зведена таблиця. Оперативні координати приховано (воєнний стан).</p>
+                        <p class="text-xs ps-text-secondary mt-0.5">Мапа акваторій + зведена таблиця. Оперативні координати приховано (воєнний стан).</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <a href="https://www.marinetraffic.com/" target="_blank" rel="noopener" class="ps-btn-ghost px-2.5 py-1 text-[10px]">
+                        <a href="https://www.marinetraffic.com/" target="_blank" rel="noopener" class="ps-btn-ghost px-2.5 py-1 text-xs">
                             <i class="fa-solid fa-ship mr-1"></i> MarineTraffic
                         </a>
-                        <a href="https://www.vesselfinder.com/" target="_blank" rel="noopener" class="ps-btn-ghost px-2.5 py-1 text-[10px]">
+                        <a href="https://www.vesselfinder.com/" target="_blank" rel="noopener" class="ps-btn-ghost px-2.5 py-1 text-xs">
                             VesselFinder
                         </a>
-                        <a href="https://www.uspa.gov.ua/" target="_blank" rel="noopener" class="ps-btn-ghost px-2.5 py-1 text-[10px]">
+                        <a href="https://www.uspa.gov.ua/" target="_blank" rel="noopener" class="ps-btn-ghost px-2.5 py-1 text-xs">
                             АМПУ
                         </a>
-                        <button type="button" onclick="refreshAisMap()" class="px-2.5 py-1 bg-amber-500 text-slate-950 text-xs font-bold rounded-lg hover:bg-amber-400 transition">
+                        <button type="button" onclick="refreshAisMap()" class="ps-btn-primary px-2.5 py-1 text-xs">
                             <i class="fa-solid fa-rotate-right"></i>
                         </button>
                     </div>
@@ -412,28 +450,28 @@
 
                 <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
                     <div class="xl:col-span-2">
-                        <div id="aisMap" class="rounded-xl border border-[var(--ps-border)]"></div>
+                        <div id="aisMap" class="rounded-lg border border-[#e0e4ea] bg-white"></div>
                     </div>
                     <div class="xl:col-span-1">
-                        <div class="text-[10px] font-bold uppercase ps-text-muted mb-2">Зведення по портах</div>
+                        <div class="text-xs font-medium ps-text-secondary mb-2">Зведення по портах</div>
                         <div id="aisPortsSummary" class="space-y-1.5 text-xs max-h-[300px] overflow-y-auto pr-1"></div>
-                        <div class="mt-2 p-2 bg-amber-500/10 border border-amber-500/25 rounded-lg text-[10px] text-amber-300 leading-snug">
-                            <i class="fa-solid fa-shield-halved"></i> Режим безпеки: детальні координати суден не відображаються.
+                        <div class="mt-2 p-2 bg-white border border-[#e0e4ea] rounded-lg text-xs ps-text-secondary leading-snug">
+                            <i class="fa-solid fa-shield-halved text-[#0057b8]"></i> Режим безпеки: детальні координати суден не відображаються.
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- WEATHER SECTION -->
-            <section id="weatherSection" class="ps-surface rounded-2xl p-4 sm:p-5 shadow-xl hidden">
+            <section id="weatherSection" class="ps-surface p-4 sm:p-5 hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <h2 class="text-xs font-black uppercase tracking-widest text-cyan-400 flex items-center gap-2">
-                        <i class="fa-solid fa-cloud-sun-rain"></i> Гідрометеомоніторинг портів
+                    <h2 class="text-sm font-semibold ps-text-primary flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-sun-rain ps-accent-text"></i> Гідрометеомоніторинг портів
                     </h2>
-                    <div class="flex items-center gap-3 text-[10px]">
-                        <span id="weatherUpdatedAt" class="ps-text-muted">Оновлення...</span>
-                        <span id="weatherNavStatus" class="text-emerald-400 font-bold">● Навігація відкрита</span>
-                        <button type="button" onclick="refreshWeatherData(true)" class="px-2.5 py-1 bg-cyan-500 text-slate-950 text-[10px] font-bold rounded-lg hover:bg-cyan-400 transition">
+                    <div class="flex items-center gap-3 text-xs">
+                        <span id="weatherUpdatedAt" class="ps-text-secondary">Оновлення...</span>
+                        <span id="weatherNavStatus" class="text-[#0057b8] font-medium">● Навігація відкрита</span>
+                        <button type="button" onclick="refreshWeatherData(true)" class="ps-btn-primary px-2.5 py-1 text-xs">
                             <i class="fa-solid fa-rotate-right"></i> Оновити
                         </button>
                     </div>
@@ -443,25 +481,25 @@
 
             <!-- ANALYTICS & AUDIT LOG GRID -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <section id="analyticsSection" class="ps-surface rounded-2xl p-5 shadow-xl hidden">
-                    <h2 class="text-xs font-black uppercase tracking-widest text-cyan-400 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-chart-line"></i> Моніторинг активності систем
+                <section id="analyticsSection" class="ps-surface p-5 hidden">
+                    <h2 class="text-sm font-semibold ps-text-primary mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line ps-accent-text"></i> Моніторинг активності систем
                     </h2>
-                    <div class="h-44 w-full">
+                    <div class="h-44 w-full bg-white p-2 rounded-lg border border-[#e0e4ea]">
                         <canvas id="analyticsChart"></canvas>
                     </div>
                 </section>
 
-                <section id="logsSection" class="lg:col-span-2 ps-surface rounded-2xl p-5 shadow-xl hidden">
+                <section id="logsSection" class="lg:col-span-2 ps-surface p-5 hidden">
                     <div class="flex justify-between items-center mb-3">
-                        <h2 class="text-xs font-black uppercase tracking-widest text-amber-400 flex items-center gap-2">
-                            <i class="fa-solid fa-list-check"></i> Журнал відвідувань & Переходів
+                        <h2 class="text-sm font-semibold ps-text-primary flex items-center gap-2">
+                            <i class="fa-solid fa-list-check ps-accent-text"></i> Журнал відвідувань & Переходів
                         </h2>
-                        <button type="button" onclick="clearLogs()" class="text-[11px] text-rose-400 hover:underline font-bold">Очистити лог</button>
+                        <button type="button" onclick="clearLogs()" class="text-xs text-[#0057b8] hover:underline font-medium">Очистити лог</button>
                     </div>
-                    <div class="overflow-x-auto rounded-lg border border-[var(--ps-border)]">
+                    <div class="overflow-x-auto rounded-lg border border-[#e0e4ea] bg-white">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-[#0b1420] ps-text-muted font-mono text-[10px] uppercase">
+                            <thead class="bg-[#f3f5f8] ps-text-secondary font-medium text-[11px] uppercase border-b border-[#e0e4ea]">
                                 <tr>
                                     <th class="p-2.5">Час</th>
                                     <th class="p-2.5">Ресурс</th>
@@ -469,7 +507,7 @@
                                     <th class="p-2.5">Статус</th>
                                 </tr>
                             </thead>
-                            <tbody id="logsTableBody" class="divide-y divide-[var(--ps-border)] font-mono text-[11px] ps-text-primary"></tbody>
+                            <tbody id="logsTableBody" class="divide-y divide-[#e0e4ea] font-mono text-xs ps-text-primary"></tbody>
                         </table>
                     </div>
                 </section>
@@ -478,31 +516,31 @@
     </main>
 
     <!-- ADMIN PANEL MODAL -->
-    <div id="adminPanelModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-2 sm:p-4 z-50">
-        <div class="ps-surface rounded-2xl max-w-4xl w-full p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-2xl max-h-[92vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b border-[var(--ps-border)] pb-3">
-                <h3 class="text-base font-bold ps-text-primary flex items-center gap-2">
-                    <i class="fa-solid fa-user-gear text-amber-400"></i> Панель Адміністрування Порталу
+    <div id="adminPanelModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-2 sm:p-4 z-50">
+        <div class="bg-white border border-[#e0e4ea] rounded-lg max-w-4xl w-full p-4 sm:p-6 space-y-4 sm:space-y-5 max-h-[92vh] overflow-y-auto text-[#000000]">
+            <div class="flex justify-between items-center border-b border-[#e0e4ea] pb-3">
+                <h3 class="text-base font-semibold ps-text-primary flex items-center gap-2">
+                    <i class="fa-solid fa-user-gear text-[#0057b8]"></i> Панель Адміністрування Порталу
                 </h3>
-                <button type="button" onclick="closeAdminPanelModal()" class="ps-text-muted hover:text-white p-1">
+                <button type="button" onclick="closeAdminPanelModal()" class="ps-text-secondary hover:text-black p-1">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
 
-            <div class="flex flex-wrap border-b border-[var(--ps-border)] text-xs font-bold gap-3 uppercase tracking-wider ps-text-muted">
-                <button type="button" onclick="setAdminTab('projects')" id="adminTab-projects" class="pb-2 border-b-2 border-cyan-400 text-cyan-400">
+            <div class="flex flex-wrap border-b border-[#e0e4ea] text-xs font-medium gap-4 ps-text-secondary">
+                <button type="button" onclick="setAdminTab('projects')" id="adminTab-projects" class="pb-2 border-b-2 border-[#0057b8] text-[#0057b8]">
                     <i class="fa-solid fa-cubes"></i> Проєкти
                 </button>
-                <button type="button" onclick="setAdminTab('categories')" id="adminTab-categories" class="pb-2 border-b-2 border-transparent hover:text-white">
+                <button type="button" onclick="setAdminTab('categories')" id="adminTab-categories" class="pb-2 border-b-2 border-transparent hover:text-black">
                     <i class="fa-solid fa-folder-tree"></i> Розділи
                 </button>
-                <button type="button" onclick="setAdminTab('modules')" id="adminTab-modules" class="pb-2 border-b-2 border-transparent hover:text-white">
+                <button type="button" onclick="setAdminTab('modules')" id="adminTab-modules" class="pb-2 border-b-2 border-transparent hover:text-black">
                     <i class="fa-solid fa-sliders"></i> Модулі
                 </button>
-                <button type="button" onclick="setAdminTab('content')" id="adminTab-content" class="pb-2 border-b-2 border-transparent hover:text-white">
+                <button type="button" onclick="setAdminTab('content')" id="adminTab-content" class="pb-2 border-b-2 border-transparent hover:text-black">
                     <i class="fa-solid fa-pen-to-square"></i> Контент AIS/Метео
                 </button>
-                <button type="button" onclick="setAdminTab('announcement')" id="adminTab-announcement" class="pb-2 border-b-2 border-transparent hover:text-white">
+                <button type="button" onclick="setAdminTab('announcement')" id="adminTab-announcement" class="pb-2 border-b-2 border-transparent hover:text-black">
                     <i class="fa-solid fa-bullhorn"></i> Новини
                 </button>
             </div>
@@ -510,7 +548,7 @@
             <!-- TAB 1: PROJECTS -->
             <div id="adminTabContent-projects" class="space-y-4">
                 <div class="flex flex-wrap justify-between items-center gap-2">
-                    <h4 class="text-xs font-bold uppercase ps-text-muted">Список Проєктів та Карток</h4>
+                    <h4 class="text-xs font-medium uppercase ps-text-secondary">Список Проєктів та Карток</h4>
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="exportProjectsConfigJson()" class="ps-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1">
                             <i class="fa-solid fa-file-export"></i> Експорт projects_config.json
@@ -529,7 +567,7 @@
             <!-- TAB 2: CATEGORIES -->
             <div id="adminTabContent-categories" class="space-y-4 hidden">
                 <div class="flex justify-between items-center">
-                    <h4 class="text-xs font-bold uppercase ps-text-muted">Розділи та Категорії</h4>
+                    <h4 class="text-xs font-medium uppercase ps-text-secondary">Розділи та Категорії</h4>
                     <button type="button" onclick="addNewCategoryPrompt()" class="ps-btn-primary px-3 py-1.5 text-xs flex items-center gap-1">
                         <i class="fa-solid fa-plus"></i> Додати розділ
                     </button>
@@ -539,22 +577,22 @@
 
             <!-- TAB 3: MODULES -->
             <div id="adminTabContent-modules" class="space-y-4 hidden text-xs">
-                <h4 class="text-xs font-bold uppercase ps-text-muted">Виведення модулів для відвідувачів:</h4>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 border border-[var(--ps-border)] rounded-xl bg-[#0b1420]">
+                <h4 class="text-xs font-medium uppercase ps-text-secondary">Виведення модулів для відвідувачів:</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 border border-[#e0e4ea] rounded-lg bg-[#f3f5f8]">
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" id="modShowAis" onchange="updateModuleConfigState()" class="rounded text-cyan-500">
+                        <input type="checkbox" id="modShowAis" onchange="updateModuleConfigState()" class="rounded">
                         <span>AIS Дислокація суден у портах</span>
                     </label>
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" id="modShowWeather" onchange="updateModuleConfigState()" class="rounded text-cyan-500">
+                        <input type="checkbox" id="modShowWeather" onchange="updateModuleConfigState()" class="rounded">
                         <span>Гідрометеомоніторинг портів</span>
                     </label>
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" id="modShowAnalytics" onchange="updateModuleConfigState()" class="rounded text-cyan-500">
+                        <input type="checkbox" id="modShowAnalytics" onchange="updateModuleConfigState()" class="rounded">
                         <span>Моніторинг активності систем</span>
                     </label>
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" id="modShowLogs" onchange="updateModuleConfigState()" class="rounded text-cyan-500">
+                        <input type="checkbox" id="modShowLogs" onchange="updateModuleConfigState()" class="rounded">
                         <span>Журнал відвідувань & Переходів</span>
                     </label>
                 </div>
@@ -563,26 +601,26 @@
             <!-- TAB 4: CONTENT AIS / WEATHER -->
             <div id="adminTabContent-content" class="space-y-5 hidden text-xs">
                 <div>
-                    <h4 class="text-xs font-bold uppercase ps-text-muted mb-2 flex items-center gap-2">
-                        <i class="fa-solid fa-ship text-amber-400"></i> AIS — порти та дислокація
+                    <h4 class="text-xs font-medium uppercase ps-text-secondary mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-ship text-[#0057b8]"></i> AIS — порти та дислокація
                     </h4>
                     <div id="adminAisPortsList" class="space-y-2 max-h-64 overflow-y-auto"></div>
-                    <button type="button" onclick="addAisPort()" class="mt-2 px-3 py-1.5 bg-amber-500 text-slate-950 rounded-lg text-xs font-bold hover:bg-amber-400">
+                    <button type="button" onclick="addAisPort()" class="mt-2 ps-btn-ghost px-3 py-1.5 text-xs">
                         <i class="fa-solid fa-plus"></i> Додати порт
                     </button>
                     <button type="button" onclick="saveAisPorts()" class="mt-2 ml-2 ps-btn-primary px-3 py-1.5 text-xs">
                         Зберегти AIS
                     </button>
                 </div>
-                <div class="pt-3 border-t border-[var(--ps-border)]">
-                    <h4 class="text-xs font-bold uppercase ps-text-muted mb-2 flex items-center gap-2">
-                        <i class="fa-solid fa-cloud-sun text-cyan-400"></i> Гідрометео — примітки та статус
+                <div class="pt-3 border-t border-[#e0e4ea]">
+                    <h4 class="text-xs font-medium uppercase ps-text-secondary mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-sun text-[#0057b8]"></i> Гідрометео — примітки та статус
                     </h4>
                     <div class="space-y-2">
-                        <label class="block font-semibold">Статус навігації:</label>
-                        <input type="text" id="adminWeatherNavStatus" class="ps-input w-full p-2 rounded-lg">
-                        <label class="block font-semibold">Примітка до даних:</label>
-                        <input type="text" id="adminWeatherNote" class="ps-input w-full p-2 rounded-lg">
+                        <label class="block font-medium">Статус навігації:</label>
+                        <input type="text" id="adminWeatherNavStatus" class="ps-input w-full p-2">
+                        <label class="block font-medium">Примітка до даних:</label>
+                        <input type="text" id="adminWeatherNote" class="ps-input w-full p-2">
                         <div id="adminWeatherPortsList" class="space-y-2 mt-2"></div>
                         <button type="button" onclick="saveWeatherContent()" class="ps-btn-accent px-3 py-1.5 text-xs">
                             Зберегти метео-контент
@@ -594,27 +632,27 @@
             <!-- TAB 5: NEWS & ANNOUNCEMENT -->
             <div id="adminTabContent-announcement" class="space-y-4 hidden text-xs">
                 <div class="space-y-2">
-                    <label class="font-bold">Новинна бігуча стрічка:</label>
-                    <textarea id="adminTickerInput" rows="2" class="ps-input w-full p-2 rounded-lg"></textarea>
+                    <label class="font-medium">Новинна бігуча стрічка:</label>
+                    <textarea id="adminTickerInput" rows="2" class="ps-input w-full p-2"></textarea>
                     <button type="button" onclick="saveTickerText()" class="ps-btn-primary px-3 py-1.5 text-xs">
                         Зберегти новину
                     </button>
                 </div>
 
-                <div class="space-y-2 pt-4 border-t border-[var(--ps-border)]">
-                    <label class="font-bold flex items-center gap-2"><i class="fa-brands fa-github"></i> Автопублікація через repository_dispatch</label>
-                    <p class="text-[11px] ps-text-muted">
+                <div class="space-y-2 pt-4 border-t border-[#e0e4ea]">
+                    <label class="font-medium flex items-center gap-2"><i class="fa-brands fa-github"></i> Автопублікація через repository_dispatch</label>
+                    <p class="text-xs ps-text-secondary">
                         UI надсилає подію <code>publish-projects-config</code>, а файл комітить GitHub Actions (<code>publish-config.yml</code>).
                         Потрібен PAT зі scope <code>repo</code>. Опційно: secret <code>PUBLISH_SECRET</code>.
                     </p>
-                    <label class="text-[11px] font-semibold">GitHub Token (PAT)</label>
-                    <input type="password" id="ghTokenInput" placeholder="ghp_..." class="ps-input w-full p-2 rounded-lg text-xs" autocomplete="off">
-                    <label class="text-[11px] font-semibold">Репозиторій (owner/name)</label>
-                    <input type="text" id="ghRepoInput" placeholder="miwt-dmvvt-ua/eis-portal-github" class="ps-input w-full p-2 rounded-lg text-xs">
-                    <label class="text-[11px] font-semibold">Шлях файлу (довідково)</label>
-                    <input type="text" id="ghPathInput" placeholder="projects_config.json" class="ps-input w-full p-2 rounded-lg text-xs">
-                    <label class="text-[11px] font-semibold">Publish secret (опційно, = secrets.PUBLISH_SECRET)</label>
-                    <input type="password" id="ghPublishSecretInput" placeholder="shared secret" class="ps-input w-full p-2 rounded-lg text-xs" autocomplete="off">
+                    <label class="text-xs font-medium">GitHub Token (PAT)</label>
+                    <input type="password" id="ghTokenInput" placeholder="ghp_..." class="ps-input w-full p-2 text-xs" autocomplete="off">
+                    <label class="text-xs font-medium">Репозиторій (owner/name)</label>
+                    <input type="text" id="ghRepoInput" placeholder="miwt-dmvvt-ua/eis-portal-github" class="ps-input w-full p-2 text-xs">
+                    <label class="text-xs font-medium">Шлях файлу (довідково)</label>
+                    <input type="text" id="ghPathInput" placeholder="projects_config.json" class="ps-input w-full p-2 text-xs">
+                    <label class="text-xs font-medium">Publish secret (опційно, = secrets.PUBLISH_SECRET)</label>
+                    <input type="password" id="ghPublishSecretInput" placeholder="shared secret" class="ps-input w-full p-2 text-xs" autocomplete="off">
                     <div class="flex flex-wrap gap-2">
                         <button type="button" onclick="saveGitHubSettingsFromForm()" class="ps-btn-ghost px-3 py-1.5 text-xs">
                             Зберегти налаштування GitHub
@@ -625,18 +663,18 @@
                     </div>
                 </div>
 
-                <div class="space-y-3 pt-4 border-t border-[var(--ps-border)]">
-                    <label class="flex items-center gap-2 font-bold cursor-pointer">
-                        <input type="checkbox" id="annActiveToggle" onchange="updateAnnState()" class="rounded text-cyan-500">
+                <div class="space-y-3 pt-4 border-t border-[#e0e4ea]">
+                    <label class="flex items-center gap-2 font-medium cursor-pointer">
+                        <input type="checkbox" id="annActiveToggle" onchange="updateAnnState()" class="rounded">
                         <span>Увімкнути Важливе Сповіщення для користувачів</span>
                     </label>
                     <div>
-                        <label class="block font-semibold mb-1">Заголовок сповіщення:</label>
-                        <input type="text" id="annTitleInput" class="ps-input w-full p-2 rounded-lg">
+                        <label class="block font-medium mb-1">Заголовок сповіщення:</label>
+                        <input type="text" id="annTitleInput" class="ps-input w-full p-2">
                     </div>
                     <div>
-                        <label class="block font-semibold mb-1">Текст сповіщення:</label>
-                        <textarea id="annBodyInput" rows="2" class="ps-input w-full p-2 rounded-lg"></textarea>
+                        <label class="block font-medium mb-1">Текст сповіщення:</label>
+                        <textarea id="annBodyInput" rows="2" class="ps-input w-full p-2"></textarea>
                     </div>
                     <button type="button" onclick="saveAnnState()" class="ps-btn-primary px-3 py-1.5 text-xs">
                         Зберегти сповіщення
@@ -647,39 +685,39 @@
     </div>
 
     <!-- PROJECT ADD / EDIT MODAL -->
-    <div id="projectEditModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-        <div class="ps-surface rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b border-[var(--ps-border)] pb-2">
-                <h3 id="projEditModalTitle" class="text-sm font-bold ps-text-primary">Редагувати проєкт</h3>
-                <button type="button" onclick="closeProjectEditModal()" class="ps-text-muted hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+    <div id="projectEditModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white border border-[#e0e4ea] rounded-lg max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto text-[#000000]">
+            <div class="flex justify-between items-center border-b border-[#e0e4ea] pb-2">
+                <h3 id="projEditModalTitle" class="text-sm font-semibold ps-text-primary">Редагувати проєкт</h3>
+                <button type="button" onclick="closeProjectEditModal()" class="ps-text-secondary hover:text-black"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
             <form onsubmit="saveProjectForm(event)" class="space-y-3 text-xs">
                 <input type="hidden" id="editProjId">
 
                 <div>
-                    <label class="block font-semibold mb-1">Назва проєкту / Реєстру</label>
-                    <input type="text" id="editProjTitle" required class="ps-input w-full p-2 rounded-lg">
+                    <label class="block font-medium mb-1">Назва проєкту / Реєстру</label>
+                    <input type="text" id="editProjTitle" required class="ps-input w-full p-2">
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-1">URL-Адреса</label>
-                    <input type="url" id="editProjUrl" required class="ps-input w-full p-2 rounded-lg">
+                    <label class="block font-medium mb-1">URL-Адреса</label>
+                    <input type="url" id="editProjUrl" required class="ps-input w-full p-2">
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-1">Опис проєкту</label>
-                    <textarea id="editProjDesc" rows="2" required class="ps-input w-full p-2 rounded-lg"></textarea>
+                    <label class="block font-medium mb-1">Опис проєкту</label>
+                    <textarea id="editProjDesc" rows="2" required class="ps-input w-full p-2"></textarea>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-semibold mb-1">Розділ / Категорія</label>
-                        <select id="editProjCategory" class="ps-input w-full p-2 rounded-lg"></select>
+                        <label class="block font-medium mb-1">Розділ / Категорія</label>
+                        <select id="editProjCategory" class="ps-input w-full p-2"></select>
                     </div>
                     <div>
-                        <label class="block font-semibold mb-1">Статус сервісу</label>
-                        <select id="editProjStatus" class="ps-input w-full p-2 rounded-lg">
+                        <label class="block font-medium mb-1">Статус сервісу</label>
+                        <select id="editProjStatus" class="ps-input w-full p-2">
                             <option value="Працює">Працює</option>
                             <option value="Технічні роботи">Технічні роботи</option>
                             <option value="Очікується запуск">Очікується запуск</option>
@@ -690,72 +728,72 @@
 
                 <div class="grid grid-cols-3 gap-2">
                     <div>
-                        <label class="block font-semibold mb-1">Тип ресурсу</label>
-                        <select id="editProjSiteType" class="ps-input w-full p-2 rounded-lg"></select>
+                        <label class="block font-medium mb-1">Тип ресурсу</label>
+                        <select id="editProjSiteType" class="ps-input w-full p-2"></select>
                     </div>
                     <div>
                         <div class="relative" id="iconPickerWrapper">
-                            <label class="block font-semibold mb-1">Іконка (FA)</label>
+                            <label class="block font-medium mb-1">Іконка (FA)</label>
                             <input type="hidden" id="editProjIcon" value="fas fa-globe">
 
                             <button type="button" onclick="toggleIconPicker()"
-                                    class="ps-input w-full p-2 rounded-lg flex items-center justify-between gap-2 text-left hover:border-cyan-400 transition">
+                                    class="ps-input w-full p-2 flex items-center justify-between gap-2 text-left hover:border-[#0057b8] transition">
                                 <span class="flex items-center gap-2 min-w-0">
-                                    <span class="w-6 h-6 rounded bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                                    <span class="w-6 h-6 rounded bg-[#f3f5f8] text-[#000000] flex items-center justify-center shrink-0">
                                         <i id="editProjIconPreview" class="fas fa-globe"></i>
                                     </span>
                                     <span id="editProjIconLabel" class="truncate text-xs font-mono">fas fa-globe</span>
                                 </span>
-                                <i class="fa-solid fa-chevron-down text-[10px] ps-text-muted shrink-0"></i>
+                                <i class="fa-solid fa-chevron-down text-[10px] ps-text-secondary shrink-0"></i>
                             </button>
 
                             <div id="iconPickerDropdown"
-                                 class="hidden absolute left-0 right-0 mt-1 z-50 ps-surface border border-cyan-500/35 rounded-xl shadow-2xl p-2.5 w-72 sm:w-80">
+                                 class="hidden absolute left-0 right-0 mt-1 z-50 bg-white border border-[#e0e4ea] rounded-lg p-2.5 w-72 sm:w-80">
                                 <div class="relative mb-2">
-                                    <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 ps-text-muted text-[11px]"></i>
+                                    <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 ps-text-secondary text-[11px]"></i>
                                     <input type="text" id="iconSearchInput" oninput="filterIconPicker()"
                                            placeholder="Пошук (ship, anchor, file, chart...)"
-                                           class="ps-input w-full pl-7 pr-2 py-1.5 text-xs rounded-lg">
+                                           class="ps-input w-full pl-7 pr-2 py-1.5 text-xs">
                                 </div>
                                 <div id="iconPickerGrid" class="grid grid-cols-6 gap-1.5 max-h-52 overflow-y-auto pr-1"></div>
-                                <div id="iconPickerCount" class="text-[10px] ps-text-muted mt-1.5 text-right"></div>
+                                <div id="iconPickerCount" class="text-[10px] ps-text-secondary mt-1.5 text-right"></div>
                             </div>
                         </div>
                     </div>
                     <div>
-                        <label class="block font-semibold mb-1">Акцент картки</label>
-                        <input type="color" id="editProjColor" value="#0ea5e9" class="ps-input w-full h-9 p-1 rounded-lg">
+                        <label class="block font-medium mb-1">Акцент картки</label>
+                        <input type="color" id="editProjColor" value="#0057b8" class="ps-input w-full h-9 p-1">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block font-semibold mb-1">Теги (через кому)</label>
-                    <input type="text" id="editProjTags" placeholder="АМПУ, Безпека, Звітність" class="ps-input w-full p-2 rounded-lg">
+                    <label class="block font-medium mb-1">Теги (через кому)</label>
+                    <input type="text" id="editProjTags" placeholder="АМПУ, Безпека, Звітність" class="ps-input w-full p-2">
                 </div>
 
-                <div class="border-t border-[var(--ps-border)] pt-3 space-y-2">
-                    <h4 class="font-bold text-amber-400">Контакти Техпідтримки та Відповідальних</h4>
+                <div class="border-t border-[#e0e4ea] pt-3 space-y-2">
+                    <h4 class="font-medium text-[#0057b8]">Контакти Техпідтримки та Відповідальних</h4>
                     <div>
-                        <label class="block font-semibold mb-1">Відповідальний підрозділ / ДП</label>
-                        <input type="text" id="editProjDept" class="ps-input w-full p-2 rounded-lg">
+                        <label class="block font-medium mb-1">Відповідальний підрозділ / ДП</label>
+                        <input type="text" id="editProjDept" class="ps-input w-full p-2">
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block font-semibold mb-1">Відповідальна особа</label>
-                            <input type="text" id="editProjPerson" class="ps-input w-full p-2 rounded-lg">
+                            <label class="block font-medium mb-1">Відповідальна особа</label>
+                            <input type="text" id="editProjPerson" class="ps-input w-full p-2">
                         </div>
                         <div>
-                            <label class="block font-semibold mb-1">Телефон</label>
-                            <input type="text" id="editProjPhone" class="ps-input w-full p-2 rounded-lg">
+                            <label class="block font-medium mb-1">Телефон</label>
+                            <input type="text" id="editProjPhone" class="ps-input w-full p-2">
                         </div>
                     </div>
                     <div>
-                        <label class="block font-semibold mb-1">Email технічної підтримки</label>
-                        <input type="email" id="editProjEmail" class="ps-input w-full p-2 rounded-lg">
+                        <label class="block font-medium mb-1">Email технічної підтримки</label>
+                        <input type="email" id="editProjEmail" class="ps-input w-full p-2">
                     </div>
                 </div>
 
-                <div class="flex justify-end gap-2 pt-2 border-t border-[var(--ps-border)]">
+                <div class="flex justify-end gap-2 pt-2 border-t border-[#e0e4ea]">
                     <button type="button" onclick="closeProjectEditModal()" class="ps-btn-ghost px-3 py-1.5">Скасувати</button>
                     <button type="submit" class="ps-btn-primary px-4 py-1.5">Зберегти</button>
                 </div>
@@ -764,29 +802,29 @@
     </div>
 
     <!-- CONTACT DETAILS POPOVER MODAL -->
-    <div id="contactDetailsModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-        <div class="ps-surface rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex justify-between items-center border-b border-[var(--ps-border)] pb-2">
-                <h3 id="contactModalTitle" class="text-sm font-bold ps-text-primary">Контакти підтримки</h3>
-                <button type="button" onclick="closeContactModal()" class="ps-text-muted hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+    <div id="contactDetailsModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white border border-[#e0e4ea] rounded-lg max-w-md w-full p-6 space-y-4 text-[#000000]">
+            <div class="flex justify-between items-center border-b border-[#e0e4ea] pb-2">
+                <h3 id="contactModalTitle" class="text-sm font-semibold ps-text-primary">Контакти підтримки</h3>
+                <button type="button" onclick="closeContactModal()" class="ps-text-secondary hover:text-black"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="space-y-2.5 text-xs">
-                <div class="p-3 bg-[#0b1420] rounded-lg border border-[var(--ps-border)]">
-                    <span class="ps-text-muted block text-[10px] uppercase font-bold">Відповідальний підрозділ:</span>
-                    <p id="cModalDept" class="font-bold ps-text-primary mt-0.5"></p>
+                <div class="p-3 bg-[#f3f5f8] rounded-lg border border-[#e0e4ea]">
+                    <span class="ps-text-secondary block text-[10px] uppercase font-medium">Відповідальний підрозділ:</span>
+                    <p id="cModalDept" class="font-medium ps-text-primary mt-0.5"></p>
                 </div>
-                <div class="p-3 bg-[#0b1420] rounded-lg border border-[var(--ps-border)]">
-                    <span class="ps-text-muted block text-[10px] uppercase font-bold">Відповідальна особа:</span>
-                    <p id="cModalPerson" class="font-bold ps-text-primary mt-0.5"></p>
+                <div class="p-3 bg-[#f3f5f8] rounded-lg border border-[#e0e4ea]">
+                    <span class="ps-text-secondary block text-[10px] uppercase font-medium">Відповідальна особа:</span>
+                    <p id="cModalPerson" class="font-medium ps-text-primary mt-0.5"></p>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <div class="p-2.5 bg-[#0b1420] rounded-lg border border-[var(--ps-border)]">
-                        <span class="ps-text-muted block text-[10px] uppercase font-bold">Телефон:</span>
-                        <p id="cModalPhone" class="font-bold text-cyan-400 mt-0.5"></p>
+                    <div class="p-2.5 bg-[#f3f5f8] rounded-lg border border-[#e0e4ea]">
+                        <span class="ps-text-secondary block text-[10px] uppercase font-medium">Телефон:</span>
+                        <p id="cModalPhone" class="font-medium text-[#0057b8] mt-0.5"></p>
                     </div>
-                    <div class="p-2.5 bg-[#0b1420] rounded-lg border border-[var(--ps-border)]">
-                        <span class="ps-text-muted block text-[10px] uppercase font-bold">Email:</span>
-                        <p id="cModalEmail" class="font-bold text-cyan-400 mt-0.5 truncate"></p>
+                    <div class="p-2.5 bg-[#f3f5f8] rounded-lg border border-[#e0e4ea]">
+                        <span class="ps-text-secondary block text-[10px] uppercase font-medium">Email:</span>
+                        <p id="cModalEmail" class="font-medium text-[#0057b8] mt-0.5 truncate"></p>
                     </div>
                 </div>
             </div>
@@ -795,20 +833,20 @@
     </div>
 
     <!-- ADMIN LOGIN MODAL -->
-    <div id="loginModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-        <div class="ps-surface rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex justify-between items-center border-b border-[var(--ps-border)] pb-2">
-                <h3 class="text-sm font-bold ps-text-primary flex items-center gap-2">
-                    <i class="fa-solid fa-lock text-amber-400"></i> Авторизація Адміністратора
+    <div id="loginModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white border border-[#e0e4ea] rounded-lg max-w-sm w-full p-6 space-y-4 text-[#000000]">
+            <div class="flex justify-between items-center border-b border-[#e0e4ea] pb-2">
+                <h3 class="text-sm font-semibold ps-text-primary flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-[#0057b8]"></i> Авторизація Адміністратора
                 </h3>
-                <button type="button" onclick="closeLoginModal()" class="ps-text-muted hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="closeLoginModal()" class="ps-text-secondary hover:text-black"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form onsubmit="verifyAdminPass(event)" class="space-y-3 text-xs" autocomplete="off">
                 <div>
-                    <label class="block font-semibold mb-1 ps-text-secondary">Пароль доступу:</label>
-                    <input type="password" id="adminPassInput" name="admin_access_code" required autocomplete="off" class="ps-input w-full p-2.5 rounded-lg">
+                    <label class="block font-medium mb-1 ps-text-secondary">Пароль доступу:</label>
+                    <input type="password" id="adminPassInput" name="admin_access_code" required autocomplete="off" class="ps-input w-full p-2.5">
                 </div>
-                <p id="loginError" class="text-rose-400 font-bold hidden text-[11px]">Невірний пароль!</p>
+                <p id="loginError" class="text-red-700 font-medium hidden text-xs">Невірний пароль!</p>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeLoginModal()" class="ps-btn-ghost px-3 py-1.5">Скасувати</button>
                     <button type="submit" class="ps-btn-primary px-4 py-1.5">Увійти</button>
@@ -818,19 +856,19 @@
     </div>
 
     <!-- TOAST NOTIFICATION -->
-    <div id="toastNotification" class="fixed bottom-16 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#111e2e] text-white text-xs font-bold shadow-2xl border border-cyan-400/35">
-        <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+    <div id="toastNotification" class="fixed bottom-14 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-[#000000] text-white text-xs font-medium border border-[#0057b8]">
+        <i class="fa-solid fa-circle-check text-white text-sm"></i>
         <span id="toastMessage">Збережено</span>
     </div>
 
-    <!-- FIXED OPAQUE FOOTER -->
-    <footer class="ps-footer py-2.5 px-4 sm:px-6 text-center text-xs font-medium safe-pb">
+    <!-- FIXED FOOTER IN GOV STYLE -->
+    <footer class="ps-footer gov-footer py-2.5 px-4 sm:px-6 text-xs safe-pb">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
             <p class="leading-relaxed">
-                <span class="font-bold ps-text-primary">ЄІС ДМВВТ · PortSecurity</span> | Міністерство розвитку громад, територій та інфраструктури України | Департамент морського та внутрішнього водного транспорту | © 2026
+                <span class="font-medium">ЄІС ДМВВТ · PortSecurity</span> | Міністерство розвитку громад, територій та інфраструктури України | Департамент морського та внутрішнього водного транспорту | © 2026
             </p>
             <div id="adminFooterAction" class="hidden">
-                <button type="button" onclick="openAdminPanelModal('projects')" class="ps-btn-ghost px-3 py-1 flex items-center gap-1.5 text-[11px]">
+                <button type="button" onclick="openAdminPanelModal('projects')" class="px-3 py-1 rounded bg-white text-black hover:bg-[#0057b8] hover:text-white transition flex items-center gap-1.5 text-xs font-medium">
                     <i class="fa-solid fa-sliders"></i> Панель Керування
                 </button>
             </div>
@@ -971,16 +1009,15 @@
             let out = '';
             for (let i = 0; i < s.length; i += 1) {
                 const code = s.charCodeAt(i);
-                if (code === 38) out += '&amp;';
-                else if (code === 60) out += '&lt;';
-                else if (code === 62) out += '&gt;';
-                else if (code === 34) out += '&quot;';
-                else if (code === 39) out += '&#39;';
+                if (code === 38) out += '&';
+                else if (code === 60) out += '<';
+                else if (code === 62) out += '>';
+                else if (code === 34) out += '"';
+                else if (code === 39) out += ''';
                 else out += s.charAt(i);
             }
             return out;
         }
-
 
         function showToast(msg) {
             const toast = document.getElementById('toastNotification');
@@ -1036,12 +1073,12 @@
             grid.innerHTML = slice.map(item => {
                 const active = item.class === currentVal;
                 const cls = active
-                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold'
-                    : 'border-[var(--ps-border)] hover:border-cyan-400 hover:bg-cyan-500/10 ps-text-primary';
+                    ? 'bg-[#0057b8] text-white border-[#0057b8] font-medium'
+                    : 'bg-[#f3f5f8] border-[#e0e4ea] hover:border-[#0057b8] ps-text-primary';
                 return (
                     '<button type="button" onclick="selectIconFromPicker(\'' + escapeHtml(item.class) + '\')" ' +
                     'title="' + escapeHtml(item.label) + ' (' + escapeHtml(item.class) + ')" ' +
-                    'class="h-9 rounded-lg border flex items-center justify-center text-sm transition ' + cls + '">' +
+                    'class="h-9 rounded border flex items-center justify-center text-sm transition ' + cls + '">' +
                     '<i class="' + escapeHtml(item.class) + '"></i></button>'
                 );
             }).join('');
@@ -1066,7 +1103,6 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             applyFontScale();
-            document.documentElement.classList.add('dark');
 
             const searchEl = document.getElementById('searchInput');
             if (searchEl) {
@@ -1280,9 +1316,9 @@
                 anime({
                     targets: '.ps-card, #systemModulesContainer > section',
                     opacity: [0, 1],
-                    translateY: [8, 0],
-                    delay: anime.stagger(25, { start: 30 }),
-                    duration: 280,
+                    translateY: [6, 0],
+                    delay: anime.stagger(20, { start: 20 }),
+                    duration: 240,
                     easing: 'easeOutCubic'
                 });
             }
@@ -1305,8 +1341,8 @@
                 const btn = document.getElementById('viewBtn-' + m);
                 if (!btn) return;
                 btn.className = m === viewMode
-                    ? 'px-2.5 py-1 rounded-md bg-cyan-500 text-slate-950 font-bold'
-                    : 'px-2.5 py-1 rounded-md ps-text-muted hover:text-white';
+                    ? 'px-2.5 py-1 rounded bg-black text-white font-medium'
+                    : 'px-2.5 py-1 rounded ps-text-secondary hover:text-black';
             });
         }
 
@@ -1336,9 +1372,9 @@
             bar.innerHTML = ordered.map(t => {
                 const active = currentSiteType === t;
                 const cls = active
-                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold'
-                    : 'border-[var(--ps-border)] ps-text-muted hover:border-cyan-400/50 hover:text-white';
-                return '<button type="button" onclick="setSiteTypeFilter(\'' + t + '\')" class="px-2.5 py-1 rounded-full border text-[11px] transition ' + cls + '">' + escapeHtml(SITE_TYPE_LABELS[t] || t) + '</button>';
+                    ? 'bg-black text-white border-black font-medium'
+                    : 'bg-[#f3f5f8] border-[#e0e4ea] ps-text-secondary hover:border-[#0057b8] hover:text-[#0057b8]';
+                return '<button type="button" onclick="setSiteTypeFilter(\'' + t + '\')" class="px-2.5 py-1 rounded border text-xs transition ' + cls + '">' + escapeHtml(SITE_TYPE_LABELS[t] || t) + '</button>';
             }).join('');
         }
 
@@ -1349,14 +1385,14 @@
             const adminToolbar = document.getElementById('adminToolbar');
 
             if (isAdmin) {
-                authBtn.innerHTML = '<i class="fa-solid fa-right-from-bracket text-amber-400"></i> <span>Вийти (Адмін)</span>';
+                authBtn.innerHTML = '<i class="fa-solid fa-right-from-bracket text-[#0057b8]"></i> <span>Вийти (Адмін)</span>';
                 authBtn.onclick = logoutAdmin;
                 adminBadge.classList.remove('hidden');
                 adminBadge.classList.add('flex');
                 adminFooterAction?.classList.remove('hidden');
                 adminToolbar?.classList.remove('hidden');
             } else {
-                authBtn.innerHTML = '<i class="fa-solid fa-lock text-amber-400"></i> <span>Вхід Адміністратора</span>';
+                authBtn.innerHTML = '<i class="fa-solid fa-lock text-[#0057b8]"></i> <span>Вхід Адміністратора</span>';
                 authBtn.onclick = openLoginModal;
                 adminBadge.classList.add('hidden');
                 adminBadge.classList.remove('flex');
@@ -1393,8 +1429,8 @@
             container.innerHTML = visibleCats.map(c => {
                 const active = currentCategory === c.id;
                 const cls = active
-                    ? 'border-cyan-400 text-cyan-300 font-extrabold'
-                    : 'border-transparent ps-text-secondary hover:text-white';
+                    ? 'border-[#0057b8] text-[#0057b8] font-semibold'
+                    : 'border-transparent ps-text-primary hover:text-[#0057b8]';
                 return '<button type="button" onclick="setCategory(\'' + escapeHtml(c.id) + '\')" class="pb-1.5 transition border-b-2 flex items-center gap-1.5 shrink-0 ' + cls + '"><i class="fa-solid ' + escapeHtml(c.icon) + '"></i> <span>' + escapeHtml(c.name) + '</span></button>';
             }).join('');
         }
@@ -1439,17 +1475,17 @@
                 : 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4';
 
             if (items.length === 0) {
-                grid.innerHTML = '<div class="col-span-full py-12 text-center ps-text-muted ps-surface rounded-2xl"><i class="fa-solid fa-folder-open text-3xl mb-2 text-cyan-400"></i><p class="text-xs">Жодного проєкту не знайдено</p></div>';
+                grid.innerHTML = '<div class="col-span-full py-12 text-center ps-text-secondary ps-surface"><i class="fa-solid fa-folder-open text-3xl mb-2 text-[#0057b8]"></i><p class="text-xs">Жодного проєкту не знайдено</p></div>';
                 return;
             }
 
             const renderAdminBtns = (p, visible) => isAdmin
                 ? '<div class="flex items-center gap-0.5 text-xs shrink-0">' +
-                    '<button type="button" onclick="moveProjectOrder(' + p.id + ', -1)" title="Вгору" class="p-1.5 rounded hover:bg-white/10 ps-text-secondary hover:text-cyan-300"><i class="fa-solid fa-arrow-up"></i></button>' +
-                    '<button type="button" onclick="moveProjectOrder(' + p.id + ', 1)" title="Вниз" class="p-1.5 rounded hover:bg-white/10 ps-text-secondary hover:text-cyan-300"><i class="fa-solid fa-arrow-down"></i></button>' +
-                    '<button type="button" onclick="toggleVisibility(' + p.id + ')" title="' + (visible ? 'Приховати' : 'Показати') + '" class="p-1.5 rounded hover:bg-white/10 ' + (visible ? 'text-emerald-400' : 'text-rose-400') + '"><i class="fa-solid ' + (visible ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>' +
-                    '<button type="button" onclick="openProjectEditModal(' + p.id + ')" title="Редагувати" class="p-1.5 rounded hover:bg-white/10 text-cyan-400"><i class="fa-solid fa-pen"></i></button>' +
-                    '<button type="button" onclick="deleteProject(' + p.id + ')" title="Видалити" class="p-1.5 rounded hover:bg-white/10 text-rose-400"><i class="fa-solid fa-trash"></i></button>' +
+                    '<button type="button" onclick="moveProjectOrder(' + p.id + ', -1)" title="Вгору" class="p-1.5 rounded hover:bg-[#e0e4ea] ps-text-secondary hover:text-black"><i class="fa-solid fa-arrow-up"></i></button>' +
+                    '<button type="button" onclick="moveProjectOrder(' + p.id + ', 1)" title="Вниз" class="p-1.5 rounded hover:bg-[#e0e4ea] ps-text-secondary hover:text-black"><i class="fa-solid fa-arrow-down"></i></button>' +
+                    '<button type="button" onclick="toggleVisibility(' + p.id + ')" title="' + (visible ? 'Приховати' : 'Показати') + '" class="p-1.5 rounded hover:bg-[#e0e4ea] ' + (visible ? 'text-[#0057b8]' : 'ps-text-secondary') + '"><i class="fa-solid ' + (visible ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>' +
+                    '<button type="button" onclick="openProjectEditModal(' + p.id + ')" title="Редагувати" class="p-1.5 rounded hover:bg-[#e0e4ea] text-[#0057b8]"><i class="fa-solid fa-pen"></i></button>' +
+                    '<button type="button" onclick="deleteProject(' + p.id + ')" title="Видалити" class="p-1.5 rounded hover:bg-[#e0e4ea] ps-text-secondary hover:text-black"><i class="fa-solid fa-trash"></i></button>' +
                   '</div>'
                 : '';
 
@@ -1457,20 +1493,19 @@
                 grid.innerHTML = items.map(p => {
                     const visible = p.visible !== false;
                     const typeLabel = SITE_TYPE_LABELS[p.siteType] || '';
-                    const badgeBg = escapeHtml(p.color || '#0284c7');
                     return (
-                        '<div class="ps-card rounded-xl px-3.5 py-2.5 flex flex-wrap sm:flex-nowrap items-center gap-3 ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
-                        '<div class="w-8 h-8 rounded-lg flex items-center justify-center text-white text-xs shrink-0" style="background-color:' + badgeBg + '"><i class="' + escapeHtml(normalizeFaClass(p.icon)) + '"></i></div>' +
+                        '<div class="ps-card px-4 py-3 flex flex-wrap sm:flex-nowrap items-center gap-3 ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
+                        '<div class="w-8 h-8 rounded bg-white border border-[#e0e4ea] flex items-center justify-center text-[#000000] text-xs shrink-0"><i class="' + escapeHtml(normalizeFaClass(p.icon)) + '"></i></div>' +
                         '<div class="min-w-0 flex-1">' +
                         '<div class="flex flex-wrap items-center gap-2">' +
-                        '<span class="text-sm font-bold ps-text-primary truncate">' + escapeHtml(p.title) + '</span>' +
-                        (typeLabel ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/5 border border-[var(--ps-border)] ps-text-muted">' + escapeHtml(typeLabel) + '</span>' : '') +
-                        (!visible ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400 font-bold">Приховано</span>' : '') +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="text-sm font-medium ps-text-primary hover:text-[#0057b8] transition truncate">' + escapeHtml(p.title) + '</a>' +
+                        (typeLabel ? '<span class="text-xs px-2 py-0.5 rounded bg-white border border-[#e0e4ea] ps-text-secondary">' + escapeHtml(typeLabel) + '</span>' : '') +
+                        (!visible ? '<span class="text-xs px-2 py-0.5 rounded bg-white border border-[#e0e4ea] ps-text-secondary font-medium">Приховано</span>' : '') +
                         '</div>' +
-                        '<p class="text-[11px] ps-text-secondary truncate">' + escapeHtml(p.desc || p.url || '') + '</p>' +
+                        '<p class="text-xs ps-text-secondary truncate mt-0.5">' + escapeHtml(p.desc || p.url || '') + '</p>' +
                         '</div>' +
                         renderAdminBtns(p, visible) +
-                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="ps-btn-primary px-3 py-1.5 text-[11px] shrink-0">Відкрити</a>' +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="ps-btn-primary px-3 py-1.5 text-xs shrink-0">Відкрити</a>' +
                         '</div>'
                     );
                 }).join('');
@@ -1480,14 +1515,13 @@
             if (viewMode === 'compact') {
                 grid.innerHTML = items.map(p => {
                     const visible = p.visible !== false;
-                    const dotBg = escapeHtml(p.color || '#22b8cf');
                     return (
-                        '<div class="ps-card rounded-lg px-3 py-1.5 flex items-center gap-2.5 text-xs ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
-                        '<span class="w-2 h-2 rounded-full shrink-0" style="background-color:' + dotBg + '"></span>' +
-                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="font-semibold ps-text-primary hover:text-cyan-300 truncate flex-1">' + escapeHtml(p.title) + '</a>' +
-                        '<span class="text-[10px] ps-text-muted hidden sm:inline truncate max-w-[40%]">' + escapeHtml(p.desc || '') + '</span>' +
-                        (isAdmin ? '<button type="button" onclick="toggleVisibility(' + p.id + ')" class="p-1 ' + (visible ? 'text-emerald-400' : 'text-rose-400') + '"><i class="fa-solid ' + (visible ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>' : '') +
-                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="text-cyan-400"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>' +
+                        '<div class="ps-card px-3 py-2 flex items-center gap-2.5 text-xs ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
+                        '<span class="w-2 h-2 rounded-full bg-[#0057b8] shrink-0"></span>' +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="font-medium ps-text-primary hover:text-[#0057b8] truncate flex-1">' + escapeHtml(p.title) + '</a>' +
+                        '<span class="text-xs ps-text-secondary hidden sm:inline truncate max-w-[40%]">' + escapeHtml(p.desc || '') + '</span>' +
+                        (isAdmin ? '<button type="button" onclick="toggleVisibility(' + p.id + ')" class="p-1 text-[#0057b8]"><i class="fa-solid ' + (visible ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>' : '') +
+                        '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="text-[#0057b8]"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>' +
                         '</div>'
                     );
                 }).join('');
@@ -1496,36 +1530,32 @@
 
             grid.innerHTML = items.map(p => {
                 const statusClass = p.status === 'Працює'
-                    ? 'text-emerald-300 bg-emerald-500/15 border-emerald-400/30'
-                    : p.status === 'Технічні роботи'
-                    ? 'text-amber-300 bg-amber-500/15 border-amber-400/30'
-                    : 'ps-text-secondary bg-white/5 border-[var(--ps-border)]';
+                    ? 'text-[#0057b8] bg-white border-[#e0e4ea]'
+                    : 'ps-text-secondary bg-white border-[#e0e4ea]';
 
                 const visible = p.visible !== false;
                 const typeLabel = SITE_TYPE_LABELS[p.siteType] || '';
-                const accentBg = escapeHtml(p.color || '#0284c7');
 
                 return (
-                    '<div class="ps-card rounded-xl p-4 flex flex-col justify-between relative overflow-hidden ' + (!visible ? 'opacity-65 border-dashed border-rose-400/60' : '') + '">' +
-                    '<div class="absolute top-0 left-0 right-0 h-0.5" style="background-color:' + accentBg + '"></div>' +
+                    '<div class="ps-card p-4 flex flex-col justify-between ' + (!visible ? 'opacity-65 border-dashed' : '') + '">' +
                     '<div class="flex items-start gap-3">' +
-                    '<div class="w-10 h-10 rounded-lg flex items-center justify-center text-white text-sm shrink-0 shadow-sm" style="background-color:' + accentBg + '"><i class="' + escapeHtml(normalizeFaClass(p.icon)) + '"></i></div>' +
+                    '<div class="w-9 h-9 rounded bg-white border border-[#e0e4ea] flex items-center justify-center text-[#000000] text-sm shrink-0"><i class="' + escapeHtml(normalizeFaClass(p.icon)) + '"></i></div>' +
                     '<div class="min-w-0 flex-1">' +
-                    '<div class="flex items-center justify-between gap-2">' +
-                    '<h3 class="text-sm font-bold ps-text-primary leading-tight truncate" title="' + escapeHtml(p.title) + '">' + escapeHtml(p.title) + '</h3>' +
-                    '<span class="text-[10px] px-2 py-0.5 rounded border font-semibold shrink-0 ' + statusClass + '">' + escapeHtml(p.status || 'Працює') + '</span>' +
+                    '<div class="flex items-start justify-between gap-2">' +
+                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="text-sm font-medium ps-text-primary hover:text-[#0057b8] transition leading-snug line-clamp-1" title="' + escapeHtml(p.title) + '">' + escapeHtml(p.title) + '</a>' +
+                    '<span class="text-[11px] px-2 py-0.5 rounded border font-medium shrink-0 ' + statusClass + '">' + escapeHtml(p.status || 'Працює') + '</span>' +
                     '</div>' +
                     '<div class="flex items-center gap-2 mt-0.5">' +
-                    (typeLabel ? '<span class="text-[10px] ps-text-muted">' + escapeHtml(typeLabel) + '</span>' : '') +
-                    (!visible ? '<span class="text-[10px] text-rose-400 font-bold">• Приховано</span>' : '') +
+                    (typeLabel ? '<span class="text-xs ps-text-secondary">' + escapeHtml(typeLabel) + '</span>' : '') +
+                    (!visible ? '<span class="text-xs ps-text-secondary font-medium">• Приховано</span>' : '') +
                     '</div>' +
-                    '<p class="text-[11px] ps-text-secondary mt-1.5 line-clamp-2 leading-relaxed">' + escapeHtml(p.desc || '') + '</p>' +
+                    '<p class="text-xs ps-text-secondary mt-1.5 line-clamp-2 leading-relaxed">' + escapeHtml(p.desc || '') + '</p>' +
                     '</div>' +
                     '</div>' +
-                    '<div class="flex items-center justify-between gap-2 mt-3.5 pt-2.5 border-t border-[var(--ps-border)] text-xs">' +
+                    '<div class="flex items-center justify-between gap-2 mt-3.5 pt-2.5 border-t border-[#e0e4ea] text-xs">' +
                     (isAdmin ? renderAdminBtns(p, visible) : '') +
-                    '<button type="button" onclick="openContactModal(' + p.id + ')" class="ps-text-muted hover:text-cyan-300 font-semibold text-[11px] flex items-center gap-1 transition"><i class="fa-solid fa-headset"></i> Підтримка</button>' +
-                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="ps-btn-primary px-3 py-1.5 text-[11px] flex items-center gap-1.5">Відкрити <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>' +
+                    '<button type="button" onclick="openContactModal(' + p.id + ')" class="ps-text-secondary hover:text-[#0057b8] font-medium text-xs flex items-center gap-1 transition"><i class="fa-solid fa-headset"></i> Підтримка</button>' +
+                    '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" onclick="logVisit(\'' + escapeHtml(p.title) + '\', \'' + escapeHtml(p.url) + '\')" class="ps-btn-primary px-3 py-1 text-xs flex items-center gap-1.5">Відкрити <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>' +
                     '</div>' +
                     '</div>'
                 );
@@ -1599,9 +1629,9 @@
                     }
                 });
                 aisPorts.forEach(p => {
-                    const color = p.status && p.status.includes('відкрита') ? '#22c55e' : '#f59e0b';
+                    const color = p.status && p.status.includes('відкрита') ? '#0057b8' : '#000000';
                     L.circleMarker([p.lat, p.lng], {
-                        radius: 9, color, fillColor: '#22b8cf', fillOpacity: 0.95, weight: 2
+                        radius: 8, color, fillColor: '#0057b8', fillOpacity: 0.85, weight: 2
                     }).addTo(leafletMap).bindPopup(
                         '<b>' + escapeHtml(p.name) + '</b><br>Активних суден: <b>' + escapeHtml(p.ships) + '</b><br>Статус: ' + escapeHtml(p.status || '—') + (p.note ? '<br><i>' + escapeHtml(p.note) + '</i>' : '')
                     );
@@ -1613,14 +1643,14 @@
                 sum.innerHTML = aisPorts.map(p => {
                     const open = p.status && p.status.includes('відкрита');
                     return (
-                        '<div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--ps-border)] bg-[#0b1420]">' +
+                        '<div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[#e0e4ea] bg-white">' +
                         '<div class="min-w-0">' +
-                        '<div class="font-semibold ps-text-primary truncate">' + escapeHtml(p.name) + '</div>' +
-                        '<div class="text-[10px] ps-text-muted">' + escapeHtml(p.status || '—') + (p.note ? ' · ' + escapeHtml(p.note) : '') + '</div>' +
+                        '<div class="font-medium ps-text-primary truncate">' + escapeHtml(p.name) + '</div>' +
+                        '<div class="text-xs ps-text-secondary">' + escapeHtml(p.status || '—') + (p.note ? ' · ' + escapeHtml(p.note) : '') + '</div>' +
                         '</div>' +
                         '<div class="text-right shrink-0">' +
-                        '<div class="font-mono font-bold text-sm ps-text-primary">' + escapeHtml(p.ships) + '</div>' +
-                        '<div class="text-[9px] ' + (open ? 'text-emerald-400' : 'text-amber-400') + '">' + (open ? 'відкрито' : 'обмежено') + '</div>' +
+                        '<div class="font-mono font-semibold text-sm ps-text-primary">' + escapeHtml(p.ships) + '</div>' +
+                        '<div class="text-xs ' + (open ? 'text-[#0057b8]' : 'ps-text-secondary') + '">' + (open ? 'відкрито' : 'обмежено') + '</div>' +
                         '</div>' +
                         '</div>'
                     );
@@ -1662,7 +1692,7 @@
                 renderWeatherUI();
                 return;
             }
-            listEl.innerHTML = '<div class="col-span-full text-center ps-text-muted py-4"><i class="fa-solid fa-spinner fa-spin"></i> Оновлення даних...</div>';
+            listEl.innerHTML = '<div class="col-span-full text-center ps-text-secondary py-4"><i class="fa-solid fa-spinner fa-spin"></i> Оновлення даних...</div>';
             const results = {};
             for (const p of weatherPorts) {
                 const data = await fetchWeatherForPort(p);
@@ -1686,17 +1716,16 @@
                 const tempStr = d && d.temp != null ? (d.temp > 0 ? '+' : '') + Math.round(d.temp) + '°C' : '—';
                 const windStr = d && d.wind != null ? d.wind.toFixed(1) + ' м/с' : '—';
                 const waterStr = p.waterTemp != null ? (p.waterTemp > 0 ? '+' : '') + p.waterTemp + '°C' : '—';
-                const tempColor = (d && d.temp != null && d.temp < 5) ? 'text-cyan-300' : 'text-emerald-300';
                 return (
-                    '<div class="p-3 rounded-xl border border-[var(--ps-border)] bg-[#0b1420] flex flex-col gap-1.5">' +
-                    '<div class="font-bold ps-text-primary text-[12px] leading-tight">' + escapeHtml(p.name) + '</div>' +
+                    '<div class="p-3 rounded-lg border border-[#e0e4ea] bg-white flex flex-col gap-1.5">' +
+                    '<div class="font-medium ps-text-primary text-xs leading-tight">' + escapeHtml(p.name) + '</div>' +
                     '<div class="flex items-end justify-between gap-2">' +
-                    '<div class="text-[10px] ps-text-muted space-y-0.5">' +
-                    '<div>Вітер: <span class="font-semibold ps-text-secondary">' + windStr + '</span></div>' +
-                    '<div>Вода: <span class="font-semibold ps-text-secondary">' + waterStr + '</span></div>' +
-                    (p.note ? '<div class="text-[9px] opacity-80">' + escapeHtml(p.note) + '</div>' : '') +
+                    '<div class="text-xs ps-text-secondary space-y-0.5">' +
+                    '<div>Вітер: <span class="font-medium ps-text-primary">' + windStr + '</span></div>' +
+                    '<div>Вода: <span class="font-medium ps-text-primary">' + waterStr + '</span></div>' +
+                    (p.note ? '<div class="text-[11px]">' + escapeHtml(p.note) + '</div>' : '') +
                     '</div>' +
-                    '<div class="' + tempColor + ' font-mono font-bold text-xl leading-none">' + tempStr + '</div>' +
+                    '<div class="text-[#000000] font-mono font-semibold text-xl leading-none">' + tempStr + '</div>' +
                     '</div>' +
                     '</div>'
                 );
@@ -1882,10 +1911,10 @@
 
         function setAdminTab(tab) {
             ['projects', 'categories', 'modules', 'content', 'announcement'].forEach(t => {
-                document.getElementById('adminTab-' + t)?.classList.remove('border-cyan-400', 'text-cyan-400');
+                document.getElementById('adminTab-' + t)?.classList.remove('border-[#0057b8]', 'text-[#0057b8]');
                 document.getElementById('adminTabContent-' + t)?.classList.add('hidden');
             });
-            document.getElementById('adminTab-' + tab)?.classList.add('border-cyan-400', 'text-cyan-400');
+            document.getElementById('adminTab-' + tab)?.classList.add('border-[#0057b8]', 'text-[#0057b8]');
             document.getElementById('adminTabContent-' + tab)?.classList.remove('hidden');
             if (tab === 'content') renderAdminContentEditors();
         }
@@ -1894,24 +1923,24 @@
             const aisList = document.getElementById('adminAisPortsList');
             if (aisList) {
                 aisList.innerHTML = aisPorts.map((p, i) => (
-                    '<div class="p-2 border border-[var(--ps-border)] rounded-lg bg-[#0b1420] grid grid-cols-1 sm:grid-cols-6 gap-1.5 items-center">' +
-                    '<input data-idx="' + i + '" data-field="name" value="' + escapeHtml(p.name) + '" class="ps-input col-span-2 p-1.5 rounded text-[11px]" placeholder="Назва">' +
-                    '<input data-idx="' + i + '" data-field="ships" type="number" value="' + (p.ships || 0) + '" class="ps-input p-1.5 rounded text-[11px]" placeholder="Судна">' +
-                    '<input data-idx="' + i + '" data-field="status" value="' + escapeHtml(p.status) + '" class="ps-input p-1.5 rounded text-[11px]" placeholder="Статус">' +
-                    '<input data-idx="' + i + '" data-field="note" value="' + escapeHtml(p.note) + '" class="ps-input p-1.5 rounded text-[11px]" placeholder="Примітка">' +
-                    '<button type="button" onclick="removeAisPort(' + i + ')" class="text-rose-400 text-xs p-1"><i class="fa-solid fa-trash"></i></button>' +
-                    '<input data-idx="' + i + '" data-field="lat" type="number" step="0.0001" value="' + p.lat + '" class="ps-input p-1 rounded text-[10px]" placeholder="lat">' +
-                    '<input data-idx="' + i + '" data-field="lng" type="number" step="0.0001" value="' + p.lng + '" class="ps-input p-1 rounded text-[10px]" placeholder="lng">' +
+                    '<div class="p-2 border border-[#e0e4ea] rounded-lg bg-[#f3f5f8] grid grid-cols-1 sm:grid-cols-6 gap-1.5 items-center">' +
+                    '<input data-idx="' + i + '" data-field="name" value="' + escapeHtml(p.name) + '" class="ps-input col-span-2 p-1.5 text-xs" placeholder="Назва">' +
+                    '<input data-idx="' + i + '" data-field="ships" type="number" value="' + (p.ships || 0) + '" class="ps-input p-1.5 text-xs" placeholder="Судна">' +
+                    '<input data-idx="' + i + '" data-field="status" value="' + escapeHtml(p.status) + '" class="ps-input p-1.5 text-xs" placeholder="Статус">' +
+                    '<input data-idx="' + i + '" data-field="note" value="' + escapeHtml(p.note) + '" class="ps-input p-1.5 text-xs" placeholder="Примітка">' +
+                    '<button type="button" onclick="removeAisPort(' + i + ')" class="ps-text-secondary hover:text-black text-xs p-1"><i class="fa-solid fa-trash"></i></button>' +
+                    '<input data-idx="' + i + '" data-field="lat" type="number" step="0.0001" value="' + p.lat + '" class="ps-input p-1 text-xs" placeholder="lat">' +
+                    '<input data-idx="' + i + '" data-field="lng" type="number" step="0.0001" value="' + p.lng + '" class="ps-input p-1 text-xs" placeholder="lng">' +
                     '</div>'
                 )).join('');
             }
             const wList = document.getElementById('adminWeatherPortsList');
             if (wList) {
                 wList.innerHTML = weatherPorts.map((p, i) => (
-                    '<div class="p-2 border border-[var(--ps-border)] rounded-lg bg-[#0b1420] flex flex-wrap gap-2 items-center">' +
-                    '<span class="font-bold min-w-[160px] ps-text-primary">' + escapeHtml(p.name) + '</span>' +
-                    '<label class="text-[10px] ps-text-secondary">Вода °C: <input data-widx="' + i + '" data-wfield="waterTemp" type="number" step="0.1" value="' + (p.waterTemp ?? '') + '" class="ps-input w-16 p-1 rounded"></label>' +
-                    '<label class="text-[10px] ps-text-secondary">Примітка: <input data-widx="' + i + '" data-wfield="note" value="' + escapeHtml(p.note) + '" class="ps-input w-44 p-1 rounded"></label>' +
+                    '<div class="p-2 border border-[#e0e4ea] rounded-lg bg-[#f3f5f8] flex flex-wrap gap-2 items-center">' +
+                    '<span class="font-medium min-w-[160px] ps-text-primary">' + escapeHtml(p.name) + '</span>' +
+                    '<label class="text-xs ps-text-secondary">Вода °C: <input data-widx="' + i + '" data-wfield="waterTemp" type="number" step="0.1" value="' + (p.waterTemp ?? '') + '" class="ps-input w-16 p-1"></label>' +
+                    '<label class="text-xs ps-text-secondary">Примітка: <input data-widx="' + i + '" data-wfield="note" value="' + escapeHtml(p.note) + '" class="ps-input w-44 p-1"></label>' +
                     '</div>'
                 )).join('');
             }
@@ -1966,20 +1995,20 @@
             if (!container) return;
             const sorted = projects.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
             container.innerHTML = sorted.map((p, idx) => (
-                '<div class="p-3 border border-[var(--ps-border)] rounded-xl flex items-center justify-between gap-3 text-xs bg-[#0b1420]">' +
+                '<div class="p-3 border border-[#e0e4ea] rounded-lg flex items-center justify-between gap-3 text-xs bg-[#f3f5f8]">' +
                 '<div class="flex items-center gap-2 min-w-0">' +
-                '<span class="font-mono font-bold text-cyan-400 shrink-0">#' + (idx + 1) + '</span>' +
+                '<span class="font-mono font-semibold text-[#0057b8] shrink-0">#' + (idx + 1) + '</span>' +
                 '<div class="min-w-0">' +
-                '<span class="font-bold ps-text-primary block truncate">' + escapeHtml(p.title) + '</span>' +
-                '<span class="text-[10px] ps-text-muted block">' + escapeHtml(p.category) + ' | ' + escapeHtml(p.status) + '</span>' +
+                '<span class="font-medium ps-text-primary block truncate">' + escapeHtml(p.title) + '</span>' +
+                '<span class="text-xs ps-text-secondary block">' + escapeHtml(p.category) + ' | ' + escapeHtml(p.status) + '</span>' +
                 '</div>' +
                 '</div>' +
                 '<div class="flex items-center gap-1.5 shrink-0">' +
-                '<button type="button" onclick="moveProjectOrder(' + p.id + ', -1)" title="Вгору" class="p-1 hover:text-cyan-400"><i class="fa-solid fa-arrow-up"></i></button>' +
-                '<button type="button" onclick="moveProjectOrder(' + p.id + ', 1)" title="Вниз" class="p-1 hover:text-cyan-400"><i class="fa-solid fa-arrow-down"></i></button>' +
+                '<button type="button" onclick="moveProjectOrder(' + p.id + ', -1)" title="Вгору" class="p-1 hover:text-[#0057b8]"><i class="fa-solid fa-arrow-up"></i></button>' +
+                '<button type="button" onclick="moveProjectOrder(' + p.id + ', 1)" title="Вниз" class="p-1 hover:text-[#0057b8]"><i class="fa-solid fa-arrow-down"></i></button>' +
                 '<button type="button" onclick="toggleVisibility(' + p.id + ')" class="p-1">' + (p.visible !== false ? '👁️' : '🙈') + '</button>' +
-                '<button type="button" onclick="openProjectEditModal(' + p.id + ')" class="p-1 text-cyan-400"><i class="fa-solid fa-pen"></i></button>' +
-                '<button type="button" onclick="deleteProject(' + p.id + ')" class="p-1 text-rose-400"><i class="fa-solid fa-trash"></i></button>' +
+                '<button type="button" onclick="openProjectEditModal(' + p.id + ')" class="p-1 text-[#0057b8]"><i class="fa-solid fa-pen"></i></button>' +
+                '<button type="button" onclick="deleteProject(' + p.id + ')" class="p-1 ps-text-secondary hover:text-black"><i class="fa-solid fa-trash"></i></button>' +
                 '</div>' +
                 '</div>'
             )).join('');
@@ -2017,11 +2046,11 @@
             const container = document.getElementById('adminCategoriesList');
             if (!container) return;
             container.innerHTML = categories.map(c => (
-                '<div class="p-2.5 border border-[var(--ps-border)] rounded-lg flex justify-between items-center text-xs bg-[#0b1420]">' +
-                '<span class="font-bold"><i class="fa-solid ' + escapeHtml(c.icon) + '"></i> ' + escapeHtml(c.name) + ' (' + escapeHtml(c.id) + ')</span>' +
+                '<div class="p-2.5 border border-[#e0e4ea] rounded-lg flex justify-between items-center text-xs bg-[#f3f5f8]">' +
+                '<span class="font-medium"><i class="fa-solid ' + escapeHtml(c.icon) + '"></i> ' + escapeHtml(c.name) + ' (' + escapeHtml(c.id) + ')</span>' +
                 (c.id !== 'all'
-                    ? '<div class="flex items-center gap-2"><button type="button" onclick="editCategoryPrompt(\'' + escapeHtml(c.id) + '\')" class="text-cyan-400"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="deleteCategory(\'' + escapeHtml(c.id) + '\')" class="text-rose-400"><i class="fa-solid fa-trash"></i></button></div>'
-                    : '<span class="text-[10px] ps-text-muted">Системний</span>') +
+                    ? '<div class="flex items-center gap-2"><button type="button" onclick="editCategoryPrompt(\'' + escapeHtml(c.id) + '\')" class="text-[#0057b8]"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="deleteCategory(\'' + escapeHtml(c.id) + '\')" class="ps-text-secondary hover:text-black"><i class="fa-solid fa-trash"></i></button></div>'
+                    : '<span class="text-xs ps-text-secondary">Системний</span>') +
                 '</div>'
             )).join('');
         }
@@ -2117,7 +2146,7 @@
                 document.getElementById('editProjStatus').value = p.status || 'Працює';
                 document.getElementById('editProjSiteType').value = p.siteType || 'dept';
                 setSelectedIcon(p.icon || 'fas fa-globe');
-                document.getElementById('editProjColor').value = p.color || '#0284c7';
+                document.getElementById('editProjColor').value = p.color || '#0057b8';
                 document.getElementById('editProjTags').value = (p.tags || []).join(', ');
                 document.getElementById('editProjDept').value = p.contactDept || '';
                 document.getElementById('editProjPerson').value = p.contactPerson || '';
@@ -2133,7 +2162,7 @@
                 document.getElementById('editProjStatus').value = 'Працює';
                 document.getElementById('editProjSiteType').value = 'dept';
                 setSelectedIcon('fas fa-globe');
-                document.getElementById('editProjColor').value = '#0284c7';
+                document.getElementById('editProjColor').value = '#0057b8';
                 document.getElementById('editProjTags').value = '';
                 document.getElementById('editProjDept').value = 'Департамент морського та внутрішнього водного транспорту';
                 document.getElementById('editProjPerson').value = 'Відповідальний за реєстр';
@@ -2162,7 +2191,7 @@
             const status = document.getElementById('editProjStatus').value;
             const siteType = document.getElementById('editProjSiteType').value;
             const icon = document.getElementById('editProjIcon').value.trim() || 'fas fa-globe';
-            const color = document.getElementById('editProjColor').value || '#0284c7';
+            const color = document.getElementById('editProjColor').value || '#0057b8';
             const tags = document.getElementById('editProjTags').value.split(',').map(t => t.trim()).filter(Boolean);
             const contactDept = document.getElementById('editProjDept').value.trim();
             const contactPerson = document.getElementById('editProjPerson').value.trim();
@@ -2221,15 +2250,15 @@
             const body = document.getElementById('logsTableBody');
             if (!body) return;
             if (logs.length === 0) {
-                body.innerHTML = '<tr><td colspan="4" class="p-3 text-center ps-text-muted">Журнал порожній</td></tr>';
+                body.innerHTML = '<tr><td colspan="4" class="p-3 text-center ps-text-secondary">Журнал порожній</td></tr>';
                 return;
             }
             body.innerHTML = logs.slice(0, 8).map(l => (
-                '<tr class="hover:bg-white/5">' +
-                '<td class="p-2.5 ps-text-muted">' + escapeHtml(l.time) + '</td>' +
-                '<td class="p-2.5 font-bold ps-text-primary">' + escapeHtml(l.title) + '</td>' +
-                '<td class="p-2.5 text-cyan-400 truncate max-w-xs">' + escapeHtml(l.url) + '</td>' +
-                '<td class="p-2.5 text-emerald-400 font-bold">' + escapeHtml(l.status) + '</td>' +
+                '<tr class="hover:bg-[#f3f5f8]">' +
+                '<td class="p-2.5 ps-text-secondary">' + escapeHtml(l.time) + '</td>' +
+                '<td class="p-2.5 font-medium ps-text-primary">' + escapeHtml(l.title) + '</td>' +
+                '<td class="p-2.5 text-[#0057b8] truncate max-w-xs">' + escapeHtml(l.url) + '</td>' +
+                '<td class="p-2.5 text-[#000000] font-medium">' + escapeHtml(l.status) + '</td>' +
                 '</tr>'
             )).join('');
         }
@@ -2252,17 +2281,10 @@
                     datasets: [{
                         label: 'Переходи',
                         data: [12, 45, 89, 134, 178, 210, 195],
-                        borderColor: '#22b8cf',
-                        backgroundColor: (context) => {
-                            const area = context.chart.chartArea;
-                            if (!area) return 'rgba(34, 184, 207, 0.16)';
-                            const g = context.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
-                            g.addColorStop(0, 'rgba(34, 184, 207, 0.35)');
-                            g.addColorStop(1, 'rgba(34, 184, 207, 0.02)');
-                            return g;
-                        },
+                        borderColor: '#0057b8',
+                        backgroundColor: 'rgba(0, 87, 184, 0.08)',
                         fill: true,
-                        tension: 0.4,
+                        tension: 0.3,
                         pointRadius: 3,
                         pointHoverRadius: 5,
                         borderWidth: 2
@@ -2274,11 +2296,11 @@
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
                         legend: { display: false },
-                        tooltip: { backgroundColor: '#0b1420', titleFont: { size: 11 }, bodyFont: { size: 11 } }
+                        tooltip: { backgroundColor: '#000000', titleFont: { size: 11 }, bodyFont: { size: 11 } }
                     },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(125,168,207,0.12)' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
-                        x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } }
+                        y: { beginAtZero: true, grid: { color: '#e0e4ea' }, ticks: { color: '#666666', font: { size: 10 } } },
+                        x: { grid: { display: false }, ticks: { color: '#666666', font: { size: 10 } } }
                     }
                 }
             });
